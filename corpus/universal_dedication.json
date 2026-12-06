@@ -1,0 +1,35 @@
+{
+ "id": "universal_dedication",
+ "title": {
+  "zh": "普回向",
+  "en": "Universal Dedication of Merit"
+ },
+ "aliases": [
+  "回向偈",
+  "願以此功德普及於一切"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy); identical in both. From the Lotus Sūtra, ch. 7 (T0262).",
+  "canon": "T0262 (化城喻品)",
+  "translator_zh": "鳩摩羅什"
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "universal_dedication.001",
+   "zh": "願以此功德，普及於一切，我等與眾生，皆共成佛道。",
+   "tr": {
+    "en": "May the merit of this practice extend to all, so that we and all living beings together attain the Buddha Way."
+   }
+  }
+ ]
+}

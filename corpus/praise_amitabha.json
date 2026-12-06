@@ -1,0 +1,55 @@
+{
+ "id": "praise_amitabha",
+ "title": {
+  "zh": "讚佛偈",
+  "en": "Praise of Amitābha Buddha"
+ },
+ "aliases": [
+  "讚佛偈",
+  "阿彌陀佛身金色",
+  "彌陀讚"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy); identical in both. The 南無西方極樂世界… invocation that follows is in nianfo.json."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "praise_amitabha.001",
+   "zh": "阿彌陀佛身金色，相好光明無等倫。",
+   "tr": {
+    "en": "Amitābha Buddha's body is golden; the radiance of the Buddha's excellent marks is beyond compare."
+   }
+  },
+  {
+   "id": "praise_amitabha.002",
+   "zh": "白毫宛轉五須彌，紺目澄清四大海。",
+   "tr": {
+    "en": "The white curl between the brows winds round five Mount Sumerus; the deep-blue eyes are clear as the four great oceans."
+   }
+  },
+  {
+   "id": "praise_amitabha.003",
+   "zh": "光中化佛無數億，化菩薩眾亦無邊。",
+   "tr": {
+    "en": "Within that light are countless millions of manifested Buddhas, and hosts of manifested bodhisattvas without limit."
+   }
+  },
+  {
+   "id": "praise_amitabha.004",
+   "zh": "四十八願度眾生，九品咸令登彼岸。",
+   "tr": {
+    "en": "With forty-eight vows the Buddha delivers living beings, bringing all, in the nine grades of birth, to the other shore."
+   }
+  }
+ ]
+}

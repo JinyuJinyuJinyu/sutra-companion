@@ -1,0 +1,46 @@
+{
+ "id": "dedication_verse",
+ "title": {
+  "zh": "迴向偈",
+  "en": "dedication_verse"
+ },
+ "category": "sutra",
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "fixture",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "dedication_verse.000",
+   "zh": "願以此功德，莊嚴佛淨土，",
+   "tr": {
+    "en": "[dedication_verse 0]"
+   }
+  },
+  {
+   "id": "dedication_verse.001",
+   "zh": "上報四重恩，下濟三途苦，",
+   "tr": {
+    "en": "[dedication_verse 1]"
+   }
+  },
+  {
+   "id": "dedication_verse.002",
+   "zh": "若有見聞者，悉發菩提心，",
+   "tr": {
+    "en": "[dedication_verse 2]"
+   }
+  },
+  {
+   "id": "dedication_verse.003",
+   "zh": "盡此一報身，同生極樂國。",
+   "tr": {
+    "en": "[dedication_verse 3]"
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/audio/**/*.wav
+data/audio/**/*.mp3
+data/audio/**/*.ogg
+data/audio/**/*.flac
+data/audio/**/*.m4a
+data/asr_out/
+.playwright-mcp/

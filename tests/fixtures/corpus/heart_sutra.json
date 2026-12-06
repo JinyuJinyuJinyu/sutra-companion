@@ -1,0 +1,102 @@
+{
+ "id": "heart_sutra",
+ "title": {
+  "zh": "般若波羅蜜多心經",
+  "en": "heart_sutra"
+ },
+ "category": "sutra",
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "fixture",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "heart_sutra.000",
+   "zh": "觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。",
+   "tr": {
+    "en": "[heart_sutra 0]"
+   }
+  },
+  {
+   "id": "heart_sutra.001",
+   "zh": "舍利子，色不異空，空不異色，色即是空，空即是色，受想行識，亦復如是。",
+   "tr": {
+    "en": "[heart_sutra 1]"
+   }
+  },
+  {
+   "id": "heart_sutra.002",
+   "zh": "舍利子，是諸法空相，不生不滅，不垢不淨，不增不減。",
+   "tr": {
+    "en": "[heart_sutra 2]"
+   }
+  },
+  {
+   "id": "heart_sutra.003",
+   "zh": "是故空中無色，無受想行識，無眼耳鼻舌身意，無色聲香味觸法，無眼界，乃至無意識界。",
+   "tr": {
+    "en": "[heart_sutra 3]"
+   }
+  },
+  {
+   "id": "heart_sutra.004",
+   "zh": "無無明，亦無無明盡，乃至無老死，亦無老死盡。",
+   "tr": {
+    "en": "[heart_sutra 4]"
+   }
+  },
+  {
+   "id": "heart_sutra.005",
+   "zh": "無苦集滅道，無智亦無得。",
+   "tr": {
+    "en": "[heart_sutra 5]"
+   }
+  },
+  {
+   "id": "heart_sutra.006",
+   "zh": "以無所得故，菩提薩埵，依般若波羅蜜多故，心無罣礙。",
+   "tr": {
+    "en": "[heart_sutra 6]"
+   }
+  },
+  {
+   "id": "heart_sutra.007",
+   "zh": "無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。",
+   "tr": {
+    "en": "[heart_sutra 7]"
+   }
+  },
+  {
+   "id": "heart_sutra.008",
+   "zh": "三世諸佛，依般若波羅蜜多故，得阿耨多羅三藐三菩提。",
+   "tr": {
+    "en": "[heart_sutra 8]"
+   }
+  },
+  {
+   "id": "heart_sutra.009",
+   "zh": "故知般若波羅蜜多，是大神咒，是大明咒，是無上咒，是無等等咒，能除一切苦，真實不虛。",
+   "tr": {
+    "en": "[heart_sutra 9]"
+   }
+  },
+  {
+   "id": "heart_sutra.010",
+   "zh": "故說般若波羅蜜多咒，即說咒曰：",
+   "tr": {
+    "en": "[heart_sutra 10]"
+   }
+  },
+  {
+   "id": "heart_sutra.011",
+   "zh": "揭諦揭諦，波羅揭諦，波羅僧揭諦，菩提薩婆訶。",
+   "tr": {
+    "en": "[heart_sutra 11]"
+   }
+  }
+ ]
+}

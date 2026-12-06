@@ -1,0 +1,22 @@
+{
+ "id": "morning_service",
+ "title": {
+  "zh": "早課",
+  "en": "Morning Service"
+ },
+ "texts": [
+  "shurangama_invocation",
+  "shurangama_mantra",
+  "great_compassion_mantra",
+  "ten_small_mantras",
+  "heart_sutra",
+  "praise_amitabha",
+  "nianfo",
+  "pure_land_vow",
+  "three_refuges",
+  "weituo_praise",
+  "dedication_verse"
+ ],
+ "todo": [],
+ "notes": "Common Chinese Mahayana morning service (朝時課誦), following the 禪門日誦 / 佛門必備課誦本 order. Practice varies between temples: some insert 爐香讚 at the start, chant 大悲咒 three times, or omit the 楞嚴咒 on short services. The operator should be able to skip texts or jump ahead. 'todo' lists texts in this order that are not yet in the corpus; 'position' is their index in the full liturgical order."
+}

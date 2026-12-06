@@ -1,0 +1,41 @@
+{
+ "id": "dedication_verse",
+ "title": {
+  "zh": "迴向偈",
+  "en": "Dedication of Merit (Pure Land)"
+ },
+ "aliases": [
+  "迴向偈",
+  "回向偈",
+  "願以此功德莊嚴佛淨土"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy). Ming text writes 三塗; modern books print 三途 (same reading)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "dedication_verse.001",
+   "zh": "願以此功德，莊嚴佛淨土，上報四重恩，下濟三途苦。",
+   "tr": {
+    "en": "May the merit of this practice adorn the Buddha's Pure Land, repaying the four great kindnesses above and relieving the suffering of the three lower realms below."
+   }
+  },
+  {
+   "id": "dedication_verse.002",
+   "zh": "若有見聞者，悉發菩提心，盡此一報身，同生極樂國。",
+   "tr": {
+    "en": "May all who see or hear of it bring forth the bodhi mind, and when this life is over, be born together in the Land of Ultimate Bliss."
+   }
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110d">
+<title>Chanting companion</title>
+<style>
+  :root {
+    --bg: #14110d; --panel: #1d1914; --ink: #f1e9dc; --muted: #9c8f7c; --faint: #5f5546;
+    --gold: #e0b45a; --gold-dim: #8a6d33; --ok: #7fb77e; --warn: #d9a441; --bad: #c96f5a;
+    --scale: 1;
+    --zh: "Noto Serif CJK TC", "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "Songti TC", serif;
+    --lat: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body { font-family: var(--ui); display: flex; flex-direction: column; min-height: 100dvh; }
+  header {
+    display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem;
+    padding-top: max(.7rem, env(safe-area-inset-top));
+    border-bottom: 1px solid #2a241c; position: sticky; top: 0; background: var(--bg); z-index: 2;
+  }
+  .title { flex: 1; min-width: 0; }
+  .title .zh { font-family: var(--zh); font-size: 1rem; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .title .tr { font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .status { display: flex; align-items: center; gap: .4rem; font-size: .75rem; color: var(--muted); white-space: nowrap; }
+  .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--faint); }
+  .status.following .dot { background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 2s infinite; }
+  .status.lost .dot { background: var(--warn); }
+  .status.manual .dot { background: var(--gold); }
+  .status.offline .dot { background: var(--bad); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(127,183,126,.5);} 70% { box-shadow: 0 0 0 .5rem rgba(127,183,126,0);} 100% { box-shadow: 0 0 0 0 rgba(127,183,126,0);} }
+  button, select {
+    font: inherit; font-size: .85rem; color: var(--ink); background: var(--panel); border: 1px solid #3a3226;
+    border-radius: .5rem; padding: .4rem .6rem; min-height: 2.25rem; cursor: pointer;
+  }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
+         padding: 1.25rem 1.25rem 2rem; max-width: 52rem; width: 100%; margin: 0 auto; }
+  .ctx { color: var(--faint); font-size: calc(.95rem * var(--scale)); line-height: 1.45; }
+  .ctx .label { font-family: var(--ui); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: .25rem; }
+  .ctx .czh { font-family: var(--zh); }
+  .cur { transition: opacity .35s ease, transform .35s ease; }
+  .cur.enter { opacity: 0; transform: translateY(.5rem); }
+  .cur .zh { font-family: var(--zh); font-size: calc(1.7rem * var(--scale)); line-height: 1.6; letter-spacing: .04em; color: var(--muted); }
+  .cur .zh .done { color: var(--gold); }
+  .cur .zh .now { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .3em; }
+  .cur .py { font-size: calc(.95rem * var(--scale)); color: var(--muted); margin-top: .35rem; letter-spacing: .02em; }
+  .cur .tr { font-family: var(--lat); font-size: calc(1.45rem * var(--scale)); line-height: 1.5; margin-top: 1rem; color: var(--ink); text-wrap: pretty; }
+  .cur .note { font-family: var(--lat); font-style: italic; color: var(--muted); font-size: calc(1rem * var(--scale)); margin-top: .5rem; }
+  .rep { display: inline-block; margin-left: .5rem; font-family: var(--ui); font-size: .75rem; color: var(--gold-dim); border: 1px solid var(--gold-dim); border-radius: 1rem; padding: 0 .5rem; vertical-align: middle; }
+  .waiting { text-align: center; color: var(--muted); }
+  .waiting .zh { font-family: var(--zh); font-size: 1.6rem; color: var(--gold-dim); margin-bottom: .5rem; }
+  main.stale .cur, main.stale .ctx { opacity: .35; transition: opacity .6s; }
+  .hide-zh .zhline, .hide-py .py, .hide-ctx .ctx { display: none; }
+  footer { padding: .6rem 1rem; padding-bottom: max(.6rem, env(safe-area-inset-bottom)); font-size: .72rem; color: var(--faint);
+           border-top: 1px solid #2a241c; display: flex; gap: .5rem; flex-wrap: wrap; justify-content: space-between; }
+  .draft { color: var(--warn); }
+  dialog { background: var(--panel); color: var(--ink); border: 1px solid #3a3226; border-radius: .75rem; padding: 1rem 1.25rem; width: min(22rem, 92vw); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem 0; }
+  dialog h2 { font-size: 1rem; margin: 0 0 .5rem; color: var(--gold); }
+  .row { display: flex; gap: .5rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title"><div class="zh" id="tzh">Chanting companion</div><div class="tr" id="ttr">Waiting for chanting…</div></div>
+  <div class="status offline" id="status" role="status" aria-live="polite"><span class="dot"></span><span id="stext">Connecting</span></div>
+  <select id="lang" aria-label="Translation language"></select>
+  <button id="gear" aria-label="Display settings">Aa</button>
+</header>
+
+<main id="main">
+  <div class="waiting" id="waiting">
+    <div class="zh">南無本師釋迦牟尼佛</div>
+    <div>Listening. The text will appear here when the chanting begins.</div>
+  </div>
+  <section class="ctx" id="prev" hidden></section>
+  <section class="cur" id="cur" hidden aria-live="polite"></section>
+  <section class="ctx" id="next" hidden></section>
+</main>
+
+<footer>
+  <span id="credit"></span>
+  <span id="asr" title="What the listener heard (debug)"></span>
+</footer>
+
+<dialog id="settings">
+  <h2>Display</h2>
+  <label>Text size <span class="row"><button data-scale="-1" aria-label="Smaller">A−</button><button data-scale="1" aria-label="Larger">A+</button></span></label>
+  <label>Show Chinese <input type="checkbox" id="optzh" checked></label>
+  <label>Simplified characters (简体) <input type="checkbox" id="optsimp"></label>
+  <label>Show pinyin (chant along) <input type="checkbox" id="optpy" checked></label>
+  <label>Show previous / next <input type="checkbox" id="optctx" checked></label>
+  <label>Keep screen awake <input type="checkbox" id="optwake"></label>
+  <div class="row" style="justify-content:flex-end;margin-top:.5rem"><button id="close">Done</button></div>
+</dialog>
+
+<script>
+const LANG_NAMES = { en: "English", es: "Español", fr: "Français", de: "Deutsch", pt: "Português", it: "Italiano",
+  vi: "Tiếng Việt", id: "Bahasa Indonesia", ms: "Bahasa Melayu", th: "ไทย", ja: "日本語", ko: "한국어",
+  ru: "Русский", hi: "हिन्दी", ta: "தமிழ்", si: "සිංහල", my: "မြန်မာ", km: "ខ្មែរ", tl: "Filipino", nl: "Nederlands" };
+const $ = (id) => document.getElementById(id);
+const DEBUG = new URLSearchParams(location.search).has("debug");
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("sc." + k)) ?? d; } catch { return d; } },
+                set: (k, v) => localStorage.setItem("sc." + k, JSON.stringify(v)) };
+let lang = store.get("lang", (navigator.language || "en").slice(0, 2));
+let scale = store.get("scale", 1);
+let last = null, lastKey = null;
+
+function applyPrefs() {
+  document.documentElement.style.setProperty("--scale", scale);
+  document.body.classList.toggle("hide-zh", !store.get("zh", true));
+  document.body.classList.toggle("hide-py", !store.get("py", true));
+  document.body.classList.toggle("hide-ctx", !store.get("ctx", true));
+  $("optsimp").checked = store.get("simp", false);
+  $("optzh").checked = store.get("zh", true); $("optpy").checked = store.get("py", true); $("optctx").checked = store.get("ctx", true);
+}
+applyPrefs();
+
+const isCJK = (c) => /[\u3400-\u9fff\uf900-\ufaff]|[\ud840-\ud87f][\udc00-\udfff]/.test(c);
+function zhWithProgress(zh, offset, active) {
+  let k = 0, out = "";
+  for (const c of zh) {
+    if (isCJK(c)) {
+      const cls = !active ? "" : k < offset ? "done" : k === offset ? "now" : "";
+      out += cls ? `<span class="${cls}">${c}</span>` : c; k++;
+    } else out += esc(c);
+  }
+  return out;
+}
+const esc = (s) => (s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const zhOf = (seg) => (store.get("simp", false) && seg.zh_s) || seg.zh;
+const trOf = (seg) => (seg && (seg.tr?.[lang] ?? seg.tr?.en)) || "";
+
+function setLangs(langs) {
+  const sel = $("lang"), have = [...sel.options].map((o) => o.value).join();
+  if (have === langs.join()) return;
+  sel.innerHTML = langs.map((l) => `<option value="${l}">${LANG_NAMES[l] || l}</option>`).join("");
+  if (!langs.includes(lang)) lang = langs.includes("en") ? "en" : langs[0];
+  sel.value = lang;
+}
+
+function render(m) {
+  last = m;
+  const st = $("status");
+  const label = { following: "Following", lost: "Listening…", listening: "Listening…", manual: "Manual", ended: "Ended" }[m.mode === "manual" ? "manual" : m.status] || m.status;
+  st.className = "status " + (m.mode === "manual" ? "manual" : m.status); $("stext").textContent = label;
+  if (DEBUG) $("asr").textContent = m.asr ? "heard: " + m.asr : "";
+  $("main").classList.toggle("stale", m.mode !== "manual" && m.status === "lost");
+  if (!m.cur) return;
+  const langs = Object.keys(m.translations || {});
+  setLangs(langs.length ? langs : ["en"]);
+  $("waiting").hidden = true;
+  $("tzh").textContent = m.title?.zh || m.text_id;
+  $("ttr").textContent = m.title?.[lang] || m.title?.en || "";
+  const key = m.text_id + ":" + m.cur.index + ":" + m.repeat_index;
+  const cur = $("cur");
+  const rep = m.cur.repeat > 1 ? `<span class="rep">${m.repeat_index + 1} / ${m.cur.repeat}</span>` : "";
+  cur.innerHTML =
+    `<div class="zhline"><div class="zh" lang="zh-Hant">${zhWithProgress(zhOf(m.cur), m.char_offset, m.mode !== "manual")}${rep}</div>` +
+    `<div class="py">${esc(m.cur.pinyin)}</div></div>` +
+    `<div class="tr" lang="${lang}">${esc(trOf(m.cur))}</div>` +
+    (m.cur.note?.[lang] || m.cur.note?.en ? `<div class="note">${esc(m.cur.note[lang] || m.cur.note.en)}</div>` : "");
+  cur.hidden = false;
+  if (key !== lastKey) { cur.classList.add("enter"); requestAnimationFrame(() => requestAnimationFrame(() => cur.classList.remove("enter"))); lastKey = key; }
+  const ctx = (el, seg, labelTxt) => {
+    if (!seg) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = `<div class="label">${labelTxt}${seg.title ? " · " + esc(seg.title[lang] || seg.title.en || seg.title.zh) : ""}</div>` +
+      `<div class="czh zhline" lang="zh-Hant">${esc(zhOf(seg))}</div><div>${esc(trOf(seg))}</div>`;
+  };
+  ctx($("prev"), m.prev, "Previous"); ctx($("next"), m.next, "Next");
+  const meta = m.translations?.[lang];
+  $("credit").innerHTML = meta ? (meta.status === "draft"
+      ? `<span class="draft">Draft translation, not yet accredited</span>`
+      : `Translation: ${esc(meta.translator || "")}`) : "";
+}
+
+$("lang").onchange = (e) => { lang = e.target.value; store.set("lang", lang); if (last) render(last); };
+$("gear").onclick = () => $("settings").showModal();
+$("close").onclick = () => $("settings").close();
+document.querySelectorAll("[data-scale]").forEach((b) => b.onclick = () => {
+  scale = Math.min(2.2, Math.max(.7, +(scale + 0.1 * +b.dataset.scale).toFixed(2))); store.set("scale", scale); applyPrefs(); });
+$("optzh").onchange = (e) => { store.set("zh", e.target.checked); applyPrefs(); };
+$("optsimp").onchange = (e) => { store.set("simp", e.target.checked); if (last) render(last); };
+$("optpy").onchange = (e) => { store.set("py", e.target.checked); applyPrefs(); };
+$("optctx").onchange = (e) => { store.set("ctx", e.target.checked); applyPrefs(); };
+let wake = null;
+$("optwake").onchange = async (e) => {
+  try { if (e.target.checked) wake = await navigator.wakeLock.request("screen"); else { await wake?.release(); wake = null; } }
+  catch { e.target.checked = false; alert("This browser cannot keep the screen awake."); }
+};
+
+let delay = 500;
+function connect() {
+  const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  let ping;
+  ws.onopen = () => { delay = 500; ping = setInterval(() => ws.readyState === 1 && ws.send("ping"), 20000); };
+  ws.onmessage = (e) => render(JSON.parse(e.data));
+  ws.onclose = () => { clearInterval(ping); $("status").className = "status offline"; $("stext").textContent = "Reconnecting";
+                       setTimeout(connect, delay); delay = Math.min(delay * 2, 8000); };
+}
+connect();
+</script>
+</body>
+</html>

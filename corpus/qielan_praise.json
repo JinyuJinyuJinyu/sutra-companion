@@ -1,0 +1,54 @@
+{
+ "id": "qielan_praise",
+ "title": {
+  "zh": "伽藍讚",
+  "en": "Praise of the Monastery Guardians (Sangharama)"
+ },
+ "aliases": [
+  "伽藍讚",
+  "伽藍主者"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition). Text as in CBETA J32nB277 雲棲法彙, whose closing name is 南無護法藏菩薩; modern books commonly use 南無伽藍聖眾菩薩摩訶薩. Used in the evening service."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "梵剎": "fan cha"
+ },
+ "segments": [
+  {
+   "id": "qielan_praise.001",
+   "zh": "伽藍主者，合寺威靈，欽承佛敕共輸誠，",
+   "tr": {
+    "en": "Lords of the monastery, majestic spirits of the whole temple, reverently receive the Buddha's command and together offer their sincerity;"
+   }
+  },
+  {
+   "id": "qielan_praise.002",
+   "zh": "擁護法王城，為翰為屏，梵剎永安寧。",
+   "tr": {
+    "en": "guarding the city of the Dharma King as its wall and screen, they keep the Buddha's temple forever in peace."
+   }
+  },
+  {
+   "id": "qielan_praise.003",
+   "zh": "南無伽藍聖眾菩薩摩訶薩",
+   "tr": {
+    "en": "Homage to the holy assembly of Saṅghārāma guardians, bodhisattva-mahāsattvas."
+   },
+   "note": {
+    "en": "Chanted three times. Yunqi's text has 南無護法藏菩薩."
+   },
+   "repeat": 3
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "incense_praise",
+ "title": {
+  "zh": "爐香讚",
+  "en": "Incense Praise"
+ },
+ "aliases": [
+  "香讚",
+  "爐香乍爇"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy). Ming text has 誠意方慇; modern books print 方殷 (same reading)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "incense_praise.001",
+   "zh": "爐香乍爇，法界蒙熏，諸佛海會悉遙聞，",
+   "tr": {
+    "en": "The incense in the censer is now lit; its fragrance pervades the Dharma realm, and the ocean-wide assemblies of all Buddhas perceive it from afar."
+   }
+  },
+  {
+   "id": "incense_praise.002",
+   "zh": "隨處結祥雲，誠意方殷，諸佛現全身。",
+   "tr": {
+    "en": "Everywhere it gathers into auspicious clouds; as our sincerity is earnest, the Buddhas appear in their full forms."
+   }
+  },
+  {
+   "id": "incense_praise.003",
+   "zh": "南無香雲蓋菩薩摩訶薩。",
+   "tr": {
+    "en": "Homage to the Bodhisattva Mahāsattva Canopy of Incense Clouds."
+   },
+   "note": {
+    "en": "Chanted three times (三稱)."
+   },
+   "repeat": 3
+  }
+ ]
+}

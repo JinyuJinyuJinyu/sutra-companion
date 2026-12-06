@@ -1,0 +1,563 @@
+{
+ "id": "amitabha_sutra",
+ "title": {
+  "zh": "佛說阿彌陀經",
+  "en": "Amitābha Sutra"
+ },
+ "aliases": [
+  "阿彌陀經",
+  "彌陀經",
+  "小本彌陀經",
+  "Smaller Sukhāvatīvyūha Sūtra",
+  "Amitabha Sutra"
+ ],
+ "category": "sutra",
+ "source": {
+  "canon": "T0366",
+  "translator_zh": "鳩摩羅什",
+  "text_basis": "Modern liturgical text (課誦本). The basis is CBETA T12n0366 (Kumārajīva), with liturgical readings where two modern online 課誦本 transcriptions and CBETA J19nB044 諸經日誦集要 (Ming) agree against the Taishō: 目犍連, 迦旃延, 俱絺羅, 周利槃陀伽, 薄拘羅, 名為極樂, 玻璃/硨磲/瑪瑙, 其土眾生, 白鶴, 無三惡道, 尚無惡道之名, 自然皆生, 諸菩薩眾, 阿僧祇說 (no 劫), 功德之利, 之所護念, 亦稱讚我, 恆. Kept as in the Taishō: 天雨曼陀羅華 (the Ming text has 雨天), 大焰肩, 達摩, 阿修羅, 阿㝹樓馱 (㝹 = U+3779, read nou). Title segment .000 is chanted. The closing title is not included. Usually followed by rebirth_mantra (往生咒)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "給孤獨園": "ji gu du yuan",
+  "劫賓那": "jie bin na",
+  "七重欄楯": "qi chong lan shun",
+  "七重羅網": "qi chong luo wang",
+  "七重行樹": "qi chong hang shu",
+  "寶行樹": "bao hang shu",
+  "常作天樂": "chang zuo tian yue",
+  "百千種樂": "bai qian zhong yue",
+  "盛眾妙華": "cheng zhong miao hua",
+  "阿鞞跋致": "a pi ba zhi",
+  "阿閦鞞佛": "a chu pi fo",
+  "宿王佛": "xiu wang fo",
+  "廣長舌相": "guang chang she xiang",
+  "還到本國": "huan dao ben guo",
+  "摩訶迦葉": "mo he jia she",
+  "薄拘羅": "bo ju luo"
+ },
+ "segments": [
+  {
+   "id": "amitabha_sutra.000",
+   "zh": "佛說阿彌陀經",
+   "tr": {
+    "en": "The Amitābha Sutra, Spoken by the Buddha"
+   },
+   "note": {
+    "en": "Title, chanted at the start."
+   }
+  },
+  {
+   "id": "amitabha_sutra.001",
+   "zh": "如是我聞：一時，佛在舍衛國，祇樹給孤獨園，與大比丘僧，千二百五十人俱，皆是大阿羅漢，眾所知識。",
+   "tr": {
+    "en": "Thus have I heard. At one time the Buddha was in Śrāvastī, in the Jeta Grove of Anāthapiṇḍada's Park, together with a great assembly of twelve hundred and fifty bhikṣus, all of them great arhats well known to all."
+   }
+  },
+  {
+   "id": "amitabha_sutra.002",
+   "zh": "長老舍利弗、摩訶目犍連、摩訶迦葉、摩訶迦旃延、摩訶俱絺羅、離婆多、周利槃陀伽、難陀、阿難陀、羅睺羅、",
+   "tr": {
+    "en": "Among them were the elders Śāriputra, Mahāmaudgalyāyana, Mahākāśyapa, Mahākātyāyana, Mahākauṣṭhila, Revata, Cūḍapanthaka, Nanda, Ānanda, Rāhula,"
+   }
+  },
+  {
+   "id": "amitabha_sutra.003",
+   "zh": "憍梵波提、賓頭盧頗羅墮、迦留陀夷、摩訶劫賓那、薄拘羅、阿㝹樓馱，如是等諸大弟子。",
+   "tr": {
+    "en": "Gavāṃpati, Piṇḍola Bhāradvāja, Kālodāyin, Mahākapphiṇa, Vakkula, Aniruddha, and other great disciples like them."
+   }
+  },
+  {
+   "id": "amitabha_sutra.004",
+   "zh": "并諸菩薩摩訶薩：文殊師利法王子、阿逸多菩薩、乾陀訶提菩薩、常精進菩薩，與如是等諸大菩薩，",
+   "tr": {
+    "en": "Also present were the bodhisattva-mahāsattvas: Mañjuśrī, Prince of the Dharma, Ajita Bodhisattva, Gandhahastin Bodhisattva, Nityodyukta Bodhisattva, and other great bodhisattvas like them,"
+   }
+  },
+  {
+   "id": "amitabha_sutra.005",
+   "zh": "及釋提桓因等，無量諸天大眾俱。",
+   "tr": {
+    "en": "together with Śakra, lord of the gods, and countless multitudes of heavenly beings."
+   }
+  },
+  {
+   "id": "amitabha_sutra.006",
+   "zh": "爾時，佛告長老舍利弗：從是西方，過十萬億佛土，有世界名曰極樂。",
+   "tr": {
+    "en": "At that time the Buddha said to the elder Śāriputra: Westward from here, beyond a hundred thousand million Buddha-lands, there is a world called Ultimate Bliss."
+   }
+  },
+  {
+   "id": "amitabha_sutra.007",
+   "zh": "其土有佛，號阿彌陀，今現在說法。",
+   "tr": {
+    "en": "In that land there is a Buddha named Amitābha, who is teaching the Dharma even now."
+   }
+  },
+  {
+   "id": "amitabha_sutra.008",
+   "zh": "舍利弗，彼土何故名為極樂？其國眾生，無有眾苦，但受諸樂，故名極樂。",
+   "tr": {
+    "en": "Śāriputra, why is that land called Ultimate Bliss? The beings of that land suffer none of the many pains and enjoy only bliss; therefore it is called Ultimate Bliss."
+   }
+  },
+  {
+   "id": "amitabha_sutra.009",
+   "zh": "又舍利弗，極樂國土，七重欄楯，七重羅網，七重行樹，皆是四寶，周匝圍繞，是故彼國名為極樂。",
+   "tr": {
+    "en": "Moreover, Śāriputra, the Land of Ultimate Bliss is encircled by seven tiers of railings, seven layers of netting, and seven rows of trees, all made of the four treasures; therefore that land is called Ultimate Bliss."
+   }
+  },
+  {
+   "id": "amitabha_sutra.010",
+   "zh": "又舍利弗，極樂國土，有七寶池，八功德水，充滿其中，池底純以金沙布地。",
+   "tr": {
+    "en": "Moreover, Śāriputra, in the Land of Ultimate Bliss there are pools of the seven treasures, filled with water of the eight virtues, and the bottom of each pool is spread with pure golden sand."
+   }
+  },
+  {
+   "id": "amitabha_sutra.011",
+   "zh": "四邊階道，金銀琉璃玻璃合成；上有樓閣，亦以金銀琉璃玻璃硨磲赤珠瑪瑙而嚴飾之。",
+   "tr": {
+    "en": "On their four sides are stairways made of gold, silver, lapis lazuli, and crystal; above stand pavilions adorned with gold, silver, lapis lazuli, crystal, mother-of-pearl, red pearls, and carnelian."
+   }
+  },
+  {
+   "id": "amitabha_sutra.012",
+   "zh": "池中蓮華，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。",
+   "tr": {
+    "en": "In the pools are lotus flowers as large as chariot wheels: blue ones shining with blue light, yellow ones with yellow light, red ones with red light, and white ones with white light, subtle, wondrous, fragrant, and pure."
+   }
+  },
+  {
+   "id": "amitabha_sutra.013",
+   "zh": "舍利弗，極樂國土，成就如是功德莊嚴。",
+   "tr": {
+    "en": "Śāriputra, the Land of Ultimate Bliss is fully endowed with such adornments of merit and virtue."
+   }
+  },
+  {
+   "id": "amitabha_sutra.014",
+   "zh": "又舍利弗，彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。",
+   "tr": {
+    "en": "Moreover, Śāriputra, in that Buddha-land heavenly music is always playing, the ground is made of gold, and six times every day and night mandārava flowers rain down from the sky."
+   }
+  },
+  {
+   "id": "amitabha_sutra.015",
+   "zh": "其土眾生，常以清旦，各以衣裓，盛眾妙華，供養他方十萬億佛，即以食時，還到本國，飯食經行。",
+   "tr": {
+    "en": "Every morning at dawn, the beings of that land fill the hems of their robes with wonderful flowers and offer them to a hundred thousand million Buddhas in other lands; by mealtime they return to their own land, take their meal, and walk in meditation."
+   }
+  },
+  {
+   "id": "amitabha_sutra.016",
+   "zh": "舍利弗，極樂國土，成就如是功德莊嚴。",
+   "tr": {
+    "en": "Śāriputra, the Land of Ultimate Bliss is fully endowed with such adornments of merit and virtue."
+   }
+  },
+  {
+   "id": "amitabha_sutra.017",
+   "zh": "復次舍利弗，彼國常有種種奇妙雜色之鳥：白鶴、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。",
+   "tr": {
+    "en": "Furthermore, Śāriputra, in that land there are always many kinds of wonderful, many-colored birds: white cranes, peacocks, parrots, śāri birds, kalaviṅkas, and two-headed jīvajīvaka birds."
+   }
+  },
+  {
+   "id": "amitabha_sutra.018",
+   "zh": "是諸眾鳥，晝夜六時，出和雅音，其音演暢五根、五力、七菩提分、八聖道分，如是等法。",
+   "tr": {
+    "en": "Six times every day and night these birds sing in harmonious and elegant tones, and their songs proclaim the five roots, the five powers, the seven factors of awakening, the eightfold noble path, and other teachings like these."
+   }
+  },
+  {
+   "id": "amitabha_sutra.019",
+   "zh": "其土眾生，聞是音已，皆悉念佛，念法，念僧。",
+   "tr": {
+    "en": "When the beings of that land hear these sounds, they all become mindful of the Buddha, the Dharma, and the Sangha."
+   }
+  },
+  {
+   "id": "amitabha_sutra.020",
+   "zh": "舍利弗，汝勿謂此鳥，實是罪報所生。所以者何？彼佛國土，無三惡道。",
+   "tr": {
+    "en": "Śāriputra, do not think that these birds are born as retribution for wrongdoing. Why? Because in that Buddha-land there are no three evil realms."
+   }
+  },
+  {
+   "id": "amitabha_sutra.021",
+   "zh": "舍利弗，其佛國土，尚無惡道之名，何況有實？",
+   "tr": {
+    "en": "Śāriputra, in that Buddha-land even the names of the evil realms do not exist, let alone the realms themselves."
+   }
+  },
+  {
+   "id": "amitabha_sutra.022",
+   "zh": "是諸眾鳥，皆是阿彌陀佛，欲令法音宣流，變化所作。",
+   "tr": {
+    "en": "All these birds are manifestations created by Amitābha Buddha, who wishes the sound of the Dharma to spread far and wide."
+   }
+  },
+  {
+   "id": "amitabha_sutra.023",
+   "zh": "舍利弗，彼佛國土，微風吹動，諸寶行樹，及寶羅網，出微妙音，譬如百千種樂，同時俱作。",
+   "tr": {
+    "en": "Śāriputra, in that Buddha-land, when gentle breezes stir the rows of jeweled trees and the jeweled nets, they give forth subtle and wonderful sounds, like a hundred thousand kinds of music playing at once."
+   }
+  },
+  {
+   "id": "amitabha_sutra.024",
+   "zh": "聞是音者，自然皆生念佛，念法，念僧之心。",
+   "tr": {
+    "en": "All who hear these sounds naturally become mindful of the Buddha, the Dharma, and the Sangha."
+   }
+  },
+  {
+   "id": "amitabha_sutra.025",
+   "zh": "舍利弗，其佛國土，成就如是功德莊嚴。",
+   "tr": {
+    "en": "Śāriputra, that Buddha-land is fully endowed with such adornments of merit and virtue."
+   }
+  },
+  {
+   "id": "amitabha_sutra.026",
+   "zh": "舍利弗，於汝意云何？彼佛何故號阿彌陀？",
+   "tr": {
+    "en": "Śāriputra, what do you think? Why is that Buddha called Amitābha?"
+   }
+  },
+  {
+   "id": "amitabha_sutra.027",
+   "zh": "舍利弗，彼佛光明無量，照十方國，無所障礙，是故號為阿彌陀。",
+   "tr": {
+    "en": "Śāriputra, that Buddha's light is measureless and shines on the lands of the ten directions without obstruction; therefore that Buddha is called Amitābha, Infinite Light."
+   }
+  },
+  {
+   "id": "amitabha_sutra.028",
+   "zh": "又舍利弗，彼佛壽命，及其人民，無量無邊阿僧祇劫，故名阿彌陀。",
+   "tr": {
+    "en": "Moreover, Śāriputra, the life of that Buddha and of its people lasts for measureless, boundless asaṃkhyeya kalpas; therefore that Buddha is called Amitābha, Infinite Life."
+   }
+  },
+  {
+   "id": "amitabha_sutra.029",
+   "zh": "舍利弗，阿彌陀佛成佛已來，於今十劫。",
+   "tr": {
+    "en": "Śāriputra, ten kalpas have now passed since Amitābha attained Buddhahood."
+   }
+  },
+  {
+   "id": "amitabha_sutra.030",
+   "zh": "又舍利弗，彼佛有無量無邊聲聞弟子，皆阿羅漢，非是算數之所能知，諸菩薩眾，亦復如是。",
+   "tr": {
+    "en": "Moreover, Śāriputra, that Buddha has measureless, boundless śrāvaka disciples, all of them arhats, more than any reckoning can count; and so it is with the multitude of bodhisattvas as well."
+   }
+  },
+  {
+   "id": "amitabha_sutra.031",
+   "zh": "舍利弗，彼佛國土，成就如是功德莊嚴。",
+   "tr": {
+    "en": "Śāriputra, that Buddha-land is fully endowed with such adornments of merit and virtue."
+   }
+  },
+  {
+   "id": "amitabha_sutra.032",
+   "zh": "又舍利弗，極樂國土，眾生生者，皆是阿鞞跋致。",
+   "tr": {
+    "en": "Moreover, Śāriputra, all beings born in the Land of Ultimate Bliss are avaivartika: they never turn back."
+   }
+  },
+  {
+   "id": "amitabha_sutra.033",
+   "zh": "其中多有一生補處，其數甚多，非是算數所能知之，但可以無量無邊阿僧祇說。",
+   "tr": {
+    "en": "Many among them will become Buddhas in their very next life; they are so numerous that no reckoning can count them, and they can only be described as measureless, boundless asaṃkhyeyas."
+   }
+  },
+  {
+   "id": "amitabha_sutra.034",
+   "zh": "舍利弗，眾生聞者，應當發願，願生彼國。所以者何？得與如是諸上善人，俱會一處。",
+   "tr": {
+    "en": "Śāriputra, beings who hear this should vow to be born in that land. Why? Because there they can be together with such supremely good people in one place."
+   }
+  },
+  {
+   "id": "amitabha_sutra.035",
+   "zh": "舍利弗，不可以少善根福德因緣，得生彼國。",
+   "tr": {
+    "en": "Śāriputra, one cannot be born in that land with few good roots, little merit, and few causes and conditions."
+   }
+  },
+  {
+   "id": "amitabha_sutra.036",
+   "zh": "舍利弗，若有善男子、善女人，聞說阿彌陀佛，執持名號，若一日、若二日、若三日、若四日、若五日、若六日、若七日，一心不亂，",
+   "tr": {
+    "en": "Śāriputra, if a good man or good woman hears of Amitābha Buddha and holds firmly to the Buddha's name for one day, two days, three days, four days, five days, six days, or seven days, single-minded and undistracted,"
+   }
+  },
+  {
+   "id": "amitabha_sutra.037",
+   "zh": "其人臨命終時，阿彌陀佛，與諸聖眾，現在其前。",
+   "tr": {
+    "en": "then, when that person's life is about to end, Amitābha Buddha and the holy assembly will appear before them."
+   }
+  },
+  {
+   "id": "amitabha_sutra.038",
+   "zh": "是人終時，心不顛倒，即得往生阿彌陀佛極樂國土。",
+   "tr": {
+    "en": "At the end, that person's mind will not be confused, and they will at once be reborn in Amitābha Buddha's Land of Ultimate Bliss."
+   }
+  },
+  {
+   "id": "amitabha_sutra.039",
+   "zh": "舍利弗，我見是利，故說此言。若有眾生，聞是說者，應當發願，生彼國土。",
+   "tr": {
+    "en": "Śāriputra, it is because I see this benefit that I say this: any beings who hear this teaching should vow to be born in that land."
+   }
+  },
+  {
+   "id": "amitabha_sutra.040",
+   "zh": "舍利弗，如我今者，讚歎阿彌陀佛，不可思議功德之利。",
+   "tr": {
+    "en": "Śāriputra, just as I now praise the benefit of Amitābha Buddha's inconceivable merit and virtue,"
+   }
+  },
+  {
+   "id": "amitabha_sutra.041",
+   "zh": "東方亦有阿閦鞞佛、須彌相佛、大須彌佛、須彌光佛、妙音佛，如是等恆河沙數諸佛，",
+   "tr": {
+    "en": "so in the East there are also Akṣobhya Buddha, Sumeru Sign Buddha, Great Sumeru Buddha, Sumeru Light Buddha, Wondrous Sound Buddha, and other Buddhas as numerous as the sands of the Ganges River."
+   }
+  },
+  {
+   "id": "amitabha_sutra.042",
+   "zh": "各於其國，出廣長舌相，遍覆三千大千世界，說誠實言：",
+   "tr": {
+    "en": "Each in their own land extends a broad and long tongue that covers the whole great trichiliocosm, and speaks these sincere and true words:"
+   }
+  },
+  {
+   "id": "amitabha_sutra.043",
+   "zh": "汝等眾生，當信是稱讚不可思議功德，一切諸佛所護念經。",
+   "tr": {
+    "en": "\"All you living beings, believe in this sutra, 'Praised for Inconceivable Merit and Virtue, Protected and Kept in Mind by All Buddhas.'\""
+   }
+  },
+  {
+   "id": "amitabha_sutra.044",
+   "zh": "舍利弗，南方世界有日月燈佛、名聞光佛、大焰肩佛、須彌燈佛、無量精進佛，如是等恆河沙數諸佛，",
+   "tr": {
+    "en": "Śāriputra, in the worlds of the South there are Sun-Moon Lamp Buddha, Renowned Light Buddha, Great Blazing Shoulders Buddha, Sumeru Lamp Buddha, Measureless Vigor Buddha, and other Buddhas as numerous as the sands of the Ganges River."
+   }
+  },
+  {
+   "id": "amitabha_sutra.045",
+   "zh": "各於其國，出廣長舌相，遍覆三千大千世界，說誠實言：",
+   "tr": {
+    "en": "Each in their own land extends a broad and long tongue that covers the whole great trichiliocosm, and speaks these sincere and true words:"
+   }
+  },
+  {
+   "id": "amitabha_sutra.046",
+   "zh": "汝等眾生，當信是稱讚不可思議功德，一切諸佛所護念經。",
+   "tr": {
+    "en": "\"All you living beings, believe in this sutra, 'Praised for Inconceivable Merit and Virtue, Protected and Kept in Mind by All Buddhas.'\""
+   }
+  },
+  {
+   "id": "amitabha_sutra.047",
+   "zh": "舍利弗，西方世界有無量壽佛、無量相佛、無量幢佛、大光佛、大明佛、寶相佛、淨光佛，如是等恆河沙數諸佛，",
+   "tr": {
+    "en": "Śāriputra, in the worlds of the West there are Measureless Life Buddha, Measureless Marks Buddha, Measureless Banner Buddha, Great Light Buddha, Great Brightness Buddha, Jewel Sign Buddha, Pure Light Buddha, and other Buddhas as numerous as the sands of the Ganges River."
+   }
+  },
+  {
+   "id": "amitabha_sutra.048",
+   "zh": "各於其國，出廣長舌相，遍覆三千大千世界，說誠實言：",
+   "tr": {
+    "en": "Each in their own land extends a broad and long tongue that covers the whole great trichiliocosm, and speaks these sincere and true words:"
+   }
+  },
+  {
+   "id": "amitabha_sutra.049",
+   "zh": "汝等眾生，當信是稱讚不可思議功德，一切諸佛所護念經。",
+   "tr": {
+    "en": "\"All you living beings, believe in this sutra, 'Praised for Inconceivable Merit and Virtue, Protected and Kept in Mind by All Buddhas.'\""
+   }
+  },
+  {
+   "id": "amitabha_sutra.050",
+   "zh": "舍利弗，北方世界有焰肩佛、最勝音佛、難沮佛、日生佛、網明佛，如是等恆河沙數諸佛，",
+   "tr": {
+    "en": "Śāriputra, in the worlds of the North there are Blazing Shoulders Buddha, Most Excellent Sound Buddha, Unstoppable Buddha, Sun-Born Buddha, Net of Light Buddha, and other Buddhas as numerous as the sands of the Ganges River."
+   }
+  },
+  {
+   "id": "amitabha_sutra.051",
+   "zh": "各於其國，出廣長舌相，遍覆三千大千世界，說誠實言：",
+   "tr": {
+    "en": "Each in their own land extends a broad and long tongue that covers the whole great trichiliocosm, and speaks these sincere and true words:"
+   }
+  },
+  {
+   "id": "amitabha_sutra.052",
+   "zh": "汝等眾生，當信是稱讚不可思議功德，一切諸佛所護念經。",
+   "tr": {
+    "en": "\"All you living beings, believe in this sutra, 'Praised for Inconceivable Merit and Virtue, Protected and Kept in Mind by All Buddhas.'\""
+   }
+  },
+  {
+   "id": "amitabha_sutra.053",
+   "zh": "舍利弗，下方世界有師子佛、名聞佛、名光佛、達摩佛、法幢佛、持法佛，如是等恆河沙數諸佛，",
+   "tr": {
+    "en": "Śāriputra, in the worlds below there are Lion Buddha, Renown Buddha, Famed Light Buddha, Dharma Buddha, Dharma Banner Buddha, Upholding Dharma Buddha, and other Buddhas as numerous as the sands of the Ganges River."
+   }
+  },
+  {
+   "id": "amitabha_sutra.054",
+   "zh": "各於其國，出廣長舌相，遍覆三千大千世界，說誠實言：",
+   "tr": {
+    "en": "Each in their own land extends a broad and long tongue that covers the whole great trichiliocosm, and speaks these sincere and true words:"
+   }
+  },
+  {
+   "id": "amitabha_sutra.055",
+   "zh": "汝等眾生，當信是稱讚不可思議功德，一切諸佛所護念經。",
+   "tr": {
+    "en": "\"All you living beings, believe in this sutra, 'Praised for Inconceivable Merit and Virtue, Protected and Kept in Mind by All Buddhas.'\""
+   }
+  },
+  {
+   "id": "amitabha_sutra.056",
+   "zh": "舍利弗，上方世界有梵音佛、宿王佛、香上佛、香光佛、大焰肩佛、",
+   "tr": {
+    "en": "Śāriputra, in the worlds above there are Brahmā Sound Buddha, Constellation King Buddha, Supreme Fragrance Buddha, Fragrant Light Buddha, Great Blazing Shoulders Buddha,"
+   }
+  },
+  {
+   "id": "amitabha_sutra.057",
+   "zh": "雜色寶華嚴身佛、娑羅樹王佛、寶華德佛、見一切義佛、如須彌山佛，如是等恆河沙數諸佛，",
+   "tr": {
+    "en": "Body Adorned with Many-Colored Jewel Flowers Buddha, Sāla Tree King Buddha, Jewel Flower Virtue Buddha, Seeing All Meanings Buddha, Like Mount Sumeru Buddha, and other Buddhas as numerous as the sands of the Ganges River."
+   }
+  },
+  {
+   "id": "amitabha_sutra.058",
+   "zh": "各於其國，出廣長舌相，遍覆三千大千世界，說誠實言：",
+   "tr": {
+    "en": "Each in their own land extends a broad and long tongue that covers the whole great trichiliocosm, and speaks these sincere and true words:"
+   }
+  },
+  {
+   "id": "amitabha_sutra.059",
+   "zh": "汝等眾生，當信是稱讚不可思議功德，一切諸佛所護念經。",
+   "tr": {
+    "en": "\"All you living beings, believe in this sutra, 'Praised for Inconceivable Merit and Virtue, Protected and Kept in Mind by All Buddhas.'\""
+   }
+  },
+  {
+   "id": "amitabha_sutra.060",
+   "zh": "舍利弗，於汝意云何？何故名為一切諸佛所護念經？",
+   "tr": {
+    "en": "Śāriputra, what do you think? Why is it called the Sutra Protected and Kept in Mind by All Buddhas?"
+   }
+  },
+  {
+   "id": "amitabha_sutra.061",
+   "zh": "舍利弗，若有善男子、善女人，聞是經受持者，及聞諸佛名者，",
+   "tr": {
+    "en": "Śāriputra, if good men or good women hear this sutra and uphold it, or hear the names of these Buddhas,"
+   }
+  },
+  {
+   "id": "amitabha_sutra.062",
+   "zh": "是諸善男子、善女人，皆為一切諸佛之所護念，皆得不退轉於阿耨多羅三藐三菩提。",
+   "tr": {
+    "en": "these good men and good women will all be protected and kept in mind by all Buddhas, and will never turn back from anuttara samyak-saṃbodhi."
+   }
+  },
+  {
+   "id": "amitabha_sutra.063",
+   "zh": "是故舍利弗，汝等皆當信受我語，及諸佛所說。",
+   "tr": {
+    "en": "Therefore, Śāriputra, all of you should believe and accept my words and what all the Buddhas have said."
+   }
+  },
+  {
+   "id": "amitabha_sutra.064",
+   "zh": "舍利弗，若有人已發願、今發願、當發願，欲生阿彌陀佛國者，",
+   "tr": {
+    "en": "Śāriputra, those who have already vowed, are now vowing, or will vow to be born in Amitābha Buddha's land"
+   }
+  },
+  {
+   "id": "amitabha_sutra.065",
+   "zh": "是諸人等，皆得不退轉於阿耨多羅三藐三菩提，於彼國土，若已生、若今生、若當生。",
+   "tr": {
+    "en": "will all never turn back from anuttara samyak-saṃbodhi; in that land they have already been born, are now being born, or will be born."
+   }
+  },
+  {
+   "id": "amitabha_sutra.066",
+   "zh": "是故舍利弗，諸善男子、善女人，若有信者，應當發願，生彼國土。",
+   "tr": {
+    "en": "Therefore, Śāriputra, good men and good women who have faith should vow to be born in that land."
+   }
+  },
+  {
+   "id": "amitabha_sutra.067",
+   "zh": "舍利弗，如我今者，稱讚諸佛不可思議功德，彼諸佛等，亦稱讚我不可思議功德，而作是言：",
+   "tr": {
+    "en": "Śāriputra, just as I now praise the inconceivable merit and virtue of all Buddhas, those Buddhas likewise praise my inconceivable merit and virtue, saying:"
+   }
+  },
+  {
+   "id": "amitabha_sutra.068",
+   "zh": "釋迦牟尼佛，能為甚難希有之事，",
+   "tr": {
+    "en": "\"Śākyamuni Buddha has been able to do what is extremely difficult and rare:"
+   }
+  },
+  {
+   "id": "amitabha_sutra.069",
+   "zh": "能於娑婆國土，五濁惡世：劫濁、見濁、煩惱濁、眾生濁、命濁中，",
+   "tr": {
+    "en": "in the Sahā world, in an evil age of the five turbidities (the turbidity of the age, of views, of afflictions, of beings, and of life),"
+   }
+  },
+  {
+   "id": "amitabha_sutra.070",
+   "zh": "得阿耨多羅三藐三菩提，為諸眾生，說是一切世間難信之法。",
+   "tr": {
+    "en": "to attain anuttara samyak-saṃbodhi and, for the sake of all beings, to teach this Dharma that the whole world finds hard to believe.\""
+   }
+  },
+  {
+   "id": "amitabha_sutra.071",
+   "zh": "舍利弗，當知我於五濁惡世，行此難事，得阿耨多羅三藐三菩提，為一切世間，說此難信之法，是為甚難。",
+   "tr": {
+    "en": "Śāriputra, know that in this evil age of the five turbidities I have done this difficult thing: attained anuttara samyak-saṃbodhi and taught the whole world this Dharma so hard to believe. This is extremely difficult."
+   }
+  },
+  {
+   "id": "amitabha_sutra.072",
+   "zh": "佛說此經已，舍利弗及諸比丘，一切世間天、人、阿修羅等，聞佛所說，歡喜信受，作禮而去。",
+   "tr": {
+    "en": "When the Buddha had finished speaking this sutra, Śāriputra, the bhikṣus, and all the gods, humans, asuras, and others of the world, having heard what the Buddha said, rejoiced, believed and accepted it, bowed, and departed."
+   }
+  }
+ ]
+}

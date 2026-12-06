@@ -1,0 +1,899 @@
+{
+ "id": "great_compassion_mantra",
+ "title": {
+  "zh": "大悲咒",
+  "en": "Great Compassion Mantra (Nīlakaṇṭha Dhāraṇī)"
+ },
+ "aliases": [
+  "大悲咒",
+  "千手千眼無礙大悲心陀羅尼",
+  "大悲心陀羅尼",
+  "Great Compassion Dharani",
+  "Nilakantha Dharani"
+ ],
+ "category": "mantra",
+ "source": {
+  "canon": "T1060",
+  "translator_zh": "伽梵達摩",
+  "text_basis": "Modern 84-line liturgical text (禪門日誦 / 佛門必備課誦本 tradition, as printed in common Taiwan and mainland 早晚課誦本), one segment per numbered line; segment id .NNN = line number, .000 = chanted title. Compared with CBETA T20n1060 (Bhagavaddharma) and J19nB044 諸經日誦集要 (Ming). The modern text differs from those in glyph variants (e.g. 悉吉慄埵 vs 悉吉栗/利埵, 愣 vs 楞, 參 vs 嘇, 摩麼 vs 摩摩/麼麼, 陀囉 vs 陀羅, 醯利 vs 醯唎) and adds 那摩婆薩多 in line 16, which T1060 and the Ming text lack. Some printings have 羯蒙 for 羯懞 in line 27 and 那摩婆薩哆 for 那摩婆薩多. These variants are read the same way, so alignment is unaffected."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans: line-by-line Sanskrit (IAST) restoration from the Chinese transcription, following commonly circulated restorations, with glosses informed by Lokesh Chandra's reconstruction (The Thousand-Armed Avalokiteśvara, 1988). Interpretive; unreviewed",
+   "source": "original draft for sutra-trans; tr.en is a phonetic Sanskrit restoration (not a translation), note.en is an interpretive gloss",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "南無喝囉怛那哆囉夜耶": "na mo he la da na duo la ye ye",
+  "數怛那怛寫": "shu da na da xie",
+  "薩婆薩哆那摩婆薩多那摩婆伽": "sa po sa duo na mo po sa duo na mo po qie",
+  "怛姪他": "da zhi tuo",
+  "度盧度盧罰闍耶帝": "du lu du lu fa she ye di",
+  "摩訶罰闍耶帝": "mo he fa she ye di",
+  "摩麼罰摩囉": "mo mo fa mo la",
+  "室那室那": "shi na shi na",
+  "阿囉參佛囉舍利": "a la shen fo la she li",
+  "罰沙罰參": "fa sha fa shen",
+  "那囉謹墀": "na la jin chi",
+  "地唎瑟尼那": "di li se ni na",
+  "波夜摩那": "bo ye mo na",
+  "摩囉那囉": "mo la na la",
+  "悉囉僧阿穆佉耶": "xi la seng a mu qie ye",
+  "唵悉殿都": "an xi dian du"
+ },
+ "segments": [
+  {
+   "id": "great_compassion_mantra.000",
+   "zh": "千手千眼無礙大悲心陀羅尼",
+   "tr": {
+    "en": "The Great Compassion Dhāraṇī of the Thousand-Handed, Thousand-Eyed One of Unobstructed Great Compassion (Avalokiteśvara)"
+   },
+   "note": {
+    "en": "Title, announced at the start of the chant. The mantra lines that follow are chanted untranslated."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.001",
+   "zh": "南無喝囉怛那．哆囉夜耶",
+   "tr": {
+    "en": "namo ratna-trayāya"
+   },
+   "note": {
+    "en": "Homage to the Triple Gem (Buddha, Dharma, Sangha)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.002",
+   "zh": "南無．阿唎耶",
+   "tr": {
+    "en": "nama āryā-"
+   },
+   "note": {
+    "en": "Homage to the noble…"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.003",
+   "zh": "婆盧羯帝．爍缽囉耶",
+   "tr": {
+    "en": "-valokiteśvarāya"
+   },
+   "note": {
+    "en": "…Avalokiteśvara, the Lord who looks upon the world,"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.004",
+   "zh": "菩提薩埵婆耶",
+   "tr": {
+    "en": "bodhisattvāya"
+   },
+   "note": {
+    "en": "the bodhisattva (awakening being),"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.005",
+   "zh": "摩訶薩埵婆耶",
+   "tr": {
+    "en": "mahāsattvāya"
+   },
+   "note": {
+    "en": "the great being,"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.006",
+   "zh": "摩訶．迦盧尼迦耶",
+   "tr": {
+    "en": "mahākāruṇikāya"
+   },
+   "note": {
+    "en": "the one of great compassion."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.007",
+   "zh": "唵",
+   "tr": {
+    "en": "oṃ"
+   },
+   "note": {
+    "en": "Sacred syllable that opens the invocation."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.008",
+   "zh": "薩皤囉罰曳",
+   "tr": {
+    "en": "sarva-rabhaye"
+   },
+   "note": {
+    "en": "Interpretive: '(to the one who rescues) in all dangers' (cf. sarva-bhayeṣu)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.009",
+   "zh": "數怛那怛寫",
+   "tr": {
+    "en": "śuddhanadasya"
+   },
+   "note": {
+    "en": "Uncertain; often read as '(to the) protector, to him' (cf. trāṇa-karāya tasya)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.010",
+   "zh": "南無．悉吉慄埵．伊蒙阿唎耶",
+   "tr": {
+    "en": "namaskṛtvā imaṃ āryā-"
+   },
+   "note": {
+    "en": "Having bowed to this noble…"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.011",
+   "zh": "婆盧吉帝．室佛囉愣馱婆",
+   "tr": {
+    "en": "-valokiteśvara-raṃdhava"
+   },
+   "note": {
+    "en": "…Avalokiteśvara (last word uncertain; often taken as 'this praise of him')."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.012",
+   "zh": "南無．那囉謹墀",
+   "tr": {
+    "en": "namo nīlakaṇṭha"
+   },
+   "note": {
+    "en": "Homage to the Blue-throated One (Nīlakaṇṭha), an epithet of Avalokiteśvara."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.013",
+   "zh": "醯利摩訶．皤哆沙咩",
+   "tr": {
+    "en": "hrīḥ mahāvadhasame"
+   },
+   "note": {
+    "en": "Uncertain; often interpreted as 'I shall recite the heart (dhāraṇī)' (cf. hṛdayaṃ vartayiṣyāmi)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.014",
+   "zh": "薩婆阿他．豆輸朋",
+   "tr": {
+    "en": "sarvārtha-duśubhaṃ"
+   },
+   "note": {
+    "en": "Interpretive: 'which accomplishes all aims, auspicious' (cf. sarvārtha-sādhanaṃ śubhaṃ)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.015",
+   "zh": "阿逝孕",
+   "tr": {
+    "en": "ajeyaṃ"
+   },
+   "note": {
+    "en": "'Invincible.'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.016",
+   "zh": "薩婆薩哆．那摩婆薩多．那摩婆伽",
+   "tr": {
+    "en": "sarva-sattva namo-vasattva namo-vaga"
+   },
+   "note": {
+    "en": "Interpretive: '(purifying) the path of existence of all beings' (cf. sarva-bhūtānāṃ bhava-mārga)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.017",
+   "zh": "摩罰特豆",
+   "tr": {
+    "en": "mavadudhu"
+   },
+   "note": {
+    "en": "Uncertain; perhaps '…purifying' (cf. viśodhakam)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.018",
+   "zh": "怛姪他",
+   "tr": {
+    "en": "tadyathā"
+   },
+   "note": {
+    "en": "'Thus:' (introduces the core of the mantra)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.019",
+   "zh": "唵．阿婆盧醯",
+   "tr": {
+    "en": "oṃ avaloki"
+   },
+   "note": {
+    "en": "Oṃ, O Seeing One…"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.020",
+   "zh": "盧迦帝",
+   "tr": {
+    "en": "lokate"
+   },
+   "note": {
+    "en": "…who looks upon the world,"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.021",
+   "zh": "迦羅帝",
+   "tr": {
+    "en": "karate"
+   },
+   "note": {
+    "en": "Interpretive: '…who transcends the world' (cf. lokātikrānte)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.022",
+   "zh": "夷醯唎",
+   "tr": {
+    "en": "ehe hare"
+   },
+   "note": {
+    "en": "Interpretive: 'O Hari (remover of suffering)!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.023",
+   "zh": "摩訶菩提薩埵",
+   "tr": {
+    "en": "mahābodhisattva"
+   },
+   "note": {
+    "en": "'O great bodhisattva!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.024",
+   "zh": "薩婆薩婆",
+   "tr": {
+    "en": "sarva sarva"
+   },
+   "note": {
+    "en": "'All, all!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.025",
+   "zh": "摩囉摩囉",
+   "tr": {
+    "en": "mala mala"
+   },
+   "note": {
+    "en": "Interpretive: 'Remember, remember!' (cf. smara smara)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.026",
+   "zh": "摩醯摩醯．唎馱孕",
+   "tr": {
+    "en": "mahi mahi hṛdayaṃ"
+   },
+   "note": {
+    "en": "Interpretive: '…the heart (of the dhāraṇī)!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.027",
+   "zh": "俱盧俱盧．羯懞",
+   "tr": {
+    "en": "kuru kuru karmaṃ"
+   },
+   "note": {
+    "en": "'Do, do the work!' (accomplish the task)"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.028",
+   "zh": "度盧度盧．罰闍耶帝",
+   "tr": {
+    "en": "dhuru dhuru vijayate"
+   },
+   "note": {
+    "en": "Interpretive: 'Hold fast, hold fast, O victorious one!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.029",
+   "zh": "摩訶罰闍耶帝",
+   "tr": {
+    "en": "mahāvijayate"
+   },
+   "note": {
+    "en": "'O greatly victorious one!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.030",
+   "zh": "陀囉陀囉",
+   "tr": {
+    "en": "dhara dhara"
+   },
+   "note": {
+    "en": "'Uphold, uphold!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.031",
+   "zh": "地唎尼",
+   "tr": {
+    "en": "dhiriṇi"
+   },
+   "note": {
+    "en": "Interpretive: 'O upholder (of the earth)…' (cf. dharaṇīṃdhara)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.032",
+   "zh": "室佛囉耶",
+   "tr": {
+    "en": "śvarāya"
+   },
+   "note": {
+    "en": "'…to the Lord!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.033",
+   "zh": "遮囉遮囉",
+   "tr": {
+    "en": "cala cala"
+   },
+   "note": {
+    "en": "'Move, move!' (arise and act)"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.034",
+   "zh": "摩麼罰摩囉",
+   "tr": {
+    "en": "mama vimala"
+   },
+   "note": {
+    "en": "Interpretive: 'O stainless one!' (cf. mala vimala)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.035",
+   "zh": "穆帝隸",
+   "tr": {
+    "en": "muktele"
+   },
+   "note": {
+    "en": "Interpretive: '…of liberated (stainless) form' (cf. amala-mūrte)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.036",
+   "zh": "伊醯伊醯",
+   "tr": {
+    "en": "ehi ehi"
+   },
+   "note": {
+    "en": "'Come, come!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.037",
+   "zh": "室那室那",
+   "tr": {
+    "en": "śina śina"
+   },
+   "note": {
+    "en": "Uncertain; often read as 'destroy (the poison of greed)'."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.038",
+   "zh": "阿囉參．佛囉舍利",
+   "tr": {
+    "en": "āraṣaṃ prasari"
+   },
+   "note": {
+    "en": "Uncertain; often taken as '(the poison of anger)… spread forth (grace)'."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.039",
+   "zh": "罰沙罰參",
+   "tr": {
+    "en": "vaśa vaśaṃ"
+   },
+   "note": {
+    "en": "Uncertain; perhaps 'poison (viṣa)' to be destroyed."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.040",
+   "zh": "佛囉舍耶",
+   "tr": {
+    "en": "prasaya"
+   },
+   "note": {
+    "en": "Interpretive: 'dispel it!' (cf. vināśaya, 'destroy')."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.041",
+   "zh": "呼嚧呼嚧摩囉",
+   "tr": {
+    "en": "hulu hulu mara"
+   },
+   "note": {
+    "en": "Interpretive: 'Quickly, quickly…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.042",
+   "zh": "呼嚧呼嚧醯利",
+   "tr": {
+    "en": "hulu hulu hrīḥ"
+   },
+   "note": {
+    "en": "Interpretive: 'Quickly, quickly, O Hari!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.043",
+   "zh": "娑囉娑囉",
+   "tr": {
+    "en": "sara sara"
+   },
+   "note": {
+    "en": "'Go forth, go forth!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.044",
+   "zh": "悉唎悉唎",
+   "tr": {
+    "en": "siri siri"
+   },
+   "note": {
+    "en": "Invocatory syllables (cf. śrī, 'glory')."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.045",
+   "zh": "蘇嚧蘇嚧",
+   "tr": {
+    "en": "suru suru"
+   },
+   "note": {
+    "en": "Invocatory syllables ('flow, flow')."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.046",
+   "zh": "菩提夜．菩提夜",
+   "tr": {
+    "en": "bodhiya bodhiya"
+   },
+   "note": {
+    "en": "'Awaken, awaken!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.047",
+   "zh": "菩馱夜．菩馱夜",
+   "tr": {
+    "en": "bodhaya bodhaya"
+   },
+   "note": {
+    "en": "'Cause (us) to awaken, cause (us) to awaken!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.048",
+   "zh": "彌帝唎夜",
+   "tr": {
+    "en": "maitreya"
+   },
+   "note": {
+    "en": "'O loving one (maitrī, loving-kindness)!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.049",
+   "zh": "那囉謹墀",
+   "tr": {
+    "en": "nīlakaṇṭha"
+   },
+   "note": {
+    "en": "'O Blue-throated One!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.050",
+   "zh": "地唎瑟尼那",
+   "tr": {
+    "en": "dhṛṣṇina"
+   },
+   "note": {
+    "en": "Interpretive: 'O bold one' (cf. darśanena, 'by your sight')."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.051",
+   "zh": "波夜摩那",
+   "tr": {
+    "en": "payamana"
+   },
+   "note": {
+    "en": "Interpretive: 'gladden the mind' (cf. prahlādaya manaḥ)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.052",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!' A closing exclamation of offering ('so be it', 'hail')."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.053",
+   "zh": "悉陀夜",
+   "tr": {
+    "en": "siddhāya"
+   },
+   "note": {
+    "en": "'To the accomplished one…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.054",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.055",
+   "zh": "摩訶悉陀夜",
+   "tr": {
+    "en": "mahāsiddhāya"
+   },
+   "note": {
+    "en": "'To the greatly accomplished one…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.056",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.057",
+   "zh": "悉陀喻藝",
+   "tr": {
+    "en": "siddhayoge-"
+   },
+   "note": {
+    "en": "'To the lord of accomplished yogins…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.058",
+   "zh": "室皤囉耶",
+   "tr": {
+    "en": "-śvarāya"
+   },
+   "note": {
+    "en": "'…to the Lord…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.059",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.060",
+   "zh": "那囉謹墀",
+   "tr": {
+    "en": "nīlakaṇṭhi"
+   },
+   "note": {
+    "en": "'To the Blue-throated One…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.061",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.062",
+   "zh": "摩囉那囉",
+   "tr": {
+    "en": "maraṇara"
+   },
+   "note": {
+    "en": "Uncertain; possibly 'to the boar-faced one' (cf. varāha-mukha)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.063",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.064",
+   "zh": "悉囉僧．阿穆佉耶",
+   "tr": {
+    "en": "śira siṃha mukhāya"
+   },
+   "note": {
+    "en": "'To the lion-faced one…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.065",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.066",
+   "zh": "娑婆摩訶．阿悉陀夜",
+   "tr": {
+    "en": "sarva mahā asiddhāya"
+   },
+   "note": {
+    "en": "Interpretive: 'To the one of all great accomplishments…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.067",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.068",
+   "zh": "者吉囉．阿悉陀夜",
+   "tr": {
+    "en": "cakra asiddhāya"
+   },
+   "note": {
+    "en": "'To the bearer of the wheel (cakra)…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.069",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.070",
+   "zh": "波陀摩．羯悉陀夜",
+   "tr": {
+    "en": "padma kastāya"
+   },
+   "note": {
+    "en": "'To the one with a lotus in hand (padma-hasta)…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.071",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.072",
+   "zh": "那囉謹墀．皤伽囉耶",
+   "tr": {
+    "en": "nīlakaṇṭha vagalāya"
+   },
+   "note": {
+    "en": "'To the Blue-throated One…' (second word uncertain; sometimes read as 'tiger(-skin-clad)', vyāghra)."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.073",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.074",
+   "zh": "摩婆利．勝羯囉夜",
+   "tr": {
+    "en": "mavari śaṅkharāya"
+   },
+   "note": {
+    "en": "Interpretive: 'To the bearer of the conch (śaṅkha)…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.075",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.076",
+   "zh": "南無喝囉怛那．哆囉夜耶",
+   "tr": {
+    "en": "namo ratna-trayāya"
+   },
+   "note": {
+    "en": "Homage to the Triple Gem."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.077",
+   "zh": "南無阿唎耶",
+   "tr": {
+    "en": "nama āryā-"
+   },
+   "note": {
+    "en": "Homage to the noble…"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.078",
+   "zh": "婆嚧吉帝",
+   "tr": {
+    "en": "-valokite-"
+   },
+   "note": {
+    "en": "…Avalokite-"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.079",
+   "zh": "爍皤囉夜",
+   "tr": {
+    "en": "-śvarāya"
+   },
+   "note": {
+    "en": "-śvara."
+   }
+  },
+  {
+   "id": "great_compassion_mantra.080",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.081",
+   "zh": "唵．悉殿都",
+   "tr": {
+    "en": "oṃ siddhyantu"
+   },
+   "note": {
+    "en": "'Oṃ, may (they) be accomplished:'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.082",
+   "zh": "漫多囉",
+   "tr": {
+    "en": "mantra"
+   },
+   "note": {
+    "en": "'…the mantra…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.083",
+   "zh": "跋陀耶",
+   "tr": {
+    "en": "padāya"
+   },
+   "note": {
+    "en": "'…its words (pada)…'"
+   }
+  },
+  {
+   "id": "great_compassion_mantra.084",
+   "zh": "娑婆訶",
+   "tr": {
+    "en": "svāhā"
+   },
+   "note": {
+    "en": "'Svāhā!'"
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "pure_land_vow",
+ "title": {
+  "zh": "大慈菩薩發願偈",
+  "en": "Great Compassion Bodhisattva's Verse of Vows"
+ },
+ "aliases": [
+  "發願文",
+  "發願偈",
+  "十方三世佛阿彌陀第一"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition). Verse by 大慈菩薩 (Song). Text as in CBETA J19nB044 諸經日誦集要 and J32nB277 雲棲法彙; 至心 follows Yunqi (J19: 志心, same reading). The Ming text repeats 虛空有盡，我願無窮 twice, and some books add 情與無情，同圓種智. Temples using the 淨土文 (稽首西方安樂國… / 一心皈命極樂世界…) instead need a separate text."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "見佛了生死": "jian fo liao sheng si"
+ },
+ "segments": [
+  {
+   "id": "pure_land_vow.001",
+   "zh": "十方三世佛，阿彌陀第一，九品度眾生，威德無窮極。",
+   "tr": {
+    "en": "Of all the Buddhas of the ten directions and three times, Amitābha is foremost, delivering beings through the nine grades of birth, with majestic virtue without limit."
+   }
+  },
+  {
+   "id": "pure_land_vow.002",
+   "zh": "我今大皈依，懺悔三業罪，凡有諸福善，至心用迴向。",
+   "tr": {
+    "en": "I now take refuge wholeheartedly and repent the wrongs of body, speech, and mind; whatever merit and good I have, I sincerely dedicate."
+   }
+  },
+  {
+   "id": "pure_land_vow.003",
+   "zh": "願同念佛人，感應隨時現，臨終西方境，分明在目前。",
+   "tr": {
+    "en": "May all who recite the Buddha's name together receive a response whenever it is needed, and at the end of life see the Western Land clearly before their eyes."
+   }
+  },
+  {
+   "id": "pure_land_vow.004",
+   "zh": "見聞皆精進，同生極樂國，見佛了生死，如佛度一切。",
+   "tr": {
+    "en": "May all who see or hear this practice with diligence and be born together in the Land of Ultimate Bliss; seeing the Buddha, may they end birth and death and, like the Buddha, save all beings."
+   }
+  },
+  {
+   "id": "pure_land_vow.005",
+   "zh": "無邊煩惱斷，無量法門修，誓願度眾生，總願成佛道。",
+   "tr": {
+    "en": "Endless afflictions I will cut off, countless Dharma gates I will practice; I vow to save all beings, and above all to attain the Buddha Way."
+   }
+  },
+  {
+   "id": "pure_land_vow.006",
+   "zh": "虛空有盡，我願無窮。",
+   "tr": {
+    "en": "Space may come to an end, but my vows are without end."
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "sutra_opening_verse",
+ "title": {
+  "zh": "開經偈",
+  "en": "sutra_opening_verse"
+ },
+ "category": "sutra",
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "fixture",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "sutra_opening_verse.000",
+   "zh": "無上甚深微妙法，百千萬劫難遭遇，",
+   "tr": {
+    "en": "[sutra_opening_verse 0]"
+   }
+  },
+  {
+   "id": "sutra_opening_verse.001",
+   "zh": "我今見聞得受持，願解如來真實義。",
+   "tr": {
+    "en": "[sutra_opening_verse 1]"
+   }
+  }
+ ]
+}

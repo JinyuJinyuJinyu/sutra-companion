@@ -1,0 +1,25 @@
+{
+ "id": "nianfo",
+ "title": {
+  "zh": "念佛",
+  "en": "Recitation of Amitabha's name"
+ },
+ "category": "liturgy",
+ "translations": {
+  "en": {
+   "translator": "fixture",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "nianfo.000",
+   "zh": "南無阿彌陀佛",
+   "tr": {
+    "en": "Homage to Amitābha Buddha"
+   },
+   "repeat": 10
+  }
+ ]
+}

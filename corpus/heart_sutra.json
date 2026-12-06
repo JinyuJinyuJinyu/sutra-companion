@@ -1,0 +1,127 @@
+{
+ "id": "heart_sutra",
+ "title": {
+  "zh": "般若波羅蜜多心經",
+  "en": "Heart Sutra"
+ },
+ "aliases": [
+  "心經",
+  "般若心經",
+  "摩訶般若波羅蜜多心經",
+  "Heart of Prajñā Pāramitā Sutra"
+ ],
+ "category": "sutra",
+ "source": {
+  "canon": "T0251",
+  "translator_zh": "玄奘",
+  "text_basis": "CBETA T08n0251 (Xuanzang), adapted to the modern Chinese liturgy (課誦本 / 禪門日誦 tradition): mantra spelled 揭諦揭諦，波羅揭諦，波羅僧揭諦，菩提薩婆訶 (Taishō: 揭帝揭帝般羅揭帝般羅僧揭帝菩提莎婆訶). Cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy), which has the same liturgical wording. Title segment (.000) is chanted at the start."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "heart_sutra.000",
+   "zh": "般若波羅蜜多心經",
+   "tr": {
+    "en": "The Heart Sutra of Prajñā Pāramitā (the Perfection of Wisdom)"
+   },
+   "note": {
+    "en": "Title, announced at the start of the chant."
+   }
+  },
+  {
+   "id": "heart_sutra.001",
+   "zh": "觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。",
+   "tr": {
+    "en": "When Avalokiteśvara Bodhisattva was practicing the profound prajñā pāramitā, the Bodhisattva clearly saw that the five aggregates are all empty, and so passed beyond all suffering and distress."
+   }
+  },
+  {
+   "id": "heart_sutra.002",
+   "zh": "舍利子，色不異空，空不異色，色即是空，空即是色，受想行識，亦復如是。",
+   "tr": {
+    "en": "Śāriputra, form is not different from emptiness, and emptiness is not different from form; form is emptiness, and emptiness is form. Feeling, perception, mental formations, and consciousness are also like this."
+   }
+  },
+  {
+   "id": "heart_sutra.003",
+   "zh": "舍利子，是諸法空相，不生不滅，不垢不淨，不增不減。",
+   "tr": {
+    "en": "Śāriputra, all dharmas have the mark of emptiness: they are neither arising nor ceasing, neither defiled nor pure, neither increasing nor decreasing."
+   }
+  },
+  {
+   "id": "heart_sutra.004",
+   "zh": "是故空中無色，無受想行識，無眼耳鼻舌身意，無色聲香味觸法，無眼界，乃至無意識界。",
+   "tr": {
+    "en": "Therefore, in emptiness there is no form, no feeling, perception, mental formations, or consciousness; no eye, ear, nose, tongue, body, or mind; no form, sound, smell, taste, touch, or mental objects; no realm of the eye, and so on up to no realm of mind-consciousness."
+   }
+  },
+  {
+   "id": "heart_sutra.005",
+   "zh": "無無明，亦無無明盡，乃至無老死，亦無老死盡。",
+   "tr": {
+    "en": "There is no ignorance and no end of ignorance, and so on up to no old age and death and no end of old age and death."
+   }
+  },
+  {
+   "id": "heart_sutra.006",
+   "zh": "無苦集滅道，無智亦無得。",
+   "tr": {
+    "en": "There is no suffering, no origin of suffering, no cessation, and no path; there is no wisdom and no attainment."
+   }
+  },
+  {
+   "id": "heart_sutra.007",
+   "zh": "以無所得故，菩提薩埵，依般若波羅蜜多故，心無罣礙。",
+   "tr": {
+    "en": "Because there is nothing to attain, the bodhisattva relies on prajñā pāramitā, and so the mind has no hindrance."
+   }
+  },
+  {
+   "id": "heart_sutra.008",
+   "zh": "無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。",
+   "tr": {
+    "en": "Having no hindrance, there is no fear; far beyond upside-down, dreamlike thinking, the bodhisattva reaches ultimate nirvāṇa."
+   }
+  },
+  {
+   "id": "heart_sutra.009",
+   "zh": "三世諸佛，依般若波羅蜜多故，得阿耨多羅三藐三菩提。",
+   "tr": {
+    "en": "All Buddhas of the three times rely on prajñā pāramitā and so attain anuttara samyak-saṃbodhi, unsurpassed, complete and perfect awakening."
+   }
+  },
+  {
+   "id": "heart_sutra.010",
+   "zh": "故知般若波羅蜜多，是大神咒，是大明咒，是無上咒，是無等等咒，能除一切苦，真實不虛。",
+   "tr": {
+    "en": "Therefore know that prajñā pāramitā is the great spiritual mantra, the great bright mantra, the unsurpassed mantra, the unequaled mantra. It can remove all suffering; it is true and not false."
+   }
+  },
+  {
+   "id": "heart_sutra.011",
+   "zh": "故說般若波羅蜜多咒，即說咒曰：",
+   "tr": {
+    "en": "So the mantra of prajñā pāramitā is spoken. It says:"
+   }
+  },
+  {
+   "id": "heart_sutra.012",
+   "zh": "揭諦揭諦，波羅揭諦，波羅僧揭諦，菩提薩婆訶。",
+   "tr": {
+    "en": "gate gate pāragate pārasaṃgate bodhi svāhā"
+   },
+   "note": {
+    "en": "Mantra, chanted untranslated. Interpretive gloss: 'Gone, gone, gone beyond, gone altogether beyond: awakening, svāhā!' (svāhā is a closing exclamation, roughly 'so be it' / 'hail')."
+   }
+  }
+ ]
+}

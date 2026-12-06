@@ -1,0 +1,43 @@
+{
+ "id": "repentance_verse",
+ "title": {
+  "zh": "懺悔偈",
+  "en": "Verse of Repentance"
+ },
+ "aliases": [
+  "懺悔偈",
+  "懺悔文",
+  "往昔所造諸惡業"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy); identical to the Ming text. From the Avataṃsaka Sūtra, Samantabhadra's vows (T0293, 般若 tr.), which has 一切我今皆懺悔. Often chanted three times.",
+  "canon": "T0293",
+  "translator_zh": "般若"
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "repentance_verse.001",
+   "zh": "往昔所造諸惡業，皆由無始貪瞋癡，",
+   "tr": {
+    "en": "All the harmful karma I have created in the past arises from beginningless greed, anger, and delusion."
+   }
+  },
+  {
+   "id": "repentance_verse.002",
+   "zh": "從身語意之所生，一切我今皆懺悔。",
+   "tr": {
+    "en": "Born of my body, speech, and mind, all of it I now repent."
+   }
+  }
+ ]
+}

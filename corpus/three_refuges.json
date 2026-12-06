@@ -1,0 +1,63 @@
+{
+ "id": "three_refuges",
+ "title": {
+  "zh": "三皈依",
+  "en": "The Threefold Refuge"
+ },
+ "aliases": [
+  "三皈依",
+  "三歸依",
+  "自皈依佛"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy). Wording from the Avataṃsaka Sūtra (T0279 淨行品), with 自皈依 in place of 自歸於. Some temples end without 和南聖眾.",
+  "canon": "T0279 (淨行品)",
+  "translator_zh": "實叉難陀"
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "深入經藏": "shen ru jing zang"
+ },
+ "segments": [
+  {
+   "id": "three_refuges.001",
+   "zh": "自皈依佛，當願眾生，體解大道，發無上心。",
+   "tr": {
+    "en": "I take refuge in the Buddha, wishing that all beings understand the great Way and bring forth the unsurpassed mind of awakening."
+   }
+  },
+  {
+   "id": "three_refuges.002",
+   "zh": "自皈依法，當願眾生，深入經藏，智慧如海。",
+   "tr": {
+    "en": "I take refuge in the Dharma, wishing that all beings deeply enter the treasury of the sutras, with wisdom as vast as the sea."
+   }
+  },
+  {
+   "id": "three_refuges.003",
+   "zh": "自皈依僧，當願眾生，統理大眾，一切無礙。",
+   "tr": {
+    "en": "I take refuge in the Sangha, wishing that all beings guide the great assembly in harmony, wholly without obstruction."
+   }
+  },
+  {
+   "id": "three_refuges.004",
+   "zh": "和南聖眾。",
+   "tr": {
+    "en": "With palms joined, I bow to the noble assembly."
+   },
+   "note": {
+    "en": "和南 transliterates Sanskrit vandana, a respectful bow."
+   }
+  }
+ ]
+}

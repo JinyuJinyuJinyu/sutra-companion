@@ -1,0 +1,54 @@
+{
+ "id": "four_great_vows",
+ "title": {
+  "zh": "四弘誓願",
+  "en": "The Four Great Vows"
+ },
+ "aliases": [
+  "四弘誓願",
+  "眾生無邊誓願度"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy); identical in both. Often chanted three times as a whole. Some liturgies add a second stanza beginning 自性眾生誓願度."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "four_great_vows.001",
+   "zh": "眾生無邊誓願度，",
+   "tr": {
+    "en": "Living beings are countless: I vow to liberate them all."
+   }
+  },
+  {
+   "id": "four_great_vows.002",
+   "zh": "煩惱無盡誓願斷，",
+   "tr": {
+    "en": "Afflictions are endless: I vow to end them all."
+   }
+  },
+  {
+   "id": "four_great_vows.003",
+   "zh": "法門無量誓願學，",
+   "tr": {
+    "en": "Dharma gates are measureless: I vow to learn them all."
+   }
+  },
+  {
+   "id": "four_great_vows.004",
+   "zh": "佛道無上誓願成。",
+   "tr": {
+    "en": "The Buddha Way is unsurpassed: I vow to attain it."
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "nianfo",
+ "title": {
+  "zh": "念佛",
+  "en": "Recitation of Amitābha Buddha's Name"
+ },
+ "aliases": [
+  "念佛",
+  "南無阿彌陀佛",
+  "佛號"
+ ],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy). Follows 讚佛偈 in the morning and evening services. Repeat counts are typical, not fixed: the operator or tracker should expect more or fewer."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "nianfo.001",
+   "zh": "南無西方極樂世界，三十六萬億，一十一萬九千五百，同名同號，大慈大悲，阿彌陀佛。",
+   "tr": {
+    "en": "Homage to the greatly kind and compassionate Amitābha Buddha of the Western Land of Ultimate Bliss, one of thirty-six trillion, one hundred nineteen thousand, five hundred Buddhas of the same name."
+   },
+   "note": {
+    "en": "Chanted once, slowly, by the leader or the assembly. Some temples use the short form 南無西方極樂世界，大慈大悲阿彌陀佛."
+   }
+  },
+  {
+   "id": "nianfo.002",
+   "zh": "南無阿彌陀佛",
+   "tr": {
+    "en": "Homage to Amitābha Buddha."
+   },
+   "note": {
+    "en": "Repeated many times, often while circumambulating (繞佛); the count varies."
+   },
+   "repeat": 10
+  },
+  {
+   "id": "nianfo.003",
+   "zh": "阿彌陀佛",
+   "tr": {
+    "en": "Amitābha Buddha."
+   },
+   "note": {
+    "en": "Four-syllable form, repeated many times, often while seated; the count varies."
+   },
+   "repeat": 10
+  },
+  {
+   "id": "nianfo.004",
+   "zh": "南無觀世音菩薩",
+   "tr": {
+    "en": "Homage to Avalokiteśvara (Guanyin) Bodhisattva."
+   },
+   "note": {
+    "en": "Chanted three times."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "nianfo.005",
+   "zh": "南無大勢至菩薩",
+   "tr": {
+    "en": "Homage to Mahāsthāmaprāpta Bodhisattva."
+   },
+   "note": {
+    "en": "Chanted three times."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "nianfo.006",
+   "zh": "南無清淨大海眾菩薩",
+   "tr": {
+    "en": "Homage to the bodhisattvas of the pure, ocean-wide assembly."
+   },
+   "note": {
+    "en": "Chanted three times."
+   },
+   "repeat": 3
+  }
+ ]
+}

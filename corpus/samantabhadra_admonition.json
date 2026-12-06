@@ -1,0 +1,41 @@
+{
+ "id": "samantabhadra_admonition",
+ "title": {
+  "zh": "普賢警眾偈",
+  "en": "Samantabhadra's Verse of Admonition"
+ },
+ "aliases": [
+  "普賢警眾偈",
+  "警眾偈",
+  "是日已過"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy). The Ming text has 如救頭然 and 甚勿放逸; modern books print 如救頭燃 and 慎勿放逸 (頭然/頭燃 are read the same way; 甚/慎 are both shen)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "samantabhadra_admonition.001",
+   "zh": "是日已過，命亦隨減，如少水魚，斯有何樂？",
+   "tr": {
+    "en": "This day has passed, and our life is shorter by as much; like fish in a shrinking pool, what joy is there in this?"
+   }
+  },
+  {
+   "id": "samantabhadra_admonition.002",
+   "zh": "大眾！當勤精進，如救頭燃，但念無常，慎勿放逸。",
+   "tr": {
+    "en": "Great assembly! Strive diligently, as if putting out a fire on your own head. Be mindful only of impermanence, and take care not to be lax."
+   }
+  }
+ ]
+}

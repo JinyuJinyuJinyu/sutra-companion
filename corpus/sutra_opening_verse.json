@@ -1,0 +1,40 @@
+{
+ "id": "sutra_opening_verse",
+ "title": {
+  "zh": "開經偈",
+  "en": "Verse for Opening a Sutra"
+ },
+ "aliases": [
+  "開經偈",
+  "無上甚深微妙法"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition, as printed in common 早晚課誦本), cross-checked against CBETA J19nB044 諸經日誦集要 (Ming liturgy); identical in both. Attributed to Empress Wu Zetian."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "sutra_opening_verse.001",
+   "zh": "無上甚深微妙法，百千萬劫難遭遇，",
+   "tr": {
+    "en": "The unsurpassed, profound, subtle and wondrous Dharma is hard to encounter in hundreds of thousands of millions of kalpas."
+   }
+  },
+  {
+   "id": "sutra_opening_verse.002",
+   "zh": "我今見聞得受持，願解如來真實義。",
+   "tr": {
+    "en": "Now that I can see, hear, receive and uphold it, may I understand the true meaning of the Tathāgata's teaching."
+   }
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "weituo_praise",
+ "title": {
+  "zh": "韋馱讚",
+  "en": "Praise of Skanda (Weituo)"
+ },
+ "aliases": [
+  "韋馱讚",
+  "韋馱天將"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition). Text as in CBETA J32nB277 雲棲法彙 (Yunqi Zhuhong), which ends with 南無普眼菩薩; modern books add 摩訶薩. Closes the morning service in many temples."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "weituo_praise.001",
+   "zh": "韋馱天將，菩薩化身，擁護佛法誓弘深，",
+   "tr": {
+    "en": "General Weituo of the heavens, a manifestation of a bodhisattva, whose vow to protect the Buddha's Dharma is vast and deep,"
+   }
+  },
+  {
+   "id": "weituo_praise.002",
+   "zh": "寶杵鎮魔軍，功德難倫，祈禱副群心。",
+   "tr": {
+    "en": "subdues the armies of Māra with the jeweled vajra-pestle; incomparable in merit, Weituo answers the prayers of all hearts."
+   }
+  },
+  {
+   "id": "weituo_praise.003",
+   "zh": "南無普眼菩薩摩訶薩",
+   "tr": {
+    "en": "Homage to the Bodhisattva Mahāsattva Universal Eye."
+   },
+   "note": {
+    "en": "Chanted three times. Some books have 南無護法韋馱尊天菩薩."
+   },
+   "repeat": 3
+  }
+ ]
+}

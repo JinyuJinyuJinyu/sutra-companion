@@ -1,0 +1,31 @@
+{
+ "id": "evening_service",
+ "title": {
+  "zh": "晚課",
+  "en": "Evening Service"
+ },
+ "texts": [
+  "lotus_pool_invocation",
+  "amitabha_sutra",
+  "rebirth_mantra",
+  "rebirth_mantra",
+  "rebirth_mantra",
+  "great_repentance",
+  "praise_amitabha",
+  "nianfo",
+  "pure_land_vow",
+  "three_refuges",
+  "qielan_praise",
+  "dedication_verse",
+  "samantabhadra_admonition"
+ ],
+ "todo": [
+  {
+   "id": "mengshan_food_offering",
+   "zh": "蒙山施食儀",
+   "position": 6,
+   "after": "great_repentance"
+  }
+ ],
+ "notes": "Common Chinese Mahayana evening service (暮時課誦). The 往生咒 is listed three times because it is normally chanted three times. On alternate days 禮佛大懺悔文 may be replaced, and some temples substitute the 八十八佛 or omit the 蒙山施食. Placement of 普賢警眾偈 varies: here it closes the service as in the Ming 諸經日誦集要; some books place it earlier. 'todo' lists texts in this order that are not yet in the corpus."
+}

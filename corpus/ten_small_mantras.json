@@ -1,0 +1,509 @@
+{
+ "id": "ten_small_mantras",
+ "title": {
+  "zh": "十小咒",
+  "en": "The Ten Short Mantras"
+ },
+ "aliases": [
+  "十小咒",
+  "Ten Small Mantras"
+ ],
+ "category": "mantra",
+ "source": {
+  "canon": "various (T0956/T1080 如意輪, T0963 消災, T1077 準提, T0937 無量壽, T0449 藥師, T1484, T0368 往生, T0665 金光明 吉祥天女 …)",
+  "text_basis": "Modern liturgical text of the morning-service 十小咒 (禪門日誦 / 佛門必備課誦本). Compared with CBETA J19nB044 諸經日誦集要 (Ming), the earliest attested grouping, and with the Chinese text in English Wikipedia's 'Ten Small Mantras' article. Choices: modern 佛馱耶/斫羯囉/爍囉阿羯利/唵跋喇陀/缽亶謎吽 (Ming 佛陀耶/斫揭囉/爍囉阿揭利/唵缽刺陀/缽亶迷吽); 颯哆喃/折戾主戾 (Ming 薩哆喃/折隸主隸); 聖無量壽 uses the CBETA/Ming spelling 密沓/實執沓/牒左/怛塔/怛你也塔/述沓 (some modern books print 打/爹/他, which are read the same way in chanting), with ending 叭哩瓦哩娑訶 (Ming 莎喝); 觀音靈感真言 (Ming title 觀音感應真言) uses 叭彌, 丟忒, 捺麻 (Ming 叭𡄣, 哪麻); 七佛滅罪 陀羅尼帝, 真陵乾帝; 吉祥天女 阿利那 (Ming 阿夜那). The 往生咒 (#9) is the same text as rebirth_mantra.json. The titles are not included as chanted segments: each mantra's first segment names it in note.en. Phrases follow the 課誦本's ． punctuation, grouped into display-sized segments."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans: Sanskrit (IAST) restorations following commonly circulated reconstructions; glosses are interpretive and several restorations (功德寶山, 觀音靈感, 七佛滅罪, 吉祥天女) are uncertain; unreviewed. The two Chinese verse lines of the 準提 preface are translated rather than restored.",
+   "source": "original draft for sutra-trans; tr.en is a phonetic Sanskrit restoration (not a translation), except where noted; note.en is an interpretive gloss",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "怛姪他唵斫羯囉伐底震多末尼摩訶缽蹬謎": "da zhi tuo an zhuo jie la fa di zhen duo mo ni mo he bo deng mi",
+  "嚕嚕嚕嚕底瑟吒爍囉阿羯利沙夜吽癹莎訶": "lu lu lu lu di se zha shuo la a jie li sha ye hong ba suo he",
+  "怛姪他唵佉佉佉呬佉呬吽吽": "da zhi tuo an qie qie qie xi qie xi hong hong",
+  "底瑟奼底瑟奼瑟致哩瑟致哩娑癹吒娑癹吒": "di se zha di se zha se zhi li se zhi li suo ba zha suo ba zha",
+  "唵悉帝護嚕嚕悉都嚕": "an xi di hu lu lu xi du lu",
+  "怛姪他唵折戾主戾準提娑婆訶": "da zhi tuo an zhe li zhu li zhun ti suo po he",
+  "哿哿捺桑馬兀哿帝莎巴瓦比述帝": "ge ge na sang ma wu ge di suo ba wa bi shu di",
+  "南無薄伽伐帝鞞殺社窶嚕薜琉璃缽喇婆喝囉闍也": "na mo bo qie fa di pi sha she ju lu bi liu li bo la po he la she ye",
+  "怛他揭多也阿囉喝帝三藐三勃陀耶": "da tuo jie duo ye a la he di san miao san bo tuo ye",
+  "怛姪他唵鞞殺逝鞞殺逝鞞殺社三沒揭帝莎訶": "da zhi tuo an pi sha shi pi sha shi pi sha she san mo jie di suo he",
+  "唵嘛呢叭彌吽": "an ma ni ba mi hong",
+  "麻曷倪牙納積都特巴達積特些納": "ma he ni ya na ji du te ba da ji te xie na",
+  "微達哩葛薩而斡而塔卜哩悉塔葛": "wei da li ge sa er wo er ta bu li xi ta ge",
+  "納補囉納納卜哩丟忒班納捺麻嚧吉說囉耶莎訶": "na bu la na na bu li diu te ban na na ma lu ji shuo la ye suo he",
+  "毗黎你帝摩訶伽帝真陵乾帝莎婆訶": "pi li ni di mo he qie di zhen ling qian di suo po he",
+  "阿彌利都婆毗阿彌利哆悉耽婆毗": "a mi li du po pi a mi li duo xi dan po pi",
+  "伽彌膩伽伽那枳多迦利娑婆訶": "qie mi ni qie qie na zhi duo jia li suo po he",
+  "怛你也他波利富樓那遮利三曼陀達舍尼": "da ni ye ta bo li fu lou na zhe li san man tuo da she ni",
+  "富隸那阿利那達摩帝": "fu li na a li na da mo di",
+  "摩訶毗鼓畢帝摩訶彌勒帝": "mo he pi gu bi di mo he mi le di"
+ },
+ "segments": [
+  {
+   "id": "ten_small_mantras.001",
+   "zh": "南無佛馱耶．南無達摩耶．南無僧伽耶．",
+   "tr": {
+    "en": "namo buddhāya namo dharmāya namaḥ saṅghāya"
+   },
+   "note": {
+    "en": "Mantra 1 of 10: 如意寶輪王陀羅尼 (Wish-Fulfilling Jewel Wheel King Dhāraṇī (Cintāmaṇicakra)). Homage to the Buddha, the Dharma, and the Sangha."
+   }
+  },
+  {
+   "id": "ten_small_mantras.002",
+   "zh": "南無觀自在菩薩摩訶薩．具大悲心者．",
+   "tr": {
+    "en": "nama āryāvalokiteśvarāya bodhisattvāya mahāsattvāya mahākāruṇikāya"
+   },
+   "note": {
+    "en": "Homage to Avalokiteśvara Bodhisattva Mahāsattva, the one of great compassion. (具大悲心者 is Chinese: 'one endowed with the mind of great compassion'.)"
+   }
+  },
+  {
+   "id": "ten_small_mantras.003",
+   "zh": "怛姪他．唵．斫羯囉伐底．震多末尼．摩訶．缽蹬謎．",
+   "tr": {
+    "en": "tadyathā oṃ cakravarti cintāmaṇi mahāpadme"
+   },
+   "note": {
+    "en": "Thus: Oṃ, wheel-turning wish-fulfilling jewel, great lotus!"
+   }
+  },
+  {
+   "id": "ten_small_mantras.004",
+   "zh": "嚕嚕嚕嚕．底瑟吒．爍囉阿羯利．沙夜吽．癹莎訶．",
+   "tr": {
+    "en": "ru ru ru ru tiṣṭha jvala ākarṣāya hūṃ phaṭ svāhā"
+   },
+   "note": {
+    "en": "Interpretive: 'Ru ru ru ru! Stand firm! Blazing one, draw (us) near! Hūṃ phaṭ svāhā.'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.005",
+   "zh": "唵．缽蹋摩．震多末尼．爍囉吽．",
+   "tr": {
+    "en": "oṃ padma cintāmaṇi jvala hūṃ"
+   },
+   "note": {
+    "en": "Heart mantra: 'Oṃ, lotus wish-fulfilling jewel, blaze! Hūṃ.'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.006",
+   "zh": "唵．跋喇陀．缽亶謎吽。",
+   "tr": {
+    "en": "oṃ varada padme hūṃ"
+   },
+   "note": {
+    "en": "Secondary heart mantra: 'Oṃ, giver of boons, O lotus, hūṃ!'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.007",
+   "zh": "曩謨三滿哆．母馱喃．阿缽囉底．賀多舍．娑曩喃．",
+   "tr": {
+    "en": "namaḥ samanta-buddhānām apratihata-śāsanānām"
+   },
+   "note": {
+    "en": "Mantra 2 of 10: 消災吉祥神咒 (Auspicious Spirit Mantra for Averting Disasters). Homage to all the Buddhas, whose teaching is unobstructed."
+   }
+  },
+  {
+   "id": "ten_small_mantras.008",
+   "zh": "怛姪他．唵．佉佉．佉呬．佉呬．吽吽．",
+   "tr": {
+    "en": "tadyathā oṃ kha kha khāhi khāhi hūṃ hūṃ"
+   },
+   "note": {
+    "en": "Interpretive: 'Thus: Oṃ! Kha kha! Devour, devour (calamity)! Hūṃ hūṃ!'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.009",
+   "zh": "入嚩囉．入嚩囉．缽囉入嚩囉．缽囉入嚩囉．",
+   "tr": {
+    "en": "jvala jvala prajvala prajvala"
+   },
+   "note": {
+    "en": "'Blaze, blaze! Blaze forth, blaze forth!'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.010",
+   "zh": "底瑟奼．底瑟奼．瑟致哩．瑟致哩．娑癹吒．娑癹吒．",
+   "tr": {
+    "en": "tiṣṭha tiṣṭha ṣṭiri ṣṭiri sphaṭ sphaṭ"
+   },
+   "note": {
+    "en": "Interpretive: 'Stand firm, stand firm! … Burst, burst (the obstacles)!'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.011",
+   "zh": "扇底迦．室哩曳．娑嚩訶。",
+   "tr": {
+    "en": "śāntika śriye svāhā"
+   },
+   "note": {
+    "en": "'For peace and good fortune, svāhā!'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.012",
+   "zh": "南無佛馱耶．南無達摩耶．南無僧伽耶．",
+   "tr": {
+    "en": "namo buddhāya namo dharmāya namaḥ saṅghāya"
+   },
+   "note": {
+    "en": "Mantra 3 of 10: 功德寶山神咒 (Spirit Mantra of the Jewel Mountain of Merit). Homage to the Buddha, the Dharma, and the Sangha."
+   }
+  },
+  {
+   "id": "ten_small_mantras.013",
+   "zh": "唵．悉帝護嚕嚕．悉都嚕．",
+   "tr": {
+    "en": "oṃ siddhi hulu hulu sidhulu"
+   },
+   "note": {
+    "en": "Interpretive: 'Oṃ, accomplishment! Quickly, quickly…'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.014",
+   "zh": "只利波．吉利婆．悉達哩．布嚕哩．娑嚩訶。",
+   "tr": {
+    "en": "kṛpa kṛpa siddhāni pūrāṇi svāhā"
+   },
+   "note": {
+    "en": "Interpretive: '…(by) compassion, may all accomplishments be fulfilled, svāhā!' Reconstruction uncertain."
+   }
+  },
+  {
+   "id": "ten_small_mantras.015",
+   "zh": "稽首皈依蘇悉帝．頭面頂禮七俱胝．",
+   "tr": {
+    "en": "I bow my head and take refuge in the Accomplished One (susiddhi); with my forehead at their feet I pay homage to the seven koṭis (of Buddhas)."
+   },
+   "note": {
+    "en": "Mantra 4 of 10: 佛母準提神咒 (Cundī Mantra of the Buddha-Mother). Introductory verse in Chinese (not a mantra); tr.en is a translation."
+   }
+  },
+  {
+   "id": "ten_small_mantras.016",
+   "zh": "我今稱讚大準提．惟願慈悲垂加護．",
+   "tr": {
+    "en": "I now praise the great Cundī: in compassion, please bestow your protection."
+   },
+   "note": {
+    "en": "Introductory verse in Chinese; tr.en is a translation."
+   }
+  },
+  {
+   "id": "ten_small_mantras.017",
+   "zh": "南無颯哆喃．三藐三菩陀．俱胝喃．",
+   "tr": {
+    "en": "namaḥ saptānāṃ samyaksaṃbuddha-koṭīnāṃ"
+   },
+   "note": {
+    "en": "Homage to the seven koṭis of perfectly awakened Buddhas."
+   }
+  },
+  {
+   "id": "ten_small_mantras.018",
+   "zh": "怛姪他．唵．折戾主戾．準提娑婆訶。",
+   "tr": {
+    "en": "tadyathā oṃ cale cule cundi svāhā"
+   },
+   "note": {
+    "en": "Thus: 'Oṃ cale cule cundī svāhā' (invocation of Cundī; the syllables are not glossed in the tradition)."
+   }
+  },
+  {
+   "id": "ten_small_mantras.019",
+   "zh": "唵．捺摩巴葛瓦帝．阿巴囉密沓．阿優哩阿納．",
+   "tr": {
+    "en": "oṃ namo bhagavate aparimitāyur-jñāna-"
+   },
+   "note": {
+    "en": "Mantra 5 of 10: 聖無量壽決定光明王陀羅尼 (Dhāraṇī of the Holy King of Measureless Life and Determined Radiance (Aparimitāyus)). Oṃ, homage to the Blessed One of measureless life and wisdom,"
+   }
+  },
+  {
+   "id": "ten_small_mantras.020",
+   "zh": "蘇必你．實執沓．牒左囉宰也．怛塔哿達也．",
+   "tr": {
+    "en": "-suviniścita-tejo-rājāya tathāgatāya"
+   },
+   "note": {
+    "en": "the king of well-determined radiance, the Tathāgata,"
+   }
+  },
+  {
+   "id": "ten_small_mantras.021",
+   "zh": "阿囉訶帝．三藥三不達也．怛你也塔．",
+   "tr": {
+    "en": "arhate samyaksaṃbuddhāya tadyathā"
+   },
+   "note": {
+    "en": "the arhat, the perfectly awakened one. Thus:"
+   }
+  },
+  {
+   "id": "ten_small_mantras.022",
+   "zh": "唵．薩哩巴．桑斯葛哩．叭哩述沓．達囉馬帝．",
+   "tr": {
+    "en": "oṃ sarva-saṃskāra-pariśuddha-dharmate"
+   },
+   "note": {
+    "en": "Oṃ, you whose nature is purified of all conditioned things,"
+   }
+  },
+  {
+   "id": "ten_small_mantras.023",
+   "zh": "哿哿捺．桑馬兀哿帝．莎巴瓦．比述帝．",
+   "tr": {
+    "en": "gagana-samudgate svabhāva-viśuddhe"
+   },
+   "note": {
+    "en": "risen up like space, pure in your own nature,"
+   }
+  },
+  {
+   "id": "ten_small_mantras.024",
+   "zh": "馬喝捺也．叭哩瓦哩娑訶。",
+   "tr": {
+    "en": "mahānaya-parivāre svāhā"
+   },
+   "note": {
+    "en": "Interpretive: 'with a great retinue (of the Great Vehicle), svāhā!'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.025",
+   "zh": "南無薄伽伐帝．鞞殺社．窶嚕薜琉璃．缽喇婆．喝囉闍也．",
+   "tr": {
+    "en": "namo bhagavate bhaiṣajya-guru-vaiḍūrya-prabha-rājāya"
+   },
+   "note": {
+    "en": "Mantra 6 of 10: 藥師灌頂真言 (Medicine Buddha Consecration Mantra (Bhaiṣajyaguru)). Homage to the Blessed One, the Medicine Master, King of Lapis Lazuli Light,"
+   }
+  },
+  {
+   "id": "ten_small_mantras.026",
+   "zh": "怛他揭多也．阿囉喝帝．三藐三勃陀耶．",
+   "tr": {
+    "en": "tathāgatāya arhate samyaksaṃbuddhāya"
+   },
+   "note": {
+    "en": "the Tathāgata, the arhat, the perfectly awakened one."
+   }
+  },
+  {
+   "id": "ten_small_mantras.027",
+   "zh": "怛姪他．唵．鞞殺逝．鞞殺逝．鞞殺社．三沒揭帝莎訶。",
+   "tr": {
+    "en": "tadyathā oṃ bhaiṣajye bhaiṣajye bhaiṣajya-samudgate svāhā"
+   },
+   "note": {
+    "en": "Thus: 'Oṃ, healer, healer, you who arose as the healer, svāhā!'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.028",
+   "zh": "唵．嘛呢叭彌吽．",
+   "tr": {
+    "en": "oṃ maṇi padme hūṃ"
+   },
+   "note": {
+    "en": "Mantra 7 of 10: 觀音靈感真言 (Guanyin Spiritual Response Mantra). The six-syllable mantra of Avalokiteśvara; often glossed 'Oṃ, the jewel in the lotus, hūṃ' (interpretive)."
+   }
+  },
+  {
+   "id": "ten_small_mantras.029",
+   "zh": "麻曷倪牙納．積都特巴達．積特些納．",
+   "tr": {
+    "en": "mahājñāna-cittotpāda cittasya na"
+   },
+   "note": {
+    "en": "Interpretive: 'arising of the mind of great wisdom; of that mind (there is) no…'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.030",
+   "zh": "微達哩葛．薩而斡而塔．卜哩悉塔葛．",
+   "tr": {
+    "en": "vitarka sarvārtha bhūri siddhaka"
+   },
+   "note": {
+    "en": "Interpretive: '…discursive thought; accomplishing all aims in abundance,'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.031",
+   "zh": "納補囉納．納卜哩．丟忒班納．捺麻嚧吉．說囉耶莎訶。",
+   "tr": {
+    "en": "na pūraṇa na bhūri nityodbhava namo lokeśvarāya svāhā"
+   },
+   "note": {
+    "en": "Interpretive: '…ever-arising; homage to the Lord of the World, svāhā!' Reconstruction uncertain."
+   }
+  },
+  {
+   "id": "ten_small_mantras.032",
+   "zh": "離婆離婆帝．求訶求訶帝．陀羅尼帝．尼訶囉帝．",
+   "tr": {
+    "en": "repa repate kuha kuhate dharaṇite nirhārate"
+   },
+   "note": {
+    "en": "Mantra 8 of 10: 七佛滅罪真言 (Mantra of the Seven Buddhas for Eradicating Offenses). Uncertain reconstruction. The mantra is chanted for purification of past wrongdoing."
+   }
+  },
+  {
+   "id": "ten_small_mantras.033",
+   "zh": "毗黎你帝．摩訶伽帝．真陵乾帝．莎婆訶。",
+   "tr": {
+    "en": "vimalite mahāgate jvalaṃkate svāhā"
+   },
+   "note": {
+    "en": "Uncertain reconstruction; possibly '(O) stainless one, great one, blazing one, svāhā!'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.034",
+   "zh": "南無阿彌多婆夜．哆他伽多夜．哆地夜他．",
+   "tr": {
+    "en": "namo amitābhāya tathāgatāya tadyathā"
+   },
+   "note": {
+    "en": "Mantra 9 of 10: 往生淨土神咒 (Pure Land Rebirth Mantra). Homage to Amitābha, the Tathāgata. Thus:"
+   }
+  },
+  {
+   "id": "ten_small_mantras.035",
+   "zh": "阿彌利都婆毗．阿彌利哆．悉耽婆毗．",
+   "tr": {
+    "en": "amṛtodbhave amṛta-siddhaṃbhave"
+   },
+   "note": {
+    "en": "Interpretive: 'O source of the deathless, O you born of perfected ambrosia,'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.036",
+   "zh": "阿彌唎哆．毗迦蘭帝．阿彌唎哆．毗迦蘭多．",
+   "tr": {
+    "en": "amṛta-vikrānte amṛta-vikrānta-"
+   },
+   "note": {
+    "en": "Interpretive: 'O deathless stride, deathless stride…'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.037",
+   "zh": "伽彌膩．伽伽那．枳多迦利．娑婆訶。",
+   "tr": {
+    "en": "-gāmine gagana-kīrti-kare svāhā"
+   },
+   "note": {
+    "en": "Interpretive: '…going through the sky, spreading glory, svāhā!' (Same text as rebirth_mantra.json.)"
+   }
+  },
+  {
+   "id": "ten_small_mantras.038",
+   "zh": "南無佛陀．南無達摩．南無僧伽．南無室利．摩訶提鼻耶．",
+   "tr": {
+    "en": "namo buddhāya namo dharmāya namaḥ saṅghāya namaḥ śrī-mahādevīye"
+   },
+   "note": {
+    "en": "Mantra 10 of 10: 大吉祥天女咒 (Great Auspicious Goddess Mantra (Śrī Mahādevī; 善天女咒)). Homage to the Buddha, the Dharma, and the Sangha; homage to Śrī Mahādevī, the great goddess of good fortune."
+   }
+  },
+  {
+   "id": "ten_small_mantras.039",
+   "zh": "怛你也他．波利富樓那．遮利三曼陀．達舍尼．",
+   "tr": {
+    "en": "tadyathā paripūrṇa-cāre samanta-darśane"
+   },
+   "note": {
+    "en": "Thus: O you whose conduct is perfectly fulfilled, who see in all directions,"
+   }
+  },
+  {
+   "id": "ten_small_mantras.040",
+   "zh": "摩訶毗訶羅伽帝．三曼陀．毗尼伽帝．",
+   "tr": {
+    "en": "mahāvihāra-gate samanta-vidhamane"
+   },
+   "note": {
+    "en": "Interpretive: 'dwelling in the great abode, dispelling (misfortune) everywhere,'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.041",
+   "zh": "摩訶迦利野．波禰．波囉．波禰．",
+   "tr": {
+    "en": "mahākārya pratiṣṭhāpane"
+   },
+   "note": {
+    "en": "Interpretive: 'establishing the great work,'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.042",
+   "zh": "薩利嚩栗他．三曼陀．修缽黎帝．",
+   "tr": {
+    "en": "sarvārtha samanta supratipūrṇe"
+   },
+   "note": {
+    "en": "Interpretive: 'fulfilling all aims, completely and in every way,'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.043",
+   "zh": "富隸那．阿利那．達摩帝．",
+   "tr": {
+    "en": "pūrṇe āyana-dharmatā"
+   },
+   "note": {
+    "en": "Interpretive: 'full, (by) the nature of the Dharma that comes,'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.044",
+   "zh": "摩訶毗鼓畢帝．摩訶彌勒帝．",
+   "tr": {
+    "en": "mahāvikurvite mahāmaitrī"
+   },
+   "note": {
+    "en": "Interpretive: 'of great transformative power, of great loving-kindness,'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.045",
+   "zh": "婁簸僧祇帝．醯帝簁．僧祇醯帝．",
+   "tr": {
+    "en": "upasaṃhite hitaiṣi saṃgṛhīte"
+   },
+   "note": {
+    "en": "Interpretive: 'endowed (with it), seeking (our) welfare, embracing (all),'"
+   }
+  },
+  {
+   "id": "ten_small_mantras.046",
+   "zh": "三曼陀．阿他阿㝹．婆羅尼。",
+   "tr": {
+    "en": "samantārtha-anupālane"
+   },
+   "note": {
+    "en": "Interpretive: 'protecting the welfare of all.' Some books add 娑婆訶 (svāhā) at the end."
+   }
+  }
+ ]
+}

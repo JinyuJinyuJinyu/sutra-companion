@@ -1,0 +1,8 @@
+# core (tracker + server); ASR engine deps are listed in requirements-asr.txt
+numpy
+pypinyin
+opencc-python-reimplemented
+fastapi
+uvicorn[standard]
+qrcode          # optional: prints a QR code of the viewer URL
+pytest

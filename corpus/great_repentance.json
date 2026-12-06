@@ -1,0 +1,709 @@
+{
+ "id": "great_repentance",
+ "title": {
+  "zh": "禮佛大懺悔文",
+  "en": "The Great Repentance before the Eighty-Eight Buddhas"
+ },
+ "aliases": [
+  "大懺悔",
+  "八十八佛大懺悔文",
+  "禮佛大懺悔文",
+  "88 Buddhas Repentance"
+ ],
+ "category": "liturgy",
+ "source": {
+  "canon": "liturgical compilation: 35-Buddha confession (三十五佛名禮懺文, attrib. 不空) + 53 Buddhas (prefixed by 不動, Song) + 普賢行願品 verses (T0293 卷40)",
+  "text_basis": "Modern 課誦本 wording. Verified character by character against CBETA J19nB044 諸經日誦集要 (Ming) and J30nB260 書玉《大懺悔文略解》(1709), and compared with the zh.wikisource transcription 八十八佛大懺悔文. Where J19 and 書玉 differ, 書玉 is followed: 至心皈命禮 (J19 志心歸命禮), 皈依 throughout (J19 歸依), 南無皈依十方… with 南無, 山海慧自在通王佛 (J19 山海會; T0262 and 書玉 慧), 妙言辭 (J19 言詞; T0293 and 書玉 辭). Kept with J19/書玉 against some modern printings: 南無皈依金剛上師 (some books omit it), 須摩那華光佛 (some 須曼那), 優曇缽羅 (some 優壇), 師子吼 (some 獅子吼), 妓樂 (some 伎樂), 所作眾罪 (some 所做), 布施 (some 佈施). Glyph normalisation: 迴向 (書玉 回向), 鬥戰勝, 紅燄, 貪瞋癡 (J19 嗔). Not included: the opening 南無本師釋迦牟尼佛 (three times) that some temples add. Each Buddha name is one prostration; names are grouped two or three per segment for display."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "歡喜藏": "huan xi zang",
+  "慈藏": "ci zang",
+  "法界藏身": "fa jie zang shen",
+  "剎塵": "cha chen",
+  "權乘": "quan sheng",
+  "最上乘": "zui shang sheng",
+  "二乘": "er sheng",
+  "調御": "tiao yu",
+  "妓樂": "ji yue",
+  "彈謗": "tan bang",
+  "校計": "jiao ji",
+  "彌勒": "mi le"
+ },
+ "segments": [
+  {
+   "id": "great_repentance.001",
+   "zh": "大慈大悲愍眾生，大喜大捨濟含識，",
+   "tr": {
+    "en": "Great in kindness and compassion, you pity living beings; great in joy and equanimity, you rescue all sentient beings;"
+   }
+  },
+  {
+   "id": "great_repentance.002",
+   "zh": "相好光明以自嚴，眾等至心皈命禮。",
+   "tr": {
+    "en": "adorned with the radiance of your marks and signs: we all, with utmost sincerity, take refuge and bow to you."
+   }
+  },
+  {
+   "id": "great_repentance.003",
+   "zh": "南無皈依金剛上師。皈依佛．皈依法．皈依僧。",
+   "tr": {
+    "en": "Homage and refuge to the Vajra Master. I take refuge in the Buddha, I take refuge in the Dharma, I take refuge in the Sangha."
+   },
+   "note": {
+    "en": "Some modern books omit 南無皈依金剛上師; 書玉's 1709 commentary (J30nB260) and the Ming liturgy include it."
+   }
+  },
+  {
+   "id": "great_repentance.004",
+   "zh": "我今發心，不為自求人天福報，聲聞緣覺，乃至權乘諸位菩薩；",
+   "tr": {
+    "en": "I now resolve: not seeking for myself the blessings of humans and devas, nor the attainments of śrāvakas and pratyekabuddhas, nor even of bodhisattvas of the provisional vehicles,"
+   }
+  },
+  {
+   "id": "great_repentance.005",
+   "zh": "唯依最上乘，發菩提心，願與法界眾生，一時同得阿耨多羅三藐三菩提。",
+   "tr": {
+    "en": "but relying only on the supreme vehicle, I bring forth the bodhi mind, vowing that together with all beings of the Dharma Realm I may at once attain anuttarā samyaksaṃbodhi."
+   }
+  },
+  {
+   "id": "great_repentance.006",
+   "zh": "南無皈依十方盡虛空界一切諸佛。",
+   "tr": {
+    "en": "Homage and refuge to all the Buddhas throughout the ten directions, to the ends of space."
+   }
+  },
+  {
+   "id": "great_repentance.007",
+   "zh": "南無皈依十方盡虛空界一切尊法。",
+   "tr": {
+    "en": "Homage and refuge to all the venerable Dharma throughout the ten directions, to the ends of space."
+   }
+  },
+  {
+   "id": "great_repentance.008",
+   "zh": "南無皈依十方盡虛空界一切賢聖僧。",
+   "tr": {
+    "en": "Homage and refuge to all the worthy and holy Sangha throughout the ten directions, to the ends of space."
+   }
+  },
+  {
+   "id": "great_repentance.009",
+   "zh": "南無如來．應供．正遍知．明行足．善逝．世間解．",
+   "tr": {
+    "en": "Homage to the Tathāgata, Worthy of Offerings, Truly and Universally Awakened, Perfect in Knowledge and Conduct, Well-Gone, Knower of the World,"
+   },
+   "note": {
+    "en": "The ten epithets of a Buddha. 書玉 notes that 善逝 and 世間解 are two epithets and should not be run together."
+   }
+  },
+  {
+   "id": "great_repentance.010",
+   "zh": "無上士．調御丈夫．天人師．佛．世尊。",
+   "tr": {
+    "en": "Unsurpassed One, Tamer of Those to Be Tamed, Teacher of Devas and Humans, Buddha, World-Honored One."
+   }
+  },
+  {
+   "id": "great_repentance.011",
+   "zh": "南無普光佛．南無普明佛。",
+   "tr": {
+    "en": "Homage to Universal Light Buddha. Homage to Universal Brightness Buddha."
+   },
+   "note": {
+    "en": "The 53 Buddhas (五十三佛), added before the 35 Buddhas by 不動 in the Song (書玉, J30nB260). Each name is one prostration; 書玉 instructs taking a breath after each name and not running 南無 into the previous name."
+   }
+  },
+  {
+   "id": "great_repentance.012",
+   "zh": "南無普淨佛．南無多摩羅跋栴檀香佛。",
+   "tr": {
+    "en": "Homage to Universal Purity Buddha. Homage to Tamāla-Leaf Sandalwood Fragrance Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.013",
+   "zh": "南無栴檀光佛．南無摩尼幢佛。",
+   "tr": {
+    "en": "Homage to Sandalwood Light Buddha. Homage to Maṇi-Jewel Banner Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.014",
+   "zh": "南無歡喜藏摩尼寶積佛。",
+   "tr": {
+    "en": "Homage to Treasury of Joy, Heap of Maṇi Jewels Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.015",
+   "zh": "南無一切世間樂見上大精進佛。",
+   "tr": {
+    "en": "Homage to Supreme Great Vigor, Whom All the World Delights to See Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.016",
+   "zh": "南無摩尼幢燈光佛．南無慧炬照佛。",
+   "tr": {
+    "en": "Homage to Maṇi-Banner Lamplight Buddha. Homage to Shining Torch of Wisdom Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.017",
+   "zh": "南無海德光明佛．南無金剛牢強普散金光佛。",
+   "tr": {
+    "en": "Homage to Ocean of Virtue Radiance Buddha. Homage to Vajra-Firm, Everywhere Scattering Golden Light Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.018",
+   "zh": "南無大強精進勇猛佛．南無大悲光佛。",
+   "tr": {
+    "en": "Homage to Great Strength, Vigor and Valor Buddha. Homage to Light of Great Compassion Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.019",
+   "zh": "南無慈力王佛．南無慈藏佛。",
+   "tr": {
+    "en": "Homage to King of the Power of Kindness Buddha. Homage to Treasury of Kindness Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.020",
+   "zh": "南無栴檀窟莊嚴勝佛．南無賢善首佛。",
+   "tr": {
+    "en": "Homage to Sandalwood Grotto, Adorned and Victorious Buddha. Homage to Foremost in Worthiness and Goodness Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.021",
+   "zh": "南無善意佛．南無廣莊嚴王佛。",
+   "tr": {
+    "en": "Homage to Good Intention Buddha. Homage to King of Vast Adornment Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.022",
+   "zh": "南無金華光佛．南無寶蓋照空自在力王佛。",
+   "tr": {
+    "en": "Homage to Golden Flower Light Buddha. Homage to Jewel Canopy Illumining Space, King of Sovereign Power Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.023",
+   "zh": "南無虛空寶華光佛．南無琉璃莊嚴王佛。",
+   "tr": {
+    "en": "Homage to Jewel-Flower Light of Space Buddha. Homage to King Adorned with Lapis Lazuli Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.024",
+   "zh": "南無普現色身光佛．南無不動智光佛。",
+   "tr": {
+    "en": "Homage to Light of the Universally Manifest Form Body Buddha. Homage to Light of Unmoving Wisdom Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.025",
+   "zh": "南無降伏眾魔王佛．南無才光明佛。",
+   "tr": {
+    "en": "Homage to King Who Subdues All Māras Buddha. Homage to Radiance of Talent Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.026",
+   "zh": "南無智慧勝佛．南無彌勒仙光佛。",
+   "tr": {
+    "en": "Homage to Victorious Wisdom Buddha. Homage to Maitreya Sage Light Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.027",
+   "zh": "南無善寂月音妙尊智王佛。",
+   "tr": {
+    "en": "Homage to Wholesome Stillness, Moon Voice, Wondrous Venerable King of Wisdom Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.028",
+   "zh": "南無世淨光佛．南無龍種上尊王佛。",
+   "tr": {
+    "en": "Homage to Pure Light of the World Buddha. Homage to Supreme Venerable King of the Dragon Lineage Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.029",
+   "zh": "南無日月光佛．南無日月珠光佛。",
+   "tr": {
+    "en": "Homage to Sun and Moon Light Buddha. Homage to Sun and Moon Pearl Light Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.030",
+   "zh": "南無慧幢勝王佛．南無師子吼自在力王佛。",
+   "tr": {
+    "en": "Homage to Victorious King of the Wisdom Banner Buddha. Homage to Lion's Roar, King of Sovereign Power Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.031",
+   "zh": "南無妙音勝佛．南無常光幢佛。",
+   "tr": {
+    "en": "Homage to Victorious Wondrous Sound Buddha. Homage to Banner of Constant Light Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.032",
+   "zh": "南無觀世燈佛．南無慧威燈王佛。",
+   "tr": {
+    "en": "Homage to Lamp Beholding the World Buddha. Homage to King of the Lamp of Majestic Wisdom Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.033",
+   "zh": "南無法勝王佛．南無須彌光佛。",
+   "tr": {
+    "en": "Homage to Victorious King of Dharma Buddha. Homage to Sumeru Light Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.034",
+   "zh": "南無須摩那華光佛．南無優曇缽羅華殊勝王佛。",
+   "tr": {
+    "en": "Homage to Sumanā Flower Light Buddha. Homage to Supreme King of the Udumbara Flower Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.035",
+   "zh": "南無大慧力王佛．南無阿閦毘歡喜光佛。",
+   "tr": {
+    "en": "Homage to King of the Power of Great Wisdom Buddha. Homage to Akṣobhya, Joyful Light Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.036",
+   "zh": "南無無量音聲王佛．南無才光佛。",
+   "tr": {
+    "en": "Homage to King of Measureless Sound Buddha. Homage to Light of Talent Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.037",
+   "zh": "南無金海光佛．南無山海慧自在通王佛。",
+   "tr": {
+    "en": "Homage to Golden Ocean Light Buddha. Homage to Mountain-and-Sea Wisdom, King of Sovereign Penetration Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.038",
+   "zh": "南無大通光佛．南無一切法常滿王佛。",
+   "tr": {
+    "en": "Homage to Light of Great Penetration Buddha. Homage to King Ever Full of All Dharmas Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.039",
+   "zh": "南無釋迦牟尼佛．南無金剛不壞佛。",
+   "tr": {
+    "en": "Homage to Śākyamuni Buddha. Homage to Indestructible Vajra Buddha."
+   },
+   "note": {
+    "en": "The 35 Buddhas of confession (三十五佛), from the 三十五佛名禮懺文 tradition."
+   }
+  },
+  {
+   "id": "great_repentance.040",
+   "zh": "南無寶光佛．南無龍尊王佛。",
+   "tr": {
+    "en": "Homage to Jewel Light Buddha. Homage to Venerable King of Dragons Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.041",
+   "zh": "南無精進軍佛．南無精進喜佛。",
+   "tr": {
+    "en": "Homage to Army of Vigor Buddha. Homage to Joy of Vigor Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.042",
+   "zh": "南無寶火佛．南無寶月光佛。",
+   "tr": {
+    "en": "Homage to Jewel Fire Buddha. Homage to Jewel Moonlight Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.043",
+   "zh": "南無現無愚佛．南無寶月佛。",
+   "tr": {
+    "en": "Homage to Manifesting Freedom from Delusion Buddha. Homage to Jewel Moon Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.044",
+   "zh": "南無無垢佛．南無離垢佛。",
+   "tr": {
+    "en": "Homage to Stainless Buddha. Homage to Free of Stain Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.045",
+   "zh": "南無勇施佛．南無清淨佛。",
+   "tr": {
+    "en": "Homage to Courageous Giving Buddha. Homage to Purity Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.046",
+   "zh": "南無清淨施佛．南無娑留那佛。",
+   "tr": {
+    "en": "Homage to Pure Giving Buddha. Homage to Varuṇa Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.047",
+   "zh": "南無水天佛．南無堅德佛。",
+   "tr": {
+    "en": "Homage to Water Deva Buddha. Homage to Firm Virtue Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.048",
+   "zh": "南無栴檀功德佛．南無無量掬光佛。",
+   "tr": {
+    "en": "Homage to Sandalwood Merit Buddha. Homage to Measureless Handfuls of Light Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.049",
+   "zh": "南無光德佛．南無無憂德佛。",
+   "tr": {
+    "en": "Homage to Virtue of Light Buddha. Homage to Virtue Free of Sorrow Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.050",
+   "zh": "南無那羅延佛．南無功德華佛。",
+   "tr": {
+    "en": "Homage to Nārāyaṇa Buddha. Homage to Flower of Merit Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.051",
+   "zh": "南無蓮華光遊戲神通佛。",
+   "tr": {
+    "en": "Homage to Lotus Light, Playing in Spiritual Powers Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.052",
+   "zh": "南無財功德佛．南無德念佛。",
+   "tr": {
+    "en": "Homage to Merit of Wealth Buddha. Homage to Mindful of Virtue Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.053",
+   "zh": "南無善名稱功德佛．南無紅燄帝幢王佛。",
+   "tr": {
+    "en": "Homage to Merit of Good Renown Buddha. Homage to King of the Red-Flame Imperial Banner Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.054",
+   "zh": "南無善遊步功德佛．南無鬥戰勝佛。",
+   "tr": {
+    "en": "Homage to Merit of Skilful Wandering Buddha. Homage to Victorious in Battle Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.055",
+   "zh": "南無善遊步佛．南無周匝莊嚴功德佛。",
+   "tr": {
+    "en": "Homage to Skilful Wandering Buddha. Homage to Merit Adorned All Around Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.056",
+   "zh": "南無寶華遊步佛．南無寶蓮華善住娑羅樹王佛。",
+   "tr": {
+    "en": "Homage to Wandering among Jewel Flowers Buddha. Homage to Jewel Lotus Well Abiding, King of Sāla Trees Buddha."
+   }
+  },
+  {
+   "id": "great_repentance.057",
+   "zh": "南無法界藏身阿彌陀佛。",
+   "tr": {
+    "en": "Homage to Amitābha Buddha, whose body is the treasury of the Dharma Realm."
+   }
+  },
+  {
+   "id": "great_repentance.058",
+   "zh": "如是等一切世界諸佛世尊，常住在世，是諸世尊，當慈念我。",
+   "tr": {
+    "en": "All such Buddhas, World-Honored Ones, of every world, who abide forever in the world: may these World-Honored Ones be kindly mindful of me."
+   }
+  },
+  {
+   "id": "great_repentance.059",
+   "zh": "若我此生，若我前生，從無始生死以來所作眾罪，",
+   "tr": {
+    "en": "Whatever offenses I have committed, in this life or in former lives, throughout beginningless birth and death,"
+   }
+  },
+  {
+   "id": "great_repentance.060",
+   "zh": "若自作，若教他作，見作隨喜；",
+   "tr": {
+    "en": "whether I did them myself, urged others to do them, or rejoiced on seeing them done;"
+   }
+  },
+  {
+   "id": "great_repentance.061",
+   "zh": "若塔若僧，若四方僧物，若自取，若教他取，見取隨喜；",
+   "tr": {
+    "en": "whether taking what belongs to stūpas or to the Sangha, or the property of the Sangha of the four directions, whether I took it myself, urged others to take it, or rejoiced on seeing it taken;"
+   }
+  },
+  {
+   "id": "great_repentance.062",
+   "zh": "五無間罪，若自作，若教他作，見作隨喜；",
+   "tr": {
+    "en": "the five offenses leading to the uninterrupted hell, whether I did them myself, urged others to do them, or rejoiced on seeing them done;"
+   }
+  },
+  {
+   "id": "great_repentance.063",
+   "zh": "十不善道，若自作，若教他作，見作隨喜。",
+   "tr": {
+    "en": "the ten unwholesome paths of action, whether I did them myself, urged others to do them, or rejoiced on seeing them done."
+   }
+  },
+  {
+   "id": "great_repentance.064",
+   "zh": "所作罪障，或有覆藏，或不覆藏，",
+   "tr": {
+    "en": "The offenses and obstructions I have created, whether concealed or not concealed,"
+   }
+  },
+  {
+   "id": "great_repentance.065",
+   "zh": "應墮地獄、餓鬼、畜生、諸餘惡趣、邊地下賤及蔑戾車，",
+   "tr": {
+    "en": "for which I should fall into the hells, among hungry ghosts or animals, into the other evil destinies, into border lands, low birth, or among the mlecchas,"
+   }
+  },
+  {
+   "id": "great_repentance.066",
+   "zh": "如是等處，所作罪障，今皆懺悔。",
+   "tr": {
+    "en": "into such places as these: all these offenses and obstructions I have created, I now repent of them all."
+   }
+  },
+  {
+   "id": "great_repentance.067",
+   "zh": "今諸佛世尊，當證知我，當憶念我。",
+   "tr": {
+    "en": "Now may the Buddhas, World-Honored Ones, bear witness to me and keep me in mind."
+   }
+  },
+  {
+   "id": "great_repentance.068",
+   "zh": "我復於諸佛世尊前，作如是言：",
+   "tr": {
+    "en": "And before the Buddhas, World-Honored Ones, I further say these words:"
+   }
+  },
+  {
+   "id": "great_repentance.069",
+   "zh": "若我此生，若我餘生，曾行布施，或守淨戒，乃至施與畜生一摶之食；",
+   "tr": {
+    "en": "Whatever I have done in this life or in other lives: practising giving, or keeping the pure precepts, even giving a single morsel of food to an animal;"
+   }
+  },
+  {
+   "id": "great_repentance.070",
+   "zh": "或修淨行所有善根，成就眾生所有善根，",
+   "tr": {
+    "en": "all the good roots of cultivating pure conduct, all the good roots of bringing beings to maturity,"
+   }
+  },
+  {
+   "id": "great_repentance.071",
+   "zh": "修行菩提所有善根，及無上智所有善根。",
+   "tr": {
+    "en": "all the good roots of practising for bodhi, and all the good roots of the unsurpassed wisdom:"
+   }
+  },
+  {
+   "id": "great_repentance.072",
+   "zh": "一切合集，校計籌量，皆悉迴向阿耨多羅三藐三菩提。",
+   "tr": {
+    "en": "all of these, gathered together, reckoned and weighed, I dedicate entirely to anuttarā samyaksaṃbodhi."
+   }
+  },
+  {
+   "id": "great_repentance.073",
+   "zh": "如過去未來現在諸佛所作迴向，我亦如是迴向。",
+   "tr": {
+    "en": "Just as the Buddhas of the past, future and present have dedicated their merit, so too do I dedicate mine."
+   }
+  },
+  {
+   "id": "great_repentance.074",
+   "zh": "眾罪皆懺悔，諸福盡隨喜，及請佛功德，願成無上智。",
+   "tr": {
+    "en": "I repent of all offenses; I rejoice in all blessings, and in the merit of requesting the Buddhas to teach. May I attain the unsurpassed wisdom."
+   }
+  },
+  {
+   "id": "great_repentance.075",
+   "zh": "去來現在佛，於眾生最勝，無量功德海，我今皈命禮。",
+   "tr": {
+    "en": "Buddhas of the past, future and present, most excellent among beings, oceans of measureless merit: I now take refuge and bow to you."
+   }
+  },
+  {
+   "id": "great_repentance.076",
+   "zh": "所有十方世界中，三世一切人師子，我以清淨身語意，一切遍禮盡無餘。",
+   "tr": {
+    "en": "To all the lions among humans of the three times, in every world of the ten directions, I bow with pure body, speech and mind, to every one, leaving none out."
+   },
+   "note": {
+    "en": "Samantabhadra's vow verses (普賢行願品偈, T0293 卷40), stanzas as chanted in the 大懺悔."
+   }
+  },
+  {
+   "id": "great_repentance.077",
+   "zh": "普賢行願威神力，普現一切如來前，一身復現剎塵身，一一遍禮剎塵佛。",
+   "tr": {
+    "en": "By the majestic power of Samantabhadra's practices and vows I appear before every Tathāgata; one body manifests bodies as many as the dust-motes of lands, each bowing to Buddhas as many as the dust-motes of lands."
+   }
+  },
+  {
+   "id": "great_repentance.078",
+   "zh": "於一塵中塵數佛，各處菩薩眾會中，無盡法界塵亦然，深信諸佛皆充滿。",
+   "tr": {
+    "en": "In a single dust-mote are Buddhas as many as dust-motes, each amid an assembly of bodhisattvas; so too in the endless dust-motes of the Dharma Realm. I deeply trust that Buddhas fill them all."
+   }
+  },
+  {
+   "id": "great_repentance.079",
+   "zh": "各以一切音聲海，普出無盡妙言辭，盡於未來一切劫，讚佛甚深功德海。",
+   "tr": {
+    "en": "With oceans of every kind of sound, sending forth endless wondrous words, through all the kalpas of the future I praise the Buddhas' profound ocean of merit."
+   }
+  },
+  {
+   "id": "great_repentance.080",
+   "zh": "以諸最勝妙華鬘，妓樂塗香及傘蓋，如是最勝莊嚴具，我以供養諸如來。",
+   "tr": {
+    "en": "With the finest garlands of wondrous flowers, music, scented ointments and parasols, with such supreme adornments I make offerings to all the Tathāgatas."
+   }
+  },
+  {
+   "id": "great_repentance.081",
+   "zh": "最勝衣服最勝香，末香燒香與燈燭，一一皆如妙高聚，我悉供養諸如來。",
+   "tr": {
+    "en": "The finest garments and the finest fragrances, powdered incense, burning incense, lamps and candles, each heaped as high as Mount Sumeru: all these I offer to the Tathāgatas."
+   }
+  },
+  {
+   "id": "great_repentance.082",
+   "zh": "我以廣大勝解心，深信一切三世佛，悉以普賢行願力，普遍供養諸如來。",
+   "tr": {
+    "en": "With a mind of vast and superior understanding, deeply trusting all the Buddhas of the three times, by the power of Samantabhadra's practices and vows I make offerings everywhere to all the Tathāgatas."
+   }
+  },
+  {
+   "id": "great_repentance.083",
+   "zh": "我昔所造諸惡業，皆由無始貪瞋癡，從身語意之所生，一切我今皆懺悔。",
+   "tr": {
+    "en": "All the harmful karma I have created in the past, arising from beginningless greed, anger and delusion, born of body, speech and mind: of all of it I now repent."
+   }
+  },
+  {
+   "id": "great_repentance.084",
+   "zh": "十方一切諸眾生，二乘有學及無學，一切如來與菩薩，所有功德皆隨喜。",
+   "tr": {
+    "en": "In all the merit of every being of the ten directions, of those of the two vehicles still training and beyond training, and of all Tathāgatas and bodhisattvas, I rejoice."
+   }
+  },
+  {
+   "id": "great_repentance.085",
+   "zh": "十方所有世間燈，最初成就菩提者，我今一切皆勸請，轉於無上妙法輪。",
+   "tr": {
+    "en": "The lamps of the world in the ten directions, who have just attained bodhi: I now request every one of them to turn the unsurpassed, wondrous Dharma wheel."
+   }
+  },
+  {
+   "id": "great_repentance.086",
+   "zh": "諸佛若欲示涅槃，我悉至誠而勸請，惟願久住剎塵劫，利樂一切諸眾生。",
+   "tr": {
+    "en": "If any Buddha wishes to show the entry into nirvāṇa, I sincerely request them to remain for kalpas as many as the dust-motes of lands, to benefit and gladden all beings."
+   }
+  },
+  {
+   "id": "great_repentance.087",
+   "zh": "所有禮讚供養福，請佛住世轉法輪，隨喜懺悔諸善根，迴向眾生及佛道。",
+   "tr": {
+    "en": "The blessings of bowing, praising and making offerings, of requesting the Buddhas to remain in the world and turn the Dharma wheel, and the good roots of rejoicing and repenting: I dedicate them to all beings and to the Buddha Way."
+   }
+  },
+  {
+   "id": "great_repentance.088",
+   "zh": "願將以此勝功德，迴向無上真法界，性相佛法及僧伽，二諦融通三昧印。",
+   "tr": {
+    "en": "May this supreme merit be dedicated to the unsurpassed true Dharma Realm: to nature and characteristics, to Buddha, Dharma and Sangha, and to the samādhi-seal in which the two truths interpenetrate."
+   },
+   "note": {
+    "en": "The last stanzas (願將以此勝功德 … 願今迴向亦如是) are a liturgical addition not found in T0293."
+   }
+  },
+  {
+   "id": "great_repentance.089",
+   "zh": "如是無量功德海，我今皆悉盡迴向，所有眾生身口意，見惑彈謗我法等。",
+   "tr": {
+    "en": "Such an ocean of measureless merit I now dedicate in full. Whatever beings' karma of body, speech and mind, deluded views, slander, and clinging to self and dharmas,"
+   }
+  },
+  {
+   "id": "great_repentance.090",
+   "zh": "如是一切諸業障，悉皆消滅盡無餘，念念智周於法界，廣度眾生皆不退。",
+   "tr": {
+    "en": "may all such karmic obstructions be wholly extinguished, leaving nothing behind. May wisdom, thought after thought, pervade the Dharma Realm, widely liberating beings so that none turn back."
+   }
+  },
+  {
+   "id": "great_repentance.091",
+   "zh": "乃至虛空世界盡，眾生及業煩惱盡，如是四法廣無邊，願今迴向亦如是。",
+   "tr": {
+    "en": "Until space and the worlds come to an end, until beings, their karma and their afflictions come to an end: as these four are vast and boundless, so too is my present dedication."
+   }
+  },
+  {
+   "id": "great_repentance.092",
+   "zh": "南無大行普賢菩薩。",
+   "tr": {
+    "en": "Homage to Samantabhadra Bodhisattva of Great Practice."
+   },
+   "note": {
+    "en": "Chanted three times."
+   },
+   "repeat": 3
+  }
+ ]
+}

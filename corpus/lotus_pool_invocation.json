@@ -1,0 +1,37 @@
+{
+ "id": "lotus_pool_invocation",
+ "title": {
+  "zh": "南無蓮池海會佛菩薩",
+  "en": "Invocation of the Lotus-Pool Assembly"
+ },
+ "aliases": [
+  "蓮池海會",
+  "南無蓮池海會佛菩薩"
+ ],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition); attested in CBETA J19nB044 諸經日誦集要 (before the evening Amitābha Sutra)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "lotus_pool_invocation.001",
+   "zh": "南無蓮池海會佛菩薩",
+   "tr": {
+    "en": "Homage to the Buddhas and Bodhisattvas of the Lotus-Pool Ocean-wide Assembly."
+   },
+   "note": {
+    "en": "Chanted three times before the Amitābha Sutra."
+   },
+   "repeat": 3
+  }
+ ]
+}

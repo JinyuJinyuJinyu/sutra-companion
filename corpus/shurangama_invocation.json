@@ -1,0 +1,150 @@
+{
+ "id": "shurangama_invocation",
+ "title": {
+  "zh": "楞嚴讚",
+  "en": "Śūraṅgama Verse and Preface"
+ },
+ "aliases": [
+  "楞嚴讚",
+  "妙湛總持不動尊",
+  "南無楞嚴會上佛菩薩"
+ ],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Modern Chinese liturgy (佛門必備課誦本 / 禪門日誦 tradition). The verse is Ānanda's hymn from the Śūraṅgama Sūtra, CBETA T19n0945 卷3. The preface 爾時世尊… is from 卷7, as in the liturgy, with 求佛哀祐 for Taishō 求佛恃怙. Both match CBETA J19nB044 諸經日誦集要, which precedes the 楞嚴咒 with them. Modern glyphs: 恆, 僧祇, 爍迦囉 (T945 爍迦囉; Ming 爍迦羅).",
+  "canon": "T0945",
+  "translator_zh": "般剌蜜帝"
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "塵剎": "chen cha",
+  "金剛藏": "jin gang zang",
+  "還度": "huan du"
+ },
+ "segments": [
+  {
+   "id": "shurangama_invocation.001",
+   "zh": "南無楞嚴會上佛菩薩",
+   "tr": {
+    "en": "Homage to the Buddhas and Bodhisattvas of the Śūraṅgama Assembly."
+   },
+   "note": {
+    "en": "Chanted three times."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "shurangama_invocation.002",
+   "zh": "妙湛總持不動尊，首楞嚴王世希有，",
+   "tr": {
+    "en": "O wondrously still, all-embracing, unmoving Honored One, the Śūraṅgama King, so rare in the world!"
+   }
+  },
+  {
+   "id": "shurangama_invocation.003",
+   "zh": "銷我億劫顛倒想，不歷僧祇獲法身。",
+   "tr": {
+    "en": "You dissolve my upside-down thinking of a billion kalpas, so that I gain the Dharma body without passing through countless eons."
+   }
+  },
+  {
+   "id": "shurangama_invocation.004",
+   "zh": "願今得果成寶王，還度如是恆沙眾，",
+   "tr": {
+    "en": "May I now attain the fruit and become a King of the Jewel, and return to save beings as countless as the Ganges' sands."
+   }
+  },
+  {
+   "id": "shurangama_invocation.005",
+   "zh": "將此深心奉塵剎，是則名為報佛恩。",
+   "tr": {
+    "en": "I offer this deep resolve to lands as countless as dust motes; this is called repaying the Buddha's kindness."
+   }
+  },
+  {
+   "id": "shurangama_invocation.006",
+   "zh": "伏請世尊為證明，五濁惡世誓先入，",
+   "tr": {
+    "en": "I humbly ask the World-Honored One to bear witness: I vow to be first to enter the evil world of the five turbidities."
+   }
+  },
+  {
+   "id": "shurangama_invocation.007",
+   "zh": "如一眾生未成佛，終不於此取泥洹。",
+   "tr": {
+    "en": "As long as a single being has not become a Buddha, I will never enter nirvāṇa."
+   }
+  },
+  {
+   "id": "shurangama_invocation.008",
+   "zh": "大雄大力大慈悲，希更審除微細惑，",
+   "tr": {
+    "en": "O Great Hero of great strength and great compassion, I pray you root out even my subtlest delusions,"
+   }
+  },
+  {
+   "id": "shurangama_invocation.009",
+   "zh": "令我早登無上覺，於十方界坐道場。",
+   "tr": {
+    "en": "so that I may soon reach unsurpassed awakening and sit in the place of awakening throughout the ten directions."
+   }
+  },
+  {
+   "id": "shurangama_invocation.010",
+   "zh": "舜若多性可銷亡，爍迦囉心無動轉。",
+   "tr": {
+    "en": "Even if the nature of emptiness itself could melt away, this vajra-firm mind would never waver."
+   }
+  },
+  {
+   "id": "shurangama_invocation.011",
+   "zh": "南無常住十方佛，南無常住十方法，南無常住十方僧，",
+   "tr": {
+    "en": "Homage to the eternally abiding Buddhas, Dharma, and Sangha of the ten directions."
+   }
+  },
+  {
+   "id": "shurangama_invocation.012",
+   "zh": "南無釋迦牟尼佛，南無佛頂首楞嚴，南無觀世音菩薩，南無金剛藏菩薩。",
+   "tr": {
+    "en": "Homage to Śākyamuni Buddha, to the Śūraṅgama of the Buddha's crown, to Guanshiyin Bodhisattva, and to Vajragarbha Bodhisattva."
+   }
+  },
+  {
+   "id": "shurangama_invocation.013",
+   "zh": "爾時世尊，從肉髻中，涌百寶光，光中涌出，千葉寶蓮，",
+   "tr": {
+    "en": "At that time a light of a hundred jewels welled up from the crown of the World-Honored One's head, and from the light sprang a thousand-petaled jeweled lotus."
+   }
+  },
+  {
+   "id": "shurangama_invocation.014",
+   "zh": "有化如來，坐寶華中，頂放十道，百寶光明，",
+   "tr": {
+    "en": "Seated in the jeweled flower was a manifested Tathāgata, whose crown sent forth ten rays of hundred-jeweled light."
+   }
+  },
+  {
+   "id": "shurangama_invocation.015",
+   "zh": "一一光明，皆遍示現，十恆河沙，金剛密跡，擎山持杵，遍虛空界。",
+   "tr": {
+    "en": "Each ray revealed vajra-bearing guardian spirits as many as the sands of ten Ganges Rivers, holding up mountains and wielding pestles, filling all of space."
+   }
+  },
+  {
+   "id": "shurangama_invocation.016",
+   "zh": "大眾仰觀，畏愛兼抱，求佛哀祐，一心聽佛，無見頂相，放光如來，宣說神咒。",
+   "tr": {
+    "en": "The great assembly gazed up in awe and love, seeking the Buddha's compassionate protection, and listened single-mindedly as the light-emitting Tathāgata above the invisible crown proclaimed the spiritual mantra."
+   }
+  }
+ ]
+}

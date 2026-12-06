@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator · Chanting companion</title>
+<style>
+  :root { --bg:#14110d; --panel:#1d1914; --ink:#f1e9dc; --muted:#9c8f7c; --faint:#5f5546; --gold:#e0b45a; --ok:#7fb77e; --warn:#d9a441;
+          --zh:"Noto Serif CJK TC","Noto Serif TC","Songti TC",serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; }
+  header { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; padding: .75rem 1rem; border-bottom: 1px solid #2a241c; position: sticky; top: 0; background: var(--bg); }
+  header h1 { font-size: 1rem; margin: 0 1rem 0 0; color: var(--gold); }
+  button, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid #3a3226; border-radius: .5rem; padding: .5rem .8rem; cursor: pointer; min-height: 2.5rem; }
+  button.primary { border-color: var(--gold); }
+  button[aria-pressed="true"] { background: #3a2f1c; border-color: var(--gold); color: var(--gold); }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1rem; padding: 1rem; }
+  @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } }
+  .seg { display: grid; grid-template-columns: 2.5rem 1fr; gap: .5rem; padding: .5rem .6rem; border-radius: .5rem; cursor: pointer; border: 1px solid transparent; }
+  .seg:hover { background: var(--panel); }
+  .seg.cur { border-color: var(--gold); background: #261f15; }
+  .seg .n { color: var(--faint); font-variant-numeric: tabular-nums; }
+  .seg .zh { font-family: var(--zh); }
+  .seg .tr { color: var(--muted); font-size: .85rem; }
+  aside { background: var(--panel); border-radius: .75rem; padding: 1rem; align-self: start; position: sticky; top: 4.5rem; }
+  aside dt { color: var(--faint); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; margin-top: .75rem; }
+  aside dd { margin: .15rem 0 0; font-variant-numeric: tabular-nums; }
+  .meter { height: .4rem; background: #2a241c; border-radius: .2rem; overflow: hidden; }
+  .meter > div { height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+  #asr { font-family: var(--zh); color: var(--muted); max-height: 12rem; overflow: auto; font-size: .9rem; white-space: pre-wrap; }
+  .err { color: var(--warn); padding: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Operator</h1>
+  <button id="prev" title="Previous passage (←)">◀ Prev</button>
+  <button id="next" class="primary" title="Next passage (→ or space)">Next ▶</button>
+  <button id="auto" aria-pressed="true" title="Follow chanting automatically">Auto-follow</button>
+  <select id="text" aria-label="Text"></select>
+</header>
+<div id="err" class="err" hidden></div>
+<div class="wrap">
+  <section id="segs" aria-label="Passages: click to jump"></section>
+  <aside>
+    <dl>
+      <dt>Status</dt><dd id="st">—</dd>
+      <dt>Confidence</dt><dd><div class="meter"><div id="conf"></div></div></dd>
+      <dt>Heard (ASR)</dt><dd id="asr"></dd>
+    </dl>
+  </aside>
+</div>
+<script>
+const key = new URLSearchParams(location.search).get("key") || "";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => (s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let shownText = null, state = null, asrLog = [], lastTracked = null;
+
+async function ctl(action, extra = {}) {
+  const r = await fetch("/api/control", { method: "POST", headers: { "content-type": "application/json" },
+                                          body: JSON.stringify({ key, action, ...extra }) });
+  $("err").hidden = r.ok; if (!r.ok) $("err").textContent = r.status === 403 ? "Wrong operator key: open the operator URL printed by the server." : "Error " + r.status;
+}
+async function loadText(id) {
+  const t = await (await fetch("/api/text/" + id)).json();
+  shownText = id; $("text").value = id;
+  $("segs").innerHTML = t.segments.map((s) =>
+    `<div class="seg" data-i="${s.index}"><div class="n">${s.index}</div><div><div class="zh">${esc(s.zh)}</div><div class="tr">${esc(s.tr.en || "")}</div></div></div>`).join("");
+  $("segs").querySelectorAll(".seg").forEach((el) => el.onclick = () => ctl("goto", { text_id: id, segment_index: +el.dataset.i }));
+  mark();
+}
+function mark() {
+  document.querySelectorAll(".seg.cur").forEach((e) => e.classList.remove("cur"));
+  if (!state?.cur || state.text_id !== shownText) return;
+  const el = document.querySelector(`.seg[data-i="${state.cur.index}"]`);
+  if (el) { el.classList.add("cur"); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+}
+async function init() {
+  const texts = await (await fetch("/api/texts")).json();
+  $("text").innerHTML = texts.map((t) => `<option value="${t.id}">${esc(t.title.zh || t.id)} · ${esc(t.title.en || "")}</option>`).join("");
+  $("text").onchange = (e) => loadText(e.target.value);
+  await loadText(texts[0].id);
+}
+$("prev").onclick = () => ctl("prev");
+$("next").onclick = () => ctl("next");
+$("auto").onclick = () => ctl(state?.mode === "manual" ? "auto" : "manual");
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); ctl("next"); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); ctl("prev"); }
+});
+function connect() {
+  const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  ws.onmessage = async (e) => {
+    state = JSON.parse(e.data);
+    $("auto").setAttribute("aria-pressed", state.mode !== "manual");
+    $("st").textContent = `${state.mode} · ${state.status}` + (state.cur ? ` · ${state.text_id} #${state.cur.index}` : "");
+    $("conf").style.width = Math.round((state.confidence || 0) * 100) + "%";
+    if (state.asr && !state.partial && asrLog[asrLog.length - 1] !== state.asr) { asrLog.push(state.asr); asrLog = asrLog.slice(-12); $("asr").textContent = asrLog.join("\n"); }
+    // follow the tracker into a new text, but let the operator browse another text meanwhile
+    if (state.text_id && state.text_id !== lastTracked) { lastTracked = state.text_id; if (state.text_id !== shownText) await loadText(state.text_id); else mark(); }
+    else mark();
+  };
+  const ping = setInterval(() => ws.readyState === 1 && ws.send("ping"), 20000);
+  ws.onclose = () => { clearInterval(ping); setTimeout(connect, 1000); };
+}
+init().then(connect);
+</script>
+</body>
+</html>

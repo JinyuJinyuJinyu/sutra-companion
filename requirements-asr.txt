@@ -1,0 +1,14 @@
+# ASR front-end (sutra_trans/asr). Default engine "sensevoice" = sherpa-onnx SenseVoiceSmall int8 on CPU.
+#   pip install -r requirements.txt -r requirements-asr.txt
+#   bash tools/asr_fetch_models.sh          # ~165 MB into ~/.cache/sutra-trans/models
+numpy
+sherpa-onnx>=1.12          # SenseVoice / streaming paraformer / zipformer (onnxruntime, CPU; also Android/iOS)
+onnxruntime                # silero VAD (only for gate="silero")
+sounddevice                # mic_source (needs libportaudio2)
+soundfile                  # test-audio tools
+# ffmpeg (system package) decodes files in file_source/load_audio
+
+# --- optional engines, evaluation only -------------------------------------------------------
+# faster-whisper           # whisper-* engines (GPU: nvidia-cublas-cu12, nvidia-cudnn-cu12==9.*)
+# funasr modelscope torch torchaudio   # funasr-* engines and tools/asr_align.py (forced alignment)
+# scipy sentencepiece      # tools/asr_make_audio.py; zipformer hotwords
