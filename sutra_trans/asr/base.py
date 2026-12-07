@@ -21,10 +21,14 @@ class AsrEvent:
     t_end: float
     is_final: bool       # the tracker consumes only finals; partials are for display/latency only
     tokens: list[tuple[str, float]] | None = None   # optional per-char (char, time)
+    # optional frame posteriors (acoustic tracker): {"t0": s, "dt": s, "f": [[p_blank, [[syl, p], ...]], ...]}
+    post: dict[str, Any] | None = None
 
     # ---- (de)serialisation helpers: one event per JSONL line --------------------------------
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
+        if self.post is None:
+            d.pop("post")
         if self.tokens is not None:
             d["tokens"] = [[c, round(float(t), 3)] for c, t in self.tokens]
         d["t_start"] = round(float(self.t_start), 3)
@@ -43,6 +47,7 @@ class AsrEvent:
             t_end=float(d["t_end"]),
             is_final=bool(d["is_final"]),
             tokens=[(str(c), float(t)) for c, t in toks] if toks is not None else None,
+            post=d.get("post"),
         )
 
     @classmethod

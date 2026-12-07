@@ -130,6 +130,11 @@ class SegmenterConfig:
     #                               commit_lag_s (lower latency, needs partial_every_s)
     commit_lag_s: float = 0.6
     agree_tol_s: float = 0.2      # max time difference for two decodes to "agree" on a char
+    left_context_s: float = 0.0   # also decode this much audio before the segment (already committed;
+    #                               its tokens are dropped): more context, no extra latency. Needs a
+    #                               decoder with timestamps.
+    frontend: str | None = None   # audio clean-up run on each segment before decoding, e.g. "demucs",
+    #                               "hpss", "gtcrn", "demucs+gtcrn" (see frontend.py)
 
 
 class VadSegmentEngine:
@@ -139,12 +144,25 @@ class VadSegmentEngine:
         self.decoder = decoder
         self.cfg = cfg or SegmenterConfig()
         self.name = name
+        self.frontend = None
+        if self.cfg.frontend:
+            from .frontend import get_frontend
+
+            self.frontend = get_frontend(self.cfg.frontend)
 
     # -- helpers ---------------------------------------------------------------------------------
-    def _decode_tokens(self, frames: list[np.ndarray], probs: list[float], start_frame: int) -> list[Tok]:
+    def _decode_tokens(self, frames: list[np.ndarray], probs: list[float], start_frame: int,
+                       ctx: list[tuple[np.ndarray, float]] | None = None) -> list[Tok]:
         c = self.cfg
+        if ctx:
+            frames = [f for f, _ in ctx] + list(frames)
+            probs = [q for _, q in ctx] + list(probs)
+        seg_t0 = start_frame * FRAME_S
+        start_frame -= len(ctx or [])
         x = np.concatenate(frames)
         t0 = start_frame * FRAME_S
+        if self.frontend is not None:
+            x = self.frontend(x)
         dec = self.decoder.decode(x)
         toks = cjk_tokens(dec.tokens)
         toks = [(ch, None if t is None else t0 + t) for ch, t in toks]
@@ -159,6 +177,8 @@ class VadSegmentEngine:
                 if hi > lo and p[lo:hi].max() >= c.off_thr:
                     keep.append((ch, t))
             toks = keep
+        if ctx:
+            toks = [tk for tk in toks if tk[1] >= seg_t0 - 0.1]
         if c.filler_filter and only_fillers(toks):
             return []
         return toks
@@ -192,20 +212,34 @@ class VadSegmentEngine:
         last_part = 0
         committed_t = -1.0       # time of the last token emitted in a final
         prev: list[Tok] = []     # previous partial decode (for agree-commit)
+        n_ctx = int(round(c.left_context_s / FRAME_S))
+        hist: deque[tuple[int, np.ndarray, float]] = deque(maxlen=n_ctx + n_max + n_pre + 64)
+
+        def context(start_frame: int) -> list[tuple[np.ndarray, float]] | None:
+            if not n_ctx:
+                return None
+            return [(f, q) for i, f, q in hist if start_frame - n_ctx <= i < start_frame]
+
+        last_ch = ""
 
         def fresh(toks: list[Tok]) -> list[Tok]:
-            return [tk for tk in toks if tk[1] > committed_t + 0.05]
+            toks = [tk for tk in toks if tk[1] > committed_t + 0.05]
+            # the same char re-decoded across a cut with jittered timing (chant rarely repeats a
+            # syllable within 0.25 s)
+            if toks and toks[0][0] == last_ch and toks[0][1] - committed_t < 0.25:
+                toks = toks[1:]
+            return toks
 
         def final(frames, probs, start_frame) -> Iterator[AsrEvent]:
-            nonlocal committed_t, prev
+            nonlocal committed_t, prev, last_ch
             prev = []
             if not frames:
                 return
             if c.gate != "none" and sum(q >= c.on_thr for q in probs) * FRAME_S < c.min_speech_s:
                 return
-            toks = fresh(self._decode_tokens(frames, probs, start_frame))
+            toks = fresh(self._decode_tokens(frames, probs, start_frame, context(start_frame)))
             if toks:
-                committed_t = toks[-1][1]
+                committed_t, last_ch = toks[-1][1], toks[-1][0]
                 yield AsrEvent("".join(ch for ch, _ in toks), max(start_frame * FRAME_S, toks[0][1] - 0.3),
                                (start_frame + len(frames)) * FRAME_S, True, toks)
 
@@ -213,6 +247,8 @@ class VadSegmentEngine:
             frames, probs = vf(chunk)
             for fr, p in zip(frames, probs):
                 p = float(p)
+                if n_ctx:
+                    hist.append((fidx, fr, p))
                 if not in_speech:
                     pre.append((fr, p))
                     if p >= c.on_thr or c.gate == "none":
@@ -252,7 +288,7 @@ class VadSegmentEngine:
                         ok.append((ch, t))
                     prev = toks
                     if ok:
-                        committed_t = ok[-1][1]
+                        committed_t, last_ch = ok[-1][1], ok[-1][0]
                         yield AsrEvent("".join(ch for ch, _ in ok), max(seg_start * FRAME_S, ok[0][1] - 0.3),
                                        now, True, ok)
                         toks = toks[len(ok):]

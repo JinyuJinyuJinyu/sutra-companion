@@ -40,6 +40,27 @@ class TrackerParams:
     lost_quality: float = 0.25  # recent match quality below this -> "lost" (e.g. chanting of a
                                 # text that is not in the corpus, conversation, instruments)
     quality_decay: float = 0.9
+    # acoustic (frame-posterior) mode, per 60 ms frame; see Tracker._step_frame
+    f_adv: float = 1.0         # weight of "a new syllable starts in this frame" (staying through
+                               # blank frames costs nothing, as in CTC)
+    f_respike: float = 0.1     # weight of a further spike on the syllable we are already at: in
+                               # chanting ~85% of spikes are new syllables. Without this a path can
+                               # linger and absorb the next lines' syllables (mantras repeat la/ye/mo)
+    f_pause: float = 0.004
+    f_resume: float = 0.06
+    f_jump: float = 5e-4
+    f_spike: float = 0.3       # frames with non-blank mass >= this update the match quality
+    f_unheard: float = 0.01    # match -> unheard: chanting goes on under noise / ASR garbage
+    f_resume_u: float = 0.06   # unheard -> match
+    f_tempo: float = 3.5       # syllables/s at which the unheard position drifts forward
+    f_lock_progress: float = 0.4   # frame mode: (re)lock on once progress reaches this ...
+    f_lost_progress: float = 0.15  # ... and count as lost below this (hysteresis). Progress = share
+                                   # of recent syllables that moved the best position forward.
+                                   # Chanting a known text marches through it (0.5-1.0); other
+                                   # chants / talk only match here and there (< 0.2)
+    f_progress_decay: float = 0.9
+    f_match: float = 0.4       # a forward move counts as progress only if the spike's expected
+                               # similarity to the syllable it moved to is >= this
 
 
 @dataclass
@@ -87,47 +108,56 @@ class Tracker:
                 if idx.sequential:
                     ok[d:] = True
             self.shift_ok.append(ok)
+        w = np.array(p.shift, dtype=np.float64)
+        w[0] = 0.0
+        self._adv_w = tuple(w / w.sum())                 # frame mode: where a new syllable lands
+        self._drift_stuck = np.r_[~self.shift_ok[1][1:], True]   # unheard mass can't drift past here
+        self._row_cache: dict[str, tuple[np.ndarray, np.ndarray]] = {}
         self.reset()
 
     # ------------------------------------------------------------------ core
     def reset(self) -> None:
         self.alpha = self.jump_prior.copy()   # unknown start: anywhere, favouring starts
         self.paused = np.zeros_like(self.alpha)
+        self.unheard = np.zeros_like(self.alpha)   # frame mode only
+        self.progress = 0.0                          # frame mode: EMA of "spike moved MAP forward"
+        self._prev_j: int | None = None
+        self.frame_mode = False
+        self._locked = False
         self._entry: np.ndarray | None = None
         self.started = False
         self.quality = 0.0
         self.n_obs = 0
         self.last: Position | None = None
 
-    def _step(self, syl: str) -> None:
+    def _propagate(self, a: np.ndarray, weights) -> np.ndarray:
+        """Move mass forward: weights[d] of it advances d positions (d=0 stays). Repeated lines
+        exit early / loop, mass leaving a text restarts at a text start, plus the operator entry."""
         p, idx = self.params, self.index
-        sid = idx.vocab.id(syl)
-        sim = idx.emission_sim(sid).astype(np.float64)
-        m, q = self.alpha, self.paused
-        a = (1 - p.pause) * m + p.resume * q
         n = idx.N
         pred = np.zeros(n)
         leak = 0.0
         # repeated lines: part of the mass at the end of a repetition leaves early (exit) or
         # loops for an extra repetition. It is moved out of the normal shifts, not added.
-        a_rep = a
+        a_shift = a
         if idx.rep_exit_src.size or idx.rep_loop_src.size:
-            a_rep = a.copy()
+            a_shift = a.copy()
             if idx.rep_exit_src.size:
                 ex = p.rep_exit * a[idx.rep_exit_src]
-                a_rep[idx.rep_exit_src] -= ex
+                a_shift[idx.rep_exit_src] -= ex
                 inside = idx.rep_exit_dst >= 0
                 np.add.at(pred, idx.rep_exit_dst[inside], ex[inside])
                 leak += float(ex[~inside].sum())      # leaving the text: next text start
             if idx.rep_loop_src.size:
                 lp = p.rep_loop * a[idx.rep_loop_src]
-                a_rep[idx.rep_loop_src] -= lp
+                a_shift[idx.rep_loop_src] -= lp
                 np.add.at(pred, idx.rep_loop_dst, lp)
         if self._entry is not None:                    # operator anchor: next syllable lands here
             pred += self._entry
             self._entry = None
-        a_shift = a_rep
-        for d, w in enumerate(p.shift):
+        for d, w in enumerate(weights):
+            if w == 0:
+                continue
             if d == 0:
                 pred += w * a_shift
                 continue
@@ -141,6 +171,16 @@ class Tracker:
             leak += w * (moved[~ok].sum() + a_shift[n - d:].sum())
             pred += w * np.where(ok, moved, 0.0)
         pred += leak * self.start_prior
+        return pred
+
+    def _step(self, syl: str) -> None:
+        p, idx = self.params, self.index
+        sid = idx.vocab.id(syl)
+        sim = idx.emission_sim(sid).astype(np.float64)
+        m, q = self.alpha, self.paused
+        a = (1 - p.pause) * m + p.resume * q
+        n = idx.N
+        pred = self._propagate(a, p.shift)
         pred = (1 - p.jump) * pred + p.jump * a.sum() * self.jump_prior
         emit = np.exp(p.beta * (sim - 1.0))           # in (0, 1]
         bg = np.exp(p.beta * (p.bg_sim - 1.0))
@@ -156,11 +196,103 @@ class Tracker:
             self.alpha, self.paused = self.jump_prior.copy(), np.zeros(n)
         self.n_obs += 1
 
+    # ------------------------------------------------------------------ acoustic (frame) mode
+    def _rows(self, syl: str) -> tuple[np.ndarray, np.ndarray]:
+        """(similarity, emission) of syllable `syl` against every reference position, cached."""
+        r = self._row_cache.get(syl)
+        if r is None:
+            sim = self.index.emission_sim(self.index.vocab.id(syl)).astype(np.float64)
+            r = self._row_cache[syl] = (sim, np.exp(self.params.beta * (sim - 1.0)))
+        return r
+
+    def _drift(self, u: np.ndarray, v: float) -> np.ndarray:
+        """Unheard chanting moves on: each frame a fraction v of the mass advances one syllable
+        (not past the end of its text)."""
+        out = (1 - v) * u + v * u * self._drift_stuck
+        out[1:] += v * (u[:-1] * ~self._drift_stuck[:-1])
+        return out
+
+    def _step_frame(self, p_blank: float, cands, dt: float = 0.06) -> None:
+        """One 60 ms frame of CTC posteriors: p_blank + [(syllable, prob), ...].
+
+        CTC emits a syllable's label for ~1 frame and blank elsewhere. Per position j:
+          K(j)    = sum_s P(s) e(s, R_j) + P(other) e_bg         how well this frame starts R_j
+          match   : stay (no new syllable) emission p_blank + K(j); advance emission K(j)
+          paused  : not hearing our text, position held          emission p_blank + (1-p_blank) e_bg
+          unheard : not hearing it, but the chant goes on: the position drifts at f_tempo
+        Blank frames are neutral (staying costs nothing, as in CTC), so only spikes move or
+        confirm the position; after noise, paused vs unheard is decided by where it resumes."""
+        p, idx = self.params, self.index
+        n = idx.N
+        nb = max(0.0, 1.0 - p_blank)
+        bg = np.exp(p.beta * (p.bg_sim - 1.0))
+        m, q, u = self.alpha, self.paused, self.unheard
+        e_noise = p_blank + nb * bg
+        a = (1 - p.f_pause - p.f_unheard) * m + p.f_resume * q + p.f_resume_u * u
+        new_q = (p.f_pause * m + (1 - p.f_resume) * q) * e_noise
+        new_u = (p.f_unheard * m + self._drift((1 - p.f_resume_u) * u, min(1.0, p.f_tempo * dt))) * e_noise
+        if nb < 0.02 and self._entry is None:
+            new_m = a * e_noise          # (near-)blank frame: nothing starts (fast path)
+        else:
+            K = np.zeros(n)
+            E = np.zeros(n)
+            tot = 0.0
+            for syl, pr in cands:
+                sim, e = self._rows(syl)
+                K += pr * e
+                E += pr * sim
+                tot += pr
+            K += max(0.0, nb - tot) * bg
+            stay = a
+            if self._entry is not None and nb < p.f_spike:
+                entry, self._entry = self._entry, None      # operator anchor: wait for a real syllable
+                adv = self._propagate(p.f_adv * a, self._adv_w)
+                self._entry = entry
+            else:
+                adv = self._propagate(p.f_adv * a, self._adv_w)
+            adv = (1 - p.f_jump) * adv + p.f_jump * (m.sum() + q.sum() + u.sum()) * self.jump_prior
+            new_m = stay * (p_blank + p.f_respike * K) + adv * K
+            if nb >= p.f_spike:
+                # expected similarity if this spike starts the next syllable, or continues the current one
+                q_adv = float((adv * E).sum() / max(adv.sum(), 1e-300))
+                q_stay = float((stay * E).sum() / max(stay.sum(), 1e-300))
+                qual = max(q_adv, q_stay) / max(nb, 1e-9)
+                self.quality = qual if self.n_obs == 0 else p.quality_decay * self.quality + (1 - p.quality_decay) * qual
+                self.n_obs += 1
+        z = new_m.sum() + new_q.sum() + new_u.sum()
+        if z > 0 and np.isfinite(z):
+            self.alpha, self.paused, self.unheard = new_m / z, new_q / z, new_u / z
+        else:
+            self.alpha, self.paused, self.unheard = self.jump_prior.copy(), np.zeros(n), np.zeros(n)
+        if nb >= p.f_spike:
+            j = int(np.argmax(self.alpha))
+            pj = self._prev_j
+            fwd = (pj is not None and 0 < j - pj <= 3 and idx.text_idx[j] == idx.text_idx[pj]
+                   and E[j] / nb >= p.f_match)
+            self.progress = p.f_progress_decay * self.progress + (1 - p.f_progress_decay) * float(fwd)
+            self._prev_j = j
+
+    def feed_frames(self, post: dict, t: float) -> Position | None:
+        """Consume AsrEvent.post. Returns None when the frames held no syllable (silence)."""
+        frames = post.get("f") or []
+        if not frames:
+            return None
+        self.frame_mode = True
+        spiked = False
+        dt = float(post.get("dt", 0.06))
+        for p_blank, cands in frames:
+            self._step_frame(float(p_blank), cands, dt)
+            spiked |= (1.0 - p_blank) >= self.params.f_spike
+        if not spiked:
+            return None
+        self.last = self._position(t)
+        return self.last
+
     def _position(self, t: float) -> Position:
         """Segment-level MAP: pick the (text, segment) with most mass summed over its
         repetitions, then the best position inside it. Confidence = that segment's mass."""
         idx, p = self.index, self.params
-        a = self.alpha + self.paused
+        a = self.alpha + self.paused + self.unheard
         seg_mass = np.bincount(idx.seg_uid, weights=a, minlength=idx.n_seg)
         best = int(np.argmax(seg_mass))
         cand = np.flatnonzero(idx.seg_uid == best)
@@ -168,9 +300,16 @@ class Tracker:
         conf = float(seg_mass[best])
         tm = float(a[idx.text_idx == idx.text_idx[j]].sum())
         rp = idx.pos[j]
+        held = float(self.paused.sum() + self.unheard.sum()) > p.lost_mass
+        if self.frame_mode:      # quality := sequential progress, with lock/lost hysteresis
+            if self._locked and (held or self.progress < p.f_lost_progress):
+                self._locked = False
+            elif not self._locked and not held and self.progress >= p.f_lock_progress:
+                self._locked = True
+            return Position(rp.text_id, rp.segment_index, rp.repeat_index, rp.char_offset, j, conf,
+                            self.progress, tm, t, lost=not self._locked)
         return Position(rp.text_id, rp.segment_index, rp.repeat_index, rp.char_offset, j, conf,
-                        self.quality, tm, t,
-                        lost=float(self.paused.sum()) > p.lost_mass or self.quality < p.lost_quality)
+                        self.quality, tm, t, lost=held or self.quality < p.lost_quality)
 
     # ------------------------------------------------------------------ API
     def feed_syllables(self, syls: list[str], t: float = 0.0) -> Position | None:
@@ -188,6 +327,9 @@ class Tracker:
         """Consume an AsrEvent (only finals are used)."""
         if not getattr(event, "is_final", True):
             return None
+        post = getattr(event, "post", None)
+        if post is not None:
+            return self.feed_frames(post, getattr(event, "t_end", 0.0))
         return self.feed_text(event.text, getattr(event, "t_end", 0.0))
 
     def peek_text(self, text: str, t: float = 0.0) -> Position | None:
@@ -195,13 +337,15 @@ class Tracker:
         syls = hyp_syllables(text)
         if not syls:
             return None
-        saved = (self.alpha, self.paused, self.quality, self.n_obs, self.last, self._entry)
+        saved = (self.alpha, self.paused, self.unheard, self.quality, self.n_obs, self.last, self._entry,
+                 self.progress, self._prev_j, self._locked)
         try:
             for sy in syls:
                 self._step(sy)
             return self._position(t)
         finally:
-            self.alpha, self.paused, self.quality, self.n_obs, self.last, self._entry = saved
+            (self.alpha, self.paused, self.unheard, self.quality, self.n_obs, self.last, self._entry,
+             self.progress, self._prev_j, self._locked) = saved
 
     def anchor(self, flat: int) -> None:
         """Operator override: the next syllable heard is expected at flat position `flat`
@@ -210,6 +354,7 @@ class Tracker:
         n = idx.N
         self.alpha = self.jump_prior * 1e-6
         self.paused = np.zeros(n)
+        self.unheard = np.zeros(n)
         entry = np.zeros(n)
         for k, w in enumerate((1.0, 0.25, 0.1, 0.05)):
             j = flat + k
@@ -222,11 +367,14 @@ class Tracker:
         self.alpha /= z
         self._entry = entry / z
         self.quality = max(self.quality, 0.5)
+        self.progress = max(self.progress, 0.6)
+        self._prev_j = None
+        self._locked = True
         self.last = None
 
     def top_texts(self, k: int = 3) -> list[tuple[str, float]]:
         idx = self.index
-        mass = np.bincount(idx.text_idx, weights=self.alpha + self.paused, minlength=len(idx.texts))
+        mass = np.bincount(idx.text_idx, weights=self.alpha + self.paused + self.unheard, minlength=len(idx.texts))
         order = np.argsort(-mass)[:k]
         return [(idx.texts[i].id, float(mass[i])) for i in order]
 

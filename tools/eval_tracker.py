@@ -46,9 +46,17 @@ def gt_for(path: Path) -> Path | None:
     return p if p.exists() else None
 
 
-def evaluate(events, gt: dict, index: RefIndex, params: TrackerParams | None = None,
-             partials: bool = False, predict: bool = True, verbose: bool = False) -> dict:
+def _follower(index: RefIndex, params: TrackerParams | None, display: dict | None) -> Follower:
     fol = Follower(index, params or TrackerParams())
+    for k, v in (display or {}).items():   # DisplayState overrides (parameter sweeps)
+        setattr(fol.display, k, v)
+    return fol
+
+
+def evaluate(events, gt: dict, index: RefIndex, params: TrackerParams | None = None,
+             partials: bool = False, predict: bool = True, verbose: bool = False,
+             display: dict | None = None) -> dict:
+    fol = _follower(index, params, display)
     segs0 = sorted(gt["segments"], key=lambda s: s["t_start"])
     t_first, t_last = segs0[0]["t_start"], segs0[-1]["t_end"]
     # merge event times with a 0.25 s clock so the extrapolated view is sampled like the live UI
@@ -117,9 +125,10 @@ def evaluate(events, gt: dict, index: RefIndex, params: TrackerParams | None = N
             "missed": missed, "n_segs": len(segs), "wrong": wrong, "n_events": len(events)}
 
 
-def false_display(events, index: RefIndex, predict: bool = True) -> float:
+def false_display(events, index: RefIndex, predict: bool = True, params: TrackerParams | None = None,
+                  display: dict | None = None) -> float:
     """Out-of-corpus audio: share of time a passage is shown as if being followed (not lost)."""
-    fol = Follower(index)
+    fol = _follower(index, params, display)
     end = events[-1][0] if events else 0.0
     shown = total = 0
     ei = 0

@@ -8,3 +8,4 @@ data/audio/**/*.flac
 data/audio/**/*.m4a
 data/asr_out/
 .playwright-mcp/
+data/live/

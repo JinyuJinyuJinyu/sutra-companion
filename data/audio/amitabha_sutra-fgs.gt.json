@@ -1,0 +1,11574 @@
+{
+ "text_id": "amitabha_sutra",
+ "segments": [
+  {
+   "segment_index": 0,
+   "t_start": 67.26,
+   "t_end": 76.86
+  },
+  {
+   "segment_index": 1,
+   "t_start": 77.58,
+   "t_end": 101.4
+  },
+  {
+   "segment_index": 2,
+   "t_start": 102.3,
+   "t_end": 123.6
+  },
+  {
+   "segment_index": 3,
+   "t_start": 124.26,
+   "t_end": 140.88
+  },
+  {
+   "segment_index": 4,
+   "t_start": 141.66,
+   "t_end": 160.38
+  },
+  {
+   "segment_index": 5,
+   "t_start": 161.1,
+   "t_end": 167.22
+  },
+  {
+   "segment_index": 6,
+   "t_start": 167.64,
+   "t_end": 180.0
+  },
+  {
+   "segment_index": 7,
+   "t_start": 180.54,
+   "t_end": 186.3
+  },
+  {
+   "segment_index": 8,
+   "t_start": 186.9,
+   "t_end": 199.8
+  },
+  {
+   "segment_index": 9,
+   "t_start": 200.22,
+   "t_end": 217.5
+  },
+  {
+   "segment_index": 10,
+   "t_start": 217.92,
+   "t_end": 231.12
+  },
+  {
+   "segment_index": 11,
+   "t_start": 231.54,
+   "t_end": 247.38
+  },
+  {
+   "segment_index": 12,
+   "t_start": 247.86,
+   "t_end": 261.0
+  },
+  {
+   "segment_index": 13,
+   "t_start": 261.42,
+   "t_end": 268.08
+  },
+  {
+   "segment_index": 14,
+   "t_start": 268.62,
+   "t_end": 280.62
+  },
+  {
+   "segment_index": 15,
+   "t_start": 281.04,
+   "t_end": 297.6
+  },
+  {
+   "segment_index": 16,
+   "t_start": 298.14,
+   "t_end": 304.56
+  },
+  {
+   "segment_index": 17,
+   "t_start": 305.22,
+   "t_end": 320.16
+  },
+  {
+   "segment_index": 18,
+   "t_start": 320.58,
+   "t_end": 335.22
+  },
+  {
+   "segment_index": 19,
+   "t_start": 335.52,
+   "t_end": 342.48
+  },
+  {
+   "segment_index": 20,
+   "t_start": 342.9,
+   "t_end": 354.6
+  },
+  {
+   "segment_index": 21,
+   "t_start": 355.08,
+   "t_end": 362.34
+  },
+  {
+   "segment_index": 22,
+   "t_start": 362.7,
+   "t_end": 371.52
+  },
+  {
+   "segment_index": 23,
+   "t_start": 372.06,
+   "t_end": 386.7
+  },
+  {
+   "segment_index": 24,
+   "t_start": 387.12,
+   "t_end": 394.02
+  },
+  {
+   "segment_index": 25,
+   "t_start": 394.44,
+   "t_end": 400.68
+  },
+  {
+   "segment_index": 26,
+   "t_start": 401.22,
+   "t_end": 408.0
+  },
+  {
+   "segment_index": 27,
+   "t_start": 408.54,
+   "t_end": 418.92
+  },
+  {
+   "segment_index": 28,
+   "t_start": 419.28,
+   "t_end": 430.02
+  },
+  {
+   "segment_index": 29,
+   "t_start": 430.56,
+   "t_end": 436.62
+  },
+  {
+   "segment_index": 30,
+   "t_start": 437.28,
+   "t_end": 452.34
+  },
+  {
+   "segment_index": 31,
+   "t_start": 452.88,
+   "t_end": 458.94
+  },
+  {
+   "segment_index": 32,
+   "t_start": 459.54,
+   "t_end": 466.86
+  },
+  {
+   "segment_index": 33,
+   "t_start": 467.46,
+   "t_end": 480.6
+  },
+  {
+   "segment_index": 34,
+   "t_start": 481.08,
+   "t_end": 494.1
+  },
+  {
+   "segment_index": 35,
+   "t_start": 494.58,
+   "t_end": 501.48
+  },
+  {
+   "segment_index": 36,
+   "t_start": 501.96,
+   "t_end": 521.1
+  },
+  {
+   "segment_index": 37,
+   "t_start": 521.64,
+   "t_end": 528.66
+  },
+  {
+   "segment_index": 38,
+   "t_start": 529.14,
+   "t_end": 537.0
+  },
+  {
+   "segment_index": 39,
+   "t_start": 537.48,
+   "t_end": 548.16
+  },
+  {
+   "segment_index": 40,
+   "t_start": 548.7,
+   "t_end": 556.8
+  },
+  {
+   "segment_index": 41,
+   "t_start": 557.4,
+   "t_end": 569.94
+  },
+  {
+   "segment_index": 42,
+   "t_start": 570.42,
+   "t_end": 578.46
+  },
+  {
+   "segment_index": 43,
+   "t_start": 579.0,
+   "t_end": 587.88
+  },
+  {
+   "segment_index": 44,
+   "t_start": 588.42,
+   "t_end": 603.42
+  },
+  {
+   "segment_index": 45,
+   "t_start": 603.84,
+   "t_end": 611.88
+  },
+  {
+   "segment_index": 46,
+   "t_start": 612.48,
+   "t_end": 621.48
+  },
+  {
+   "segment_index": 47,
+   "t_start": 621.84,
+   "t_end": 638.22
+  },
+  {
+   "segment_index": 48,
+   "t_start": 638.52,
+   "t_end": 646.62
+  },
+  {
+   "segment_index": 49,
+   "t_start": 647.22,
+   "t_end": 656.16
+  },
+  {
+   "segment_index": 50,
+   "t_start": 656.46,
+   "t_end": 669.6
+  },
+  {
+   "segment_index": 51,
+   "t_start": 669.96,
+   "t_end": 678.06
+  },
+  {
+   "segment_index": 52,
+   "t_start": 678.66,
+   "t_end": 687.42
+  },
+  {
+   "segment_index": 53,
+   "t_start": 688.02,
+   "t_end": 701.88
+  },
+  {
+   "segment_index": 54,
+   "t_start": 702.24,
+   "t_end": 710.22
+  },
+  {
+   "segment_index": 55,
+   "t_start": 710.82,
+   "t_end": 719.82
+  },
+  {
+   "segment_index": 56,
+   "t_start": 720.18,
+   "t_end": 729.6
+  },
+  {
+   "segment_index": 57,
+   "t_start": 729.96,
+   "t_end": 743.94
+  },
+  {
+   "segment_index": 58,
+   "t_start": 744.24,
+   "t_end": 752.4
+  },
+  {
+   "segment_index": 59,
+   "t_start": 752.76,
+   "t_end": 761.64
+  },
+  {
+   "segment_index": 60,
+   "t_start": 762.0,
+   "t_end": 769.74
+  },
+  {
+   "segment_index": 61,
+   "t_start": 770.04,
+   "t_end": 778.74
+  },
+  {
+   "segment_index": 62,
+   "t_start": 779.04,
+   "t_end": 791.7
+  },
+  {
+   "segment_index": 63,
+   "t_start": 792.0,
+   "t_end": 798.72
+  },
+  {
+   "segment_index": 64,
+   "t_start": 799.2,
+   "t_end": 807.66
+  },
+  {
+   "segment_index": 65,
+   "t_start": 807.96,
+   "t_end": 819.96
+  },
+  {
+   "segment_index": 66,
+   "t_start": 820.26,
+   "t_end": 829.2
+  },
+  {
+   "segment_index": 67,
+   "t_start": 829.68,
+   "t_end": 842.52
+  },
+  {
+   "segment_index": 68,
+   "t_start": 842.76,
+   "t_end": 847.32
+  },
+  {
+   "segment_index": 69,
+   "t_start": 847.74,
+   "t_end": 856.02
+  },
+  {
+   "segment_index": 70,
+   "t_start": 856.44,
+   "t_end": 864.96
+  },
+  {
+   "segment_index": 71,
+   "t_start": 865.26,
+   "t_end": 879.78
+  },
+  {
+   "segment_index": 72,
+   "t_start": 879.96,
+   "t_end": 892.14
+  }
+ ],
+ "method": "CTC forced alignment of the reference text (FunASR SenseVoiceSmall, 60 ms frames), long-audio variant tools/testset_fgs (30 s chunks; repeat counts and optional lines chosen by the alignment). A segment appears once per chanted pass (e.g. a mantra chanted 3x), with `repeats` when one segment is chanted several times in a row. offtext: [t_start, t_end, label] of other chanting in the clip",
+ "chars": [
+  {
+   "char": "佛",
+   "segment_index": 0,
+   "t_start": 67.26,
+   "t_end": 67.32
+  },
+  {
+   "char": "說",
+   "segment_index": 0,
+   "t_start": 70.44,
+   "t_end": 70.5
+  },
+  {
+   "char": "阿",
+   "segment_index": 0,
+   "t_start": 74.52,
+   "t_end": 74.58
+  },
+  {
+   "char": "彌",
+   "segment_index": 0,
+   "t_start": 75.24,
+   "t_end": 75.3
+  },
+  {
+   "char": "陀",
+   "segment_index": 0,
+   "t_start": 75.78,
+   "t_end": 75.84
+  },
+  {
+   "char": "經",
+   "segment_index": 0,
+   "t_start": 76.8,
+   "t_end": 76.86
+  },
+  {
+   "char": "如",
+   "segment_index": 1,
+   "t_start": 77.58,
+   "t_end": 77.64
+  },
+  {
+   "char": "是",
+   "segment_index": 1,
+   "t_start": 78.06,
+   "t_end": 78.12
+  },
+  {
+   "char": "我",
+   "segment_index": 1,
+   "t_start": 79.02,
+   "t_end": 79.08
+  },
+  {
+   "char": "聞",
+   "segment_index": 1,
+   "t_start": 79.68,
+   "t_end": 79.74
+  },
+  {
+   "char": "一",
+   "segment_index": 1,
+   "t_start": 80.64,
+   "t_end": 80.7
+  },
+  {
+   "char": "時",
+   "segment_index": 1,
+   "t_start": 81.06,
+   "t_end": 81.12
+  },
+  {
+   "char": "佛",
+   "segment_index": 1,
+   "t_start": 81.9,
+   "t_end": 81.96
+  },
+  {
+   "char": "在",
+   "segment_index": 1,
+   "t_start": 82.68,
+   "t_end": 82.74
+  },
+  {
+   "char": "舍",
+   "segment_index": 1,
+   "t_start": 83.34,
+   "t_end": 83.4
+  },
+  {
+   "char": "衛",
+   "segment_index": 1,
+   "t_start": 83.88,
+   "t_end": 83.94
+  },
+  {
+   "char": "國",
+   "segment_index": 1,
+   "t_start": 84.72,
+   "t_end": 84.78
+  },
+  {
+   "char": "祇",
+   "segment_index": 1,
+   "t_start": 85.44,
+   "t_end": 85.5
+  },
+  {
+   "char": "樹",
+   "segment_index": 1,
+   "t_start": 85.98,
+   "t_end": 86.04
+  },
+  {
+   "char": "給",
+   "segment_index": 1,
+   "t_start": 86.7,
+   "t_end": 86.76
+  },
+  {
+   "char": "孤",
+   "segment_index": 1,
+   "t_start": 87.36,
+   "t_end": 87.42
+  },
+  {
+   "char": "獨",
+   "segment_index": 1,
+   "t_start": 87.9,
+   "t_end": 87.96
+  },
+  {
+   "char": "園",
+   "segment_index": 1,
+   "t_start": 88.62,
+   "t_end": 88.68
+  },
+  {
+   "char": "與",
+   "segment_index": 1,
+   "t_start": 89.22,
+   "t_end": 89.28
+  },
+  {
+   "char": "大",
+   "segment_index": 1,
+   "t_start": 90.0,
+   "t_end": 90.06
+  },
+  {
+   "char": "比",
+   "segment_index": 1,
+   "t_start": 90.48,
+   "t_end": 90.54
+  },
+  {
+   "char": "丘",
+   "segment_index": 1,
+   "t_start": 90.96,
+   "t_end": 91.02
+  },
+  {
+   "char": "僧",
+   "segment_index": 1,
+   "t_start": 91.62,
+   "t_end": 91.68
+  },
+  {
+   "char": "千",
+   "segment_index": 1,
+   "t_start": 92.04,
+   "t_end": 92.1
+  },
+  {
+   "char": "二",
+   "segment_index": 1,
+   "t_start": 92.88,
+   "t_end": 92.94
+  },
+  {
+   "char": "百",
+   "segment_index": 1,
+   "t_start": 93.6,
+   "t_end": 93.66
+  },
+  {
+   "char": "五",
+   "segment_index": 1,
+   "t_start": 93.96,
+   "t_end": 94.02
+  },
+  {
+   "char": "十",
+   "segment_index": 1,
+   "t_start": 94.44,
+   "t_end": 94.5
+  },
+  {
+   "char": "人",
+   "segment_index": 1,
+   "t_start": 95.04,
+   "t_end": 95.1
+  },
+  {
+   "char": "俱",
+   "segment_index": 1,
+   "t_start": 95.76,
+   "t_end": 95.82
+  },
+  {
+   "char": "皆",
+   "segment_index": 1,
+   "t_start": 96.42,
+   "t_end": 96.48
+  },
+  {
+   "char": "是",
+   "segment_index": 1,
+   "t_start": 96.78,
+   "t_end": 96.84
+  },
+  {
+   "char": "大",
+   "segment_index": 1,
+   "t_start": 97.56,
+   "t_end": 97.62
+  },
+  {
+   "char": "阿",
+   "segment_index": 1,
+   "t_start": 98.16,
+   "t_end": 98.22
+  },
+  {
+   "char": "羅",
+   "segment_index": 1,
+   "t_start": 98.64,
+   "t_end": 98.7
+  },
+  {
+   "char": "漢",
+   "segment_index": 1,
+   "t_start": 99.36,
+   "t_end": 99.42
+  },
+  {
+   "char": "眾",
+   "segment_index": 1,
+   "t_start": 99.6,
+   "t_end": 99.66
+  },
+  {
+   "char": "所",
+   "segment_index": 1,
+   "t_start": 100.32,
+   "t_end": 100.38
+  },
+  {
+   "char": "知",
+   "segment_index": 1,
+   "t_start": 100.8,
+   "t_end": 100.86
+  },
+  {
+   "char": "識",
+   "segment_index": 1,
+   "t_start": 101.34,
+   "t_end": 101.4
+  },
+  {
+   "char": "長",
+   "segment_index": 2,
+   "t_start": 102.3,
+   "t_end": 102.36
+  },
+  {
+   "char": "老",
+   "segment_index": 2,
+   "t_start": 102.66,
+   "t_end": 102.72
+  },
+  {
+   "char": "舍",
+   "segment_index": 2,
+   "t_start": 103.14,
+   "t_end": 103.2
+  },
+  {
+   "char": "利",
+   "segment_index": 2,
+   "t_start": 103.56,
+   "t_end": 103.62
+  },
+  {
+   "char": "弗",
+   "segment_index": 2,
+   "t_start": 104.4,
+   "t_end": 104.46
+  },
+  {
+   "char": "摩",
+   "segment_index": 2,
+   "t_start": 104.82,
+   "t_end": 104.88
+  },
+  {
+   "char": "訶",
+   "segment_index": 2,
+   "t_start": 105.54,
+   "t_end": 105.6
+  },
+  {
+   "char": "目",
+   "segment_index": 2,
+   "t_start": 106.2,
+   "t_end": 106.26
+  },
+  {
+   "char": "犍",
+   "segment_index": 2,
+   "t_start": 106.74,
+   "t_end": 106.8
+  },
+  {
+   "char": "連",
+   "segment_index": 2,
+   "t_start": 107.1,
+   "t_end": 107.16
+  },
+  {
+   "char": "摩",
+   "segment_index": 2,
+   "t_start": 107.88,
+   "t_end": 107.94
+  },
+  {
+   "char": "訶",
+   "segment_index": 2,
+   "t_start": 108.3,
+   "t_end": 108.36
+  },
+  {
+   "char": "迦",
+   "segment_index": 2,
+   "t_start": 108.9,
+   "t_end": 108.96
+  },
+  {
+   "char": "葉",
+   "segment_index": 2,
+   "t_start": 109.2,
+   "t_end": 109.26
+  },
+  {
+   "char": "摩",
+   "segment_index": 2,
+   "t_start": 110.16,
+   "t_end": 110.22
+  },
+  {
+   "char": "訶",
+   "segment_index": 2,
+   "t_start": 110.52,
+   "t_end": 110.58
+  },
+  {
+   "char": "迦",
+   "segment_index": 2,
+   "t_start": 111.12,
+   "t_end": 111.18
+  },
+  {
+   "char": "旃",
+   "segment_index": 2,
+   "t_start": 111.66,
+   "t_end": 111.72
+  },
+  {
+   "char": "延",
+   "segment_index": 2,
+   "t_start": 112.32,
+   "t_end": 112.38
+  },
+  {
+   "char": "摩",
+   "segment_index": 2,
+   "t_start": 112.74,
+   "t_end": 112.8
+  },
+  {
+   "char": "訶",
+   "segment_index": 2,
+   "t_start": 113.34,
+   "t_end": 113.4
+  },
+  {
+   "char": "俱",
+   "segment_index": 2,
+   "t_start": 113.94,
+   "t_end": 114.0
+  },
+  {
+   "char": "絺",
+   "segment_index": 2,
+   "t_start": 114.36,
+   "t_end": 114.42
+  },
+  {
+   "char": "羅",
+   "segment_index": 2,
+   "t_start": 115.08,
+   "t_end": 115.14
+  },
+  {
+   "char": "離",
+   "segment_index": 2,
+   "t_start": 115.44,
+   "t_end": 115.5
+  },
+  {
+   "char": "婆",
+   "segment_index": 2,
+   "t_start": 116.1,
+   "t_end": 116.16
+  },
+  {
+   "char": "多",
+   "segment_index": 2,
+   "t_start": 116.52,
+   "t_end": 116.58
+  },
+  {
+   "char": "周",
+   "segment_index": 2,
+   "t_start": 117.36,
+   "t_end": 117.42
+  },
+  {
+   "char": "利",
+   "segment_index": 2,
+   "t_start": 117.6,
+   "t_end": 117.66
+  },
+  {
+   "char": "槃",
+   "segment_index": 2,
+   "t_start": 118.38,
+   "t_end": 118.44
+  },
+  {
+   "char": "陀",
+   "segment_index": 2,
+   "t_start": 118.68,
+   "t_end": 118.74
+  },
+  {
+   "char": "伽",
+   "segment_index": 2,
+   "t_start": 119.46,
+   "t_end": 119.52
+  },
+  {
+   "char": "難",
+   "segment_index": 2,
+   "t_start": 120.0,
+   "t_end": 120.06
+  },
+  {
+   "char": "陀",
+   "segment_index": 2,
+   "t_start": 120.3,
+   "t_end": 120.36
+  },
+  {
+   "char": "阿",
+   "segment_index": 2,
+   "t_start": 120.96,
+   "t_end": 121.02
+  },
+  {
+   "char": "難",
+   "segment_index": 2,
+   "t_start": 121.62,
+   "t_end": 121.68
+  },
+  {
+   "char": "陀",
+   "segment_index": 2,
+   "t_start": 121.92,
+   "t_end": 121.98
+  },
+  {
+   "char": "羅",
+   "segment_index": 2,
+   "t_start": 122.58,
+   "t_end": 122.64
+  },
+  {
+   "char": "睺",
+   "segment_index": 2,
+   "t_start": 123.24,
+   "t_end": 123.3
+  },
+  {
+   "char": "羅",
+   "segment_index": 2,
+   "t_start": 123.54,
+   "t_end": 123.6
+  },
+  {
+   "char": "憍",
+   "segment_index": 3,
+   "t_start": 124.26,
+   "t_end": 124.32
+  },
+  {
+   "char": "梵",
+   "segment_index": 3,
+   "t_start": 124.68,
+   "t_end": 124.74
+  },
+  {
+   "char": "波",
+   "segment_index": 3,
+   "t_start": 125.22,
+   "t_end": 125.28
+  },
+  {
+   "char": "提",
+   "segment_index": 3,
+   "t_start": 125.58,
+   "t_end": 125.64
+  },
+  {
+   "char": "賓",
+   "segment_index": 3,
+   "t_start": 126.36,
+   "t_end": 126.42
+  },
+  {
+   "char": "頭",
+   "segment_index": 3,
+   "t_start": 126.96,
+   "t_end": 127.02
+  },
+  {
+   "char": "盧",
+   "segment_index": 3,
+   "t_start": 127.32,
+   "t_end": 127.38
+  },
+  {
+   "char": "頗",
+   "segment_index": 3,
+   "t_start": 127.92,
+   "t_end": 127.98
+  },
+  {
+   "char": "羅",
+   "segment_index": 3,
+   "t_start": 128.34,
+   "t_end": 128.4
+  },
+  {
+   "char": "墮",
+   "segment_index": 3,
+   "t_start": 128.88,
+   "t_end": 128.94
+  },
+  {
+   "char": "迦",
+   "segment_index": 3,
+   "t_start": 129.6,
+   "t_end": 129.66
+  },
+  {
+   "char": "留",
+   "segment_index": 3,
+   "t_start": 129.84,
+   "t_end": 129.9
+  },
+  {
+   "char": "陀",
+   "segment_index": 3,
+   "t_start": 130.5,
+   "t_end": 130.56
+  },
+  {
+   "char": "夷",
+   "segment_index": 3,
+   "t_start": 131.04,
+   "t_end": 131.1
+  },
+  {
+   "char": "摩",
+   "segment_index": 3,
+   "t_start": 131.64,
+   "t_end": 131.7
+  },
+  {
+   "char": "訶",
+   "segment_index": 3,
+   "t_start": 132.06,
+   "t_end": 132.12
+  },
+  {
+   "char": "劫",
+   "segment_index": 3,
+   "t_start": 132.66,
+   "t_end": 132.72
+  },
+  {
+   "char": "賓",
+   "segment_index": 3,
+   "t_start": 133.14,
+   "t_end": 133.2
+  },
+  {
+   "char": "那",
+   "segment_index": 3,
+   "t_start": 133.86,
+   "t_end": 133.92
+  },
+  {
+   "char": "薄",
+   "segment_index": 3,
+   "t_start": 134.22,
+   "t_end": 134.28
+  },
+  {
+   "char": "拘",
+   "segment_index": 3,
+   "t_start": 134.88,
+   "t_end": 134.94
+  },
+  {
+   "char": "羅",
+   "segment_index": 3,
+   "t_start": 135.36,
+   "t_end": 135.42
+  },
+  {
+   "char": "阿",
+   "segment_index": 3,
+   "t_start": 136.32,
+   "t_end": 136.38
+  },
+  {
+   "char": "㝹",
+   "segment_index": 3,
+   "t_start": 136.38,
+   "t_end": 136.44
+  },
+  {
+   "char": "樓",
+   "segment_index": 3,
+   "t_start": 136.8,
+   "t_end": 136.86
+  },
+  {
+   "char": "馱",
+   "segment_index": 3,
+   "t_start": 137.4,
+   "t_end": 137.46
+  },
+  {
+   "char": "如",
+   "segment_index": 3,
+   "t_start": 137.94,
+   "t_end": 138.0
+  },
+  {
+   "char": "是",
+   "segment_index": 3,
+   "t_start": 138.3,
+   "t_end": 138.36
+  },
+  {
+   "char": "等",
+   "segment_index": 3,
+   "t_start": 138.96,
+   "t_end": 139.02
+  },
+  {
+   "char": "諸",
+   "segment_index": 3,
+   "t_start": 139.44,
+   "t_end": 139.5
+  },
+  {
+   "char": "大",
+   "segment_index": 3,
+   "t_start": 139.98,
+   "t_end": 140.04
+  },
+  {
+   "char": "弟",
+   "segment_index": 3,
+   "t_start": 140.4,
+   "t_end": 140.46
+  },
+  {
+   "char": "子",
+   "segment_index": 3,
+   "t_start": 140.82,
+   "t_end": 140.88
+  },
+  {
+   "char": "并",
+   "segment_index": 4,
+   "t_start": 141.66,
+   "t_end": 141.72
+  },
+  {
+   "char": "諸",
+   "segment_index": 4,
+   "t_start": 142.02,
+   "t_end": 142.08
+  },
+  {
+   "char": "菩",
+   "segment_index": 4,
+   "t_start": 142.56,
+   "t_end": 142.62
+  },
+  {
+   "char": "薩",
+   "segment_index": 4,
+   "t_start": 143.1,
+   "t_end": 143.16
+  },
+  {
+   "char": "摩",
+   "segment_index": 4,
+   "t_start": 143.64,
+   "t_end": 143.7
+  },
+  {
+   "char": "訶",
+   "segment_index": 4,
+   "t_start": 144.12,
+   "t_end": 144.18
+  },
+  {
+   "char": "薩",
+   "segment_index": 4,
+   "t_start": 144.66,
+   "t_end": 144.72
+  },
+  {
+   "char": "文",
+   "segment_index": 4,
+   "t_start": 145.14,
+   "t_end": 145.2
+  },
+  {
+   "char": "殊",
+   "segment_index": 4,
+   "t_start": 145.44,
+   "t_end": 145.5
+  },
+  {
+   "char": "師",
+   "segment_index": 4,
+   "t_start": 146.1,
+   "t_end": 146.16
+  },
+  {
+   "char": "利",
+   "segment_index": 4,
+   "t_start": 146.52,
+   "t_end": 146.58
+  },
+  {
+   "char": "法",
+   "segment_index": 4,
+   "t_start": 147.3,
+   "t_end": 147.36
+  },
+  {
+   "char": "王",
+   "segment_index": 4,
+   "t_start": 147.66,
+   "t_end": 147.72
+  },
+  {
+   "char": "子",
+   "segment_index": 4,
+   "t_start": 148.08,
+   "t_end": 148.14
+  },
+  {
+   "char": "阿",
+   "segment_index": 4,
+   "t_start": 148.74,
+   "t_end": 148.8
+  },
+  {
+   "char": "逸",
+   "segment_index": 4,
+   "t_start": 149.34,
+   "t_end": 149.4
+  },
+  {
+   "char": "多",
+   "segment_index": 4,
+   "t_start": 149.7,
+   "t_end": 149.76
+  },
+  {
+   "char": "菩",
+   "segment_index": 4,
+   "t_start": 150.3,
+   "t_end": 150.36
+  },
+  {
+   "char": "薩",
+   "segment_index": 4,
+   "t_start": 150.78,
+   "t_end": 150.84
+  },
+  {
+   "char": "乾",
+   "segment_index": 4,
+   "t_start": 151.38,
+   "t_end": 151.44
+  },
+  {
+   "char": "陀",
+   "segment_index": 4,
+   "t_start": 151.86,
+   "t_end": 151.92
+  },
+  {
+   "char": "訶",
+   "segment_index": 4,
+   "t_start": 152.28,
+   "t_end": 152.34
+  },
+  {
+   "char": "提",
+   "segment_index": 4,
+   "t_start": 152.76,
+   "t_end": 152.82
+  },
+  {
+   "char": "菩",
+   "segment_index": 4,
+   "t_start": 153.42,
+   "t_end": 153.48
+  },
+  {
+   "char": "薩",
+   "segment_index": 4,
+   "t_start": 153.78,
+   "t_end": 153.84
+  },
+  {
+   "char": "常",
+   "segment_index": 4,
+   "t_start": 154.5,
+   "t_end": 154.56
+  },
+  {
+   "char": "精",
+   "segment_index": 4,
+   "t_start": 154.98,
+   "t_end": 155.04
+  },
+  {
+   "char": "進",
+   "segment_index": 4,
+   "t_start": 155.4,
+   "t_end": 155.46
+  },
+  {
+   "char": "菩",
+   "segment_index": 4,
+   "t_start": 156.0,
+   "t_end": 156.06
+  },
+  {
+   "char": "薩",
+   "segment_index": 4,
+   "t_start": 156.36,
+   "t_end": 156.42
+  },
+  {
+   "char": "與",
+   "segment_index": 4,
+   "t_start": 157.2,
+   "t_end": 157.26
+  },
+  {
+   "char": "如",
+   "segment_index": 4,
+   "t_start": 157.56,
+   "t_end": 157.62
+  },
+  {
+   "char": "是",
+   "segment_index": 4,
+   "t_start": 157.86,
+   "t_end": 157.92
+  },
+  {
+   "char": "等",
+   "segment_index": 4,
+   "t_start": 158.4,
+   "t_end": 158.46
+  },
+  {
+   "char": "諸",
+   "segment_index": 4,
+   "t_start": 159.06,
+   "t_end": 159.12
+  },
+  {
+   "char": "大",
+   "segment_index": 4,
+   "t_start": 159.48,
+   "t_end": 159.54
+  },
+  {
+   "char": "菩",
+   "segment_index": 4,
+   "t_start": 160.02,
+   "t_end": 160.08
+  },
+  {
+   "char": "薩",
+   "segment_index": 4,
+   "t_start": 160.32,
+   "t_end": 160.38
+  },
+  {
+   "char": "及",
+   "segment_index": 5,
+   "t_start": 161.1,
+   "t_end": 161.16
+  },
+  {
+   "char": "釋",
+   "segment_index": 5,
+   "t_start": 161.4,
+   "t_end": 161.46
+  },
+  {
+   "char": "提",
+   "segment_index": 5,
+   "t_start": 161.88,
+   "t_end": 161.94
+  },
+  {
+   "char": "桓",
+   "segment_index": 5,
+   "t_start": 162.72,
+   "t_end": 162.78
+  },
+  {
+   "char": "因",
+   "segment_index": 5,
+   "t_start": 163.08,
+   "t_end": 163.14
+  },
+  {
+   "char": "等",
+   "segment_index": 5,
+   "t_start": 163.68,
+   "t_end": 163.74
+  },
+  {
+   "char": "無",
+   "segment_index": 5,
+   "t_start": 164.22,
+   "t_end": 164.28
+  },
+  {
+   "char": "量",
+   "segment_index": 5,
+   "t_start": 164.52,
+   "t_end": 164.58
+  },
+  {
+   "char": "諸",
+   "segment_index": 5,
+   "t_start": 165.18,
+   "t_end": 165.24
+  },
+  {
+   "char": "天",
+   "segment_index": 5,
+   "t_start": 165.48,
+   "t_end": 165.54
+  },
+  {
+   "char": "大",
+   "segment_index": 5,
+   "t_start": 166.2,
+   "t_end": 166.26
+  },
+  {
+   "char": "眾",
+   "segment_index": 5,
+   "t_start": 166.38,
+   "t_end": 166.44
+  },
+  {
+   "char": "俱",
+   "segment_index": 5,
+   "t_start": 167.16,
+   "t_end": 167.22
+  },
+  {
+   "char": "爾",
+   "segment_index": 6,
+   "t_start": 167.64,
+   "t_end": 167.7
+  },
+  {
+   "char": "時",
+   "segment_index": 6,
+   "t_start": 167.94,
+   "t_end": 168.0
+  },
+  {
+   "char": "佛",
+   "segment_index": 6,
+   "t_start": 168.6,
+   "t_end": 168.66
+  },
+  {
+   "char": "告",
+   "segment_index": 6,
+   "t_start": 169.08,
+   "t_end": 169.14
+  },
+  {
+   "char": "長",
+   "segment_index": 6,
+   "t_start": 169.74,
+   "t_end": 169.8
+  },
+  {
+   "char": "老",
+   "segment_index": 6,
+   "t_start": 170.04,
+   "t_end": 170.1
+  },
+  {
+   "char": "舍",
+   "segment_index": 6,
+   "t_start": 170.58,
+   "t_end": 170.64
+  },
+  {
+   "char": "利",
+   "segment_index": 6,
+   "t_start": 170.94,
+   "t_end": 171.0
+  },
+  {
+   "char": "弗",
+   "segment_index": 6,
+   "t_start": 171.54,
+   "t_end": 171.6
+  },
+  {
+   "char": "從",
+   "segment_index": 6,
+   "t_start": 172.02,
+   "t_end": 172.08
+  },
+  {
+   "char": "是",
+   "segment_index": 6,
+   "t_start": 172.32,
+   "t_end": 172.38
+  },
+  {
+   "char": "西",
+   "segment_index": 6,
+   "t_start": 173.1,
+   "t_end": 173.16
+  },
+  {
+   "char": "方",
+   "segment_index": 6,
+   "t_start": 173.34,
+   "t_end": 173.4
+  },
+  {
+   "char": "過",
+   "segment_index": 6,
+   "t_start": 174.12,
+   "t_end": 174.18
+  },
+  {
+   "char": "十",
+   "segment_index": 6,
+   "t_start": 174.36,
+   "t_end": 174.42
+  },
+  {
+   "char": "萬",
+   "segment_index": 6,
+   "t_start": 175.14,
+   "t_end": 175.2
+  },
+  {
+   "char": "億",
+   "segment_index": 6,
+   "t_start": 175.44,
+   "t_end": 175.5
+  },
+  {
+   "char": "佛",
+   "segment_index": 6,
+   "t_start": 176.04,
+   "t_end": 176.1
+  },
+  {
+   "char": "土",
+   "segment_index": 6,
+   "t_start": 176.64,
+   "t_end": 176.7
+  },
+  {
+   "char": "有",
+   "segment_index": 6,
+   "t_start": 176.94,
+   "t_end": 177.0
+  },
+  {
+   "char": "世",
+   "segment_index": 6,
+   "t_start": 177.42,
+   "t_end": 177.48
+  },
+  {
+   "char": "界",
+   "segment_index": 6,
+   "t_start": 177.72,
+   "t_end": 177.78
+  },
+  {
+   "char": "名",
+   "segment_index": 6,
+   "t_start": 178.68,
+   "t_end": 178.74
+  },
+  {
+   "char": "曰",
+   "segment_index": 6,
+   "t_start": 178.86,
+   "t_end": 178.92
+  },
+  {
+   "char": "極",
+   "segment_index": 6,
+   "t_start": 179.64,
+   "t_end": 179.7
+  },
+  {
+   "char": "樂",
+   "segment_index": 6,
+   "t_start": 179.94,
+   "t_end": 180.0
+  },
+  {
+   "char": "其",
+   "segment_index": 7,
+   "t_start": 180.54,
+   "t_end": 180.6
+  },
+  {
+   "char": "土",
+   "segment_index": 7,
+   "t_start": 180.9,
+   "t_end": 180.96
+  },
+  {
+   "char": "有",
+   "segment_index": 7,
+   "t_start": 181.5,
+   "t_end": 181.56
+  },
+  {
+   "char": "佛",
+   "segment_index": 7,
+   "t_start": 182.04,
+   "t_end": 182.1
+  },
+  {
+   "char": "號",
+   "segment_index": 7,
+   "t_start": 182.52,
+   "t_end": 182.58
+  },
+  {
+   "char": "阿",
+   "segment_index": 7,
+   "t_start": 183.0,
+   "t_end": 183.06
+  },
+  {
+   "char": "彌",
+   "segment_index": 7,
+   "t_start": 183.54,
+   "t_end": 183.6
+  },
+  {
+   "char": "陀",
+   "segment_index": 7,
+   "t_start": 183.84,
+   "t_end": 183.9
+  },
+  {
+   "char": "今",
+   "segment_index": 7,
+   "t_start": 184.56,
+   "t_end": 184.62
+  },
+  {
+   "char": "現",
+   "segment_index": 7,
+   "t_start": 184.98,
+   "t_end": 185.04
+  },
+  {
+   "char": "在",
+   "segment_index": 7,
+   "t_start": 185.4,
+   "t_end": 185.46
+  },
+  {
+   "char": "說",
+   "segment_index": 7,
+   "t_start": 185.88,
+   "t_end": 185.94
+  },
+  {
+   "char": "法",
+   "segment_index": 7,
+   "t_start": 186.24,
+   "t_end": 186.3
+  },
+  {
+   "char": "舍",
+   "segment_index": 8,
+   "t_start": 186.9,
+   "t_end": 186.96
+  },
+  {
+   "char": "利",
+   "segment_index": 8,
+   "t_start": 187.26,
+   "t_end": 187.32
+  },
+  {
+   "char": "弗",
+   "segment_index": 8,
+   "t_start": 187.98,
+   "t_end": 188.04
+  },
+  {
+   "char": "彼",
+   "segment_index": 8,
+   "t_start": 188.4,
+   "t_end": 188.46
+  },
+  {
+   "char": "土",
+   "segment_index": 8,
+   "t_start": 189.0,
+   "t_end": 189.06
+  },
+  {
+   "char": "何",
+   "segment_index": 8,
+   "t_start": 189.36,
+   "t_end": 189.42
+  },
+  {
+   "char": "故",
+   "segment_index": 8,
+   "t_start": 190.02,
+   "t_end": 190.08
+  },
+  {
+   "char": "名",
+   "segment_index": 8,
+   "t_start": 190.38,
+   "t_end": 190.44
+  },
+  {
+   "char": "為",
+   "segment_index": 8,
+   "t_start": 190.86,
+   "t_end": 190.92
+  },
+  {
+   "char": "極",
+   "segment_index": 8,
+   "t_start": 191.46,
+   "t_end": 191.52
+  },
+  {
+   "char": "樂",
+   "segment_index": 8,
+   "t_start": 191.82,
+   "t_end": 191.88
+  },
+  {
+   "char": "其",
+   "segment_index": 8,
+   "t_start": 192.42,
+   "t_end": 192.48
+  },
+  {
+   "char": "國",
+   "segment_index": 8,
+   "t_start": 192.78,
+   "t_end": 192.84
+  },
+  {
+   "char": "眾",
+   "segment_index": 8,
+   "t_start": 193.38,
+   "t_end": 193.44
+  },
+  {
+   "char": "生",
+   "segment_index": 8,
+   "t_start": 193.62,
+   "t_end": 193.68
+  },
+  {
+   "char": "無",
+   "segment_index": 8,
+   "t_start": 194.46,
+   "t_end": 194.52
+  },
+  {
+   "char": "有",
+   "segment_index": 8,
+   "t_start": 194.76,
+   "t_end": 194.82
+  },
+  {
+   "char": "眾",
+   "segment_index": 8,
+   "t_start": 195.36,
+   "t_end": 195.42
+  },
+  {
+   "char": "苦",
+   "segment_index": 8,
+   "t_start": 195.84,
+   "t_end": 195.9
+  },
+  {
+   "char": "但",
+   "segment_index": 8,
+   "t_start": 196.44,
+   "t_end": 196.5
+  },
+  {
+   "char": "受",
+   "segment_index": 8,
+   "t_start": 196.68,
+   "t_end": 196.74
+  },
+  {
+   "char": "諸",
+   "segment_index": 8,
+   "t_start": 197.4,
+   "t_end": 197.46
+  },
+  {
+   "char": "樂",
+   "segment_index": 8,
+   "t_start": 197.76,
+   "t_end": 197.82
+  },
+  {
+   "char": "故",
+   "segment_index": 8,
+   "t_start": 198.42,
+   "t_end": 198.48
+  },
+  {
+   "char": "名",
+   "segment_index": 8,
+   "t_start": 198.72,
+   "t_end": 198.78
+  },
+  {
+   "char": "極",
+   "segment_index": 8,
+   "t_start": 199.38,
+   "t_end": 199.44
+  },
+  {
+   "char": "樂",
+   "segment_index": 8,
+   "t_start": 199.74,
+   "t_end": 199.8
+  },
+  {
+   "char": "又",
+   "segment_index": 9,
+   "t_start": 200.22,
+   "t_end": 200.28
+  },
+  {
+   "char": "舍",
+   "segment_index": 9,
+   "t_start": 200.7,
+   "t_end": 200.76
+  },
+  {
+   "char": "利",
+   "segment_index": 9,
+   "t_start": 201.12,
+   "t_end": 201.18
+  },
+  {
+   "char": "弗",
+   "segment_index": 9,
+   "t_start": 201.78,
+   "t_end": 201.84
+  },
+  {
+   "char": "極",
+   "segment_index": 9,
+   "t_start": 202.38,
+   "t_end": 202.44
+  },
+  {
+   "char": "樂",
+   "segment_index": 9,
+   "t_start": 202.74,
+   "t_end": 202.8
+  },
+  {
+   "char": "國",
+   "segment_index": 9,
+   "t_start": 203.22,
+   "t_end": 203.28
+  },
+  {
+   "char": "土",
+   "segment_index": 9,
+   "t_start": 203.58,
+   "t_end": 203.64
+  },
+  {
+   "char": "七",
+   "segment_index": 9,
+   "t_start": 204.24,
+   "t_end": 204.3
+  },
+  {
+   "char": "重",
+   "segment_index": 9,
+   "t_start": 204.66,
+   "t_end": 204.72
+  },
+  {
+   "char": "欄",
+   "segment_index": 9,
+   "t_start": 205.2,
+   "t_end": 205.26
+  },
+  {
+   "char": "楯",
+   "segment_index": 9,
+   "t_start": 205.38,
+   "t_end": 205.44
+  },
+  {
+   "char": "七",
+   "segment_index": 9,
+   "t_start": 206.22,
+   "t_end": 206.28
+  },
+  {
+   "char": "重",
+   "segment_index": 9,
+   "t_start": 206.52,
+   "t_end": 206.58
+  },
+  {
+   "char": "羅",
+   "segment_index": 9,
+   "t_start": 207.12,
+   "t_end": 207.18
+  },
+  {
+   "char": "網",
+   "segment_index": 9,
+   "t_start": 207.48,
+   "t_end": 207.54
+  },
+  {
+   "char": "七",
+   "segment_index": 9,
+   "t_start": 208.14,
+   "t_end": 208.2
+  },
+  {
+   "char": "重",
+   "segment_index": 9,
+   "t_start": 208.56,
+   "t_end": 208.62
+  },
+  {
+   "char": "行",
+   "segment_index": 9,
+   "t_start": 209.1,
+   "t_end": 209.16
+  },
+  {
+   "char": "樹",
+   "segment_index": 9,
+   "t_start": 209.4,
+   "t_end": 209.46
+  },
+  {
+   "char": "皆",
+   "segment_index": 9,
+   "t_start": 210.12,
+   "t_end": 210.18
+  },
+  {
+   "char": "是",
+   "segment_index": 9,
+   "t_start": 210.36,
+   "t_end": 210.42
+  },
+  {
+   "char": "四",
+   "segment_index": 9,
+   "t_start": 210.9,
+   "t_end": 210.96
+  },
+  {
+   "char": "寶",
+   "segment_index": 9,
+   "t_start": 211.56,
+   "t_end": 211.62
+  },
+  {
+   "char": "周",
+   "segment_index": 9,
+   "t_start": 212.04,
+   "t_end": 212.1
+  },
+  {
+   "char": "匝",
+   "segment_index": 9,
+   "t_start": 212.58,
+   "t_end": 212.64
+  },
+  {
+   "char": "圍",
+   "segment_index": 9,
+   "t_start": 213.12,
+   "t_end": 213.18
+  },
+  {
+   "char": "繞",
+   "segment_index": 9,
+   "t_start": 213.54,
+   "t_end": 213.6
+  },
+  {
+   "char": "是",
+   "segment_index": 9,
+   "t_start": 213.84,
+   "t_end": 213.9
+  },
+  {
+   "char": "故",
+   "segment_index": 9,
+   "t_start": 214.62,
+   "t_end": 214.68
+  },
+  {
+   "char": "彼",
+   "segment_index": 9,
+   "t_start": 214.98,
+   "t_end": 215.04
+  },
+  {
+   "char": "國",
+   "segment_index": 9,
+   "t_start": 215.52,
+   "t_end": 215.58
+  },
+  {
+   "char": "名",
+   "segment_index": 9,
+   "t_start": 215.94,
+   "t_end": 216.0
+  },
+  {
+   "char": "為",
+   "segment_index": 9,
+   "t_start": 216.42,
+   "t_end": 216.48
+  },
+  {
+   "char": "極",
+   "segment_index": 9,
+   "t_start": 217.02,
+   "t_end": 217.08
+  },
+  {
+   "char": "樂",
+   "segment_index": 9,
+   "t_start": 217.44,
+   "t_end": 217.5
+  },
+  {
+   "char": "又",
+   "segment_index": 10,
+   "t_start": 217.92,
+   "t_end": 217.98
+  },
+  {
+   "char": "舍",
+   "segment_index": 10,
+   "t_start": 218.4,
+   "t_end": 218.46
+  },
+  {
+   "char": "利",
+   "segment_index": 10,
+   "t_start": 218.7,
+   "t_end": 218.76
+  },
+  {
+   "char": "弗",
+   "segment_index": 10,
+   "t_start": 219.36,
+   "t_end": 219.42
+  },
+  {
+   "char": "極",
+   "segment_index": 10,
+   "t_start": 219.96,
+   "t_end": 220.02
+  },
+  {
+   "char": "樂",
+   "segment_index": 10,
+   "t_start": 220.38,
+   "t_end": 220.44
+  },
+  {
+   "char": "國",
+   "segment_index": 10,
+   "t_start": 220.8,
+   "t_end": 220.86
+  },
+  {
+   "char": "土",
+   "segment_index": 10,
+   "t_start": 221.22,
+   "t_end": 221.28
+  },
+  {
+   "char": "有",
+   "segment_index": 10,
+   "t_start": 221.76,
+   "t_end": 221.82
+  },
+  {
+   "char": "七",
+   "segment_index": 10,
+   "t_start": 222.36,
+   "t_end": 222.42
+  },
+  {
+   "char": "寶",
+   "segment_index": 10,
+   "t_start": 222.72,
+   "t_end": 222.78
+  },
+  {
+   "char": "池",
+   "segment_index": 10,
+   "t_start": 223.08,
+   "t_end": 223.14
+  },
+  {
+   "char": "八",
+   "segment_index": 10,
+   "t_start": 223.68,
+   "t_end": 223.74
+  },
+  {
+   "char": "功",
+   "segment_index": 10,
+   "t_start": 224.28,
+   "t_end": 224.34
+  },
+  {
+   "char": "德",
+   "segment_index": 10,
+   "t_start": 224.58,
+   "t_end": 224.64
+  },
+  {
+   "char": "水",
+   "segment_index": 10,
+   "t_start": 225.0,
+   "t_end": 225.06
+  },
+  {
+   "char": "充",
+   "segment_index": 10,
+   "t_start": 225.78,
+   "t_end": 225.84
+  },
+  {
+   "char": "滿",
+   "segment_index": 10,
+   "t_start": 226.02,
+   "t_end": 226.08
+  },
+  {
+   "char": "其",
+   "segment_index": 10,
+   "t_start": 226.74,
+   "t_end": 226.8
+  },
+  {
+   "char": "中",
+   "segment_index": 10,
+   "t_start": 227.1,
+   "t_end": 227.16
+  },
+  {
+   "char": "池",
+   "segment_index": 10,
+   "t_start": 227.52,
+   "t_end": 227.58
+  },
+  {
+   "char": "底",
+   "segment_index": 10,
+   "t_start": 228.06,
+   "t_end": 228.12
+  },
+  {
+   "char": "純",
+   "segment_index": 10,
+   "t_start": 228.54,
+   "t_end": 228.6
+  },
+  {
+   "char": "以",
+   "segment_index": 10,
+   "t_start": 229.2,
+   "t_end": 229.26
+  },
+  {
+   "char": "金",
+   "segment_index": 10,
+   "t_start": 229.74,
+   "t_end": 229.8
+  },
+  {
+   "char": "沙",
+   "segment_index": 10,
+   "t_start": 230.1,
+   "t_end": 230.16
+  },
+  {
+   "char": "布",
+   "segment_index": 10,
+   "t_start": 230.7,
+   "t_end": 230.76
+  },
+  {
+   "char": "地",
+   "segment_index": 10,
+   "t_start": 231.06,
+   "t_end": 231.12
+  },
+  {
+   "char": "四",
+   "segment_index": 11,
+   "t_start": 231.54,
+   "t_end": 231.6
+  },
+  {
+   "char": "邊",
+   "segment_index": 11,
+   "t_start": 231.84,
+   "t_end": 231.9
+  },
+  {
+   "char": "階",
+   "segment_index": 11,
+   "t_start": 232.56,
+   "t_end": 232.62
+  },
+  {
+   "char": "道",
+   "segment_index": 11,
+   "t_start": 232.92,
+   "t_end": 232.98
+  },
+  {
+   "char": "金",
+   "segment_index": 11,
+   "t_start": 233.7,
+   "t_end": 233.76
+  },
+  {
+   "char": "銀",
+   "segment_index": 11,
+   "t_start": 234.12,
+   "t_end": 234.18
+  },
+  {
+   "char": "琉",
+   "segment_index": 11,
+   "t_start": 234.54,
+   "t_end": 234.6
+  },
+  {
+   "char": "璃",
+   "segment_index": 11,
+   "t_start": 234.84,
+   "t_end": 234.9
+  },
+  {
+   "char": "玻",
+   "segment_index": 11,
+   "t_start": 235.5,
+   "t_end": 235.56
+  },
+  {
+   "char": "璃",
+   "segment_index": 11,
+   "t_start": 235.74,
+   "t_end": 235.8
+  },
+  {
+   "char": "合",
+   "segment_index": 11,
+   "t_start": 236.46,
+   "t_end": 236.52
+  },
+  {
+   "char": "成",
+   "segment_index": 11,
+   "t_start": 236.82,
+   "t_end": 236.88
+  },
+  {
+   "char": "上",
+   "segment_index": 11,
+   "t_start": 237.42,
+   "t_end": 237.48
+  },
+  {
+   "char": "有",
+   "segment_index": 11,
+   "t_start": 237.84,
+   "t_end": 237.9
+  },
+  {
+   "char": "樓",
+   "segment_index": 11,
+   "t_start": 238.44,
+   "t_end": 238.5
+  },
+  {
+   "char": "閣",
+   "segment_index": 11,
+   "t_start": 238.8,
+   "t_end": 238.86
+  },
+  {
+   "char": "亦",
+   "segment_index": 11,
+   "t_start": 239.52,
+   "t_end": 239.58
+  },
+  {
+   "char": "以",
+   "segment_index": 11,
+   "t_start": 239.76,
+   "t_end": 239.82
+  },
+  {
+   "char": "金",
+   "segment_index": 11,
+   "t_start": 240.42,
+   "t_end": 240.48
+  },
+  {
+   "char": "銀",
+   "segment_index": 11,
+   "t_start": 240.84,
+   "t_end": 240.9
+  },
+  {
+   "char": "琉",
+   "segment_index": 11,
+   "t_start": 241.26,
+   "t_end": 241.32
+  },
+  {
+   "char": "璃",
+   "segment_index": 11,
+   "t_start": 241.56,
+   "t_end": 241.62
+  },
+  {
+   "char": "玻",
+   "segment_index": 11,
+   "t_start": 242.28,
+   "t_end": 242.34
+  },
+  {
+   "char": "璃",
+   "segment_index": 11,
+   "t_start": 242.52,
+   "t_end": 242.58
+  },
+  {
+   "char": "硨",
+   "segment_index": 11,
+   "t_start": 243.12,
+   "t_end": 243.18
+  },
+  {
+   "char": "磲",
+   "segment_index": 11,
+   "t_start": 243.66,
+   "t_end": 243.72
+  },
+  {
+   "char": "赤",
+   "segment_index": 11,
+   "t_start": 244.02,
+   "t_end": 244.08
+  },
+  {
+   "char": "珠",
+   "segment_index": 11,
+   "t_start": 244.62,
+   "t_end": 244.68
+  },
+  {
+   "char": "瑪",
+   "segment_index": 11,
+   "t_start": 245.1,
+   "t_end": 245.16
+  },
+  {
+   "char": "瑙",
+   "segment_index": 11,
+   "t_start": 245.7,
+   "t_end": 245.76
+  },
+  {
+   "char": "而",
+   "segment_index": 11,
+   "t_start": 246.12,
+   "t_end": 246.18
+  },
+  {
+   "char": "嚴",
+   "segment_index": 11,
+   "t_start": 246.42,
+   "t_end": 246.48
+  },
+  {
+   "char": "飾",
+   "segment_index": 11,
+   "t_start": 246.96,
+   "t_end": 247.02
+  },
+  {
+   "char": "之",
+   "segment_index": 11,
+   "t_start": 247.32,
+   "t_end": 247.38
+  },
+  {
+   "char": "池",
+   "segment_index": 12,
+   "t_start": 247.86,
+   "t_end": 247.92
+  },
+  {
+   "char": "中",
+   "segment_index": 12,
+   "t_start": 248.46,
+   "t_end": 248.52
+  },
+  {
+   "char": "蓮",
+   "segment_index": 12,
+   "t_start": 248.94,
+   "t_end": 249.0
+  },
+  {
+   "char": "華",
+   "segment_index": 12,
+   "t_start": 249.3,
+   "t_end": 249.36
+  },
+  {
+   "char": "大",
+   "segment_index": 12,
+   "t_start": 250.08,
+   "t_end": 250.14
+  },
+  {
+   "char": "如",
+   "segment_index": 12,
+   "t_start": 250.38,
+   "t_end": 250.44
+  },
+  {
+   "char": "車",
+   "segment_index": 12,
+   "t_start": 251.04,
+   "t_end": 251.1
+  },
+  {
+   "char": "輪",
+   "segment_index": 12,
+   "t_start": 251.28,
+   "t_end": 251.34
+  },
+  {
+   "char": "青",
+   "segment_index": 12,
+   "t_start": 251.94,
+   "t_end": 252.0
+  },
+  {
+   "char": "色",
+   "segment_index": 12,
+   "t_start": 252.18,
+   "t_end": 252.24
+  },
+  {
+   "char": "青",
+   "segment_index": 12,
+   "t_start": 252.9,
+   "t_end": 252.96
+  },
+  {
+   "char": "光",
+   "segment_index": 12,
+   "t_start": 253.32,
+   "t_end": 253.38
+  },
+  {
+   "char": "黃",
+   "segment_index": 12,
+   "t_start": 253.74,
+   "t_end": 253.8
+  },
+  {
+   "char": "色",
+   "segment_index": 12,
+   "t_start": 254.16,
+   "t_end": 254.22
+  },
+  {
+   "char": "黃",
+   "segment_index": 12,
+   "t_start": 254.82,
+   "t_end": 254.88
+  },
+  {
+   "char": "光",
+   "segment_index": 12,
+   "t_start": 255.18,
+   "t_end": 255.24
+  },
+  {
+   "char": "赤",
+   "segment_index": 12,
+   "t_start": 255.6,
+   "t_end": 255.66
+  },
+  {
+   "char": "色",
+   "segment_index": 12,
+   "t_start": 256.02,
+   "t_end": 256.08
+  },
+  {
+   "char": "赤",
+   "segment_index": 12,
+   "t_start": 256.56,
+   "t_end": 256.62
+  },
+  {
+   "char": "光",
+   "segment_index": 12,
+   "t_start": 257.16,
+   "t_end": 257.22
+  },
+  {
+   "char": "白",
+   "segment_index": 12,
+   "t_start": 257.64,
+   "t_end": 257.7
+  },
+  {
+   "char": "色",
+   "segment_index": 12,
+   "t_start": 257.88,
+   "t_end": 257.94
+  },
+  {
+   "char": "白",
+   "segment_index": 12,
+   "t_start": 258.6,
+   "t_end": 258.66
+  },
+  {
+   "char": "光",
+   "segment_index": 12,
+   "t_start": 259.14,
+   "t_end": 259.2
+  },
+  {
+   "char": "微",
+   "segment_index": 12,
+   "t_start": 259.5,
+   "t_end": 259.56
+  },
+  {
+   "char": "妙",
+   "segment_index": 12,
+   "t_start": 260.04,
+   "t_end": 260.1
+  },
+  {
+   "char": "香",
+   "segment_index": 12,
+   "t_start": 260.28,
+   "t_end": 260.34
+  },
+  {
+   "char": "潔",
+   "segment_index": 12,
+   "t_start": 260.94,
+   "t_end": 261.0
+  },
+  {
+   "char": "舍",
+   "segment_index": 13,
+   "t_start": 261.42,
+   "t_end": 261.48
+  },
+  {
+   "char": "利",
+   "segment_index": 13,
+   "t_start": 261.78,
+   "t_end": 261.84
+  },
+  {
+   "char": "弗",
+   "segment_index": 13,
+   "t_start": 262.5,
+   "t_end": 262.56
+  },
+  {
+   "char": "極",
+   "segment_index": 13,
+   "t_start": 262.98,
+   "t_end": 263.04
+  },
+  {
+   "char": "樂",
+   "segment_index": 13,
+   "t_start": 263.34,
+   "t_end": 263.4
+  },
+  {
+   "char": "國",
+   "segment_index": 13,
+   "t_start": 263.88,
+   "t_end": 263.94
+  },
+  {
+   "char": "土",
+   "segment_index": 13,
+   "t_start": 264.12,
+   "t_end": 264.18
+  },
+  {
+   "char": "成",
+   "segment_index": 13,
+   "t_start": 264.84,
+   "t_end": 264.9
+  },
+  {
+   "char": "就",
+   "segment_index": 13,
+   "t_start": 265.26,
+   "t_end": 265.32
+  },
+  {
+   "char": "如",
+   "segment_index": 13,
+   "t_start": 265.74,
+   "t_end": 265.8
+  },
+  {
+   "char": "是",
+   "segment_index": 13,
+   "t_start": 266.16,
+   "t_end": 266.22
+  },
+  {
+   "char": "功",
+   "segment_index": 13,
+   "t_start": 266.82,
+   "t_end": 266.88
+  },
+  {
+   "char": "德",
+   "segment_index": 13,
+   "t_start": 267.06,
+   "t_end": 267.12
+  },
+  {
+   "char": "莊",
+   "segment_index": 13,
+   "t_start": 267.78,
+   "t_end": 267.84
+  },
+  {
+   "char": "嚴",
+   "segment_index": 13,
+   "t_start": 268.02,
+   "t_end": 268.08
+  },
+  {
+   "char": "又",
+   "segment_index": 14,
+   "t_start": 268.62,
+   "t_end": 268.68
+  },
+  {
+   "char": "舍",
+   "segment_index": 14,
+   "t_start": 269.1,
+   "t_end": 269.16
+  },
+  {
+   "char": "利",
+   "segment_index": 14,
+   "t_start": 269.46,
+   "t_end": 269.52
+  },
+  {
+   "char": "弗",
+   "segment_index": 14,
+   "t_start": 270.12,
+   "t_end": 270.18
+  },
+  {
+   "char": "彼",
+   "segment_index": 14,
+   "t_start": 270.54,
+   "t_end": 270.6
+  },
+  {
+   "char": "佛",
+   "segment_index": 14,
+   "t_start": 271.08,
+   "t_end": 271.14
+  },
+  {
+   "char": "國",
+   "segment_index": 14,
+   "t_start": 271.5,
+   "t_end": 271.56
+  },
+  {
+   "char": "土",
+   "segment_index": 14,
+   "t_start": 271.92,
+   "t_end": 271.98
+  },
+  {
+   "char": "常",
+   "segment_index": 14,
+   "t_start": 272.52,
+   "t_end": 272.58
+  },
+  {
+   "char": "作",
+   "segment_index": 14,
+   "t_start": 272.82,
+   "t_end": 272.88
+  },
+  {
+   "char": "天",
+   "segment_index": 14,
+   "t_start": 273.24,
+   "t_end": 273.3
+  },
+  {
+   "char": "樂",
+   "segment_index": 14,
+   "t_start": 273.9,
+   "t_end": 273.96
+  },
+  {
+   "char": "黃",
+   "segment_index": 14,
+   "t_start": 274.38,
+   "t_end": 274.44
+  },
+  {
+   "char": "金",
+   "segment_index": 14,
+   "t_start": 274.92,
+   "t_end": 274.98
+  },
+  {
+   "char": "為",
+   "segment_index": 14,
+   "t_start": 275.34,
+   "t_end": 275.4
+  },
+  {
+   "char": "地",
+   "segment_index": 14,
+   "t_start": 275.7,
+   "t_end": 275.76
+  },
+  {
+   "char": "晝",
+   "segment_index": 14,
+   "t_start": 276.24,
+   "t_end": 276.3
+  },
+  {
+   "char": "夜",
+   "segment_index": 14,
+   "t_start": 276.78,
+   "t_end": 276.84
+  },
+  {
+   "char": "六",
+   "segment_index": 14,
+   "t_start": 277.2,
+   "t_end": 277.26
+  },
+  {
+   "char": "時",
+   "segment_index": 14,
+   "t_start": 277.56,
+   "t_end": 277.62
+  },
+  {
+   "char": "天",
+   "segment_index": 14,
+   "t_start": 278.58,
+   "t_end": 278.64
+  },
+  {
+   "char": "雨",
+   "segment_index": 14,
+   "t_start": 278.82,
+   "t_end": 278.88
+  },
+  {
+   "char": "曼",
+   "segment_index": 14,
+   "t_start": 279.18,
+   "t_end": 279.24
+  },
+  {
+   "char": "陀",
+   "segment_index": 14,
+   "t_start": 279.48,
+   "t_end": 279.54
+  },
+  {
+   "char": "羅",
+   "segment_index": 14,
+   "t_start": 280.02,
+   "t_end": 280.08
+  },
+  {
+   "char": "華",
+   "segment_index": 14,
+   "t_start": 280.56,
+   "t_end": 280.62
+  },
+  {
+   "char": "其",
+   "segment_index": 15,
+   "t_start": 281.04,
+   "t_end": 281.1
+  },
+  {
+   "char": "土",
+   "segment_index": 15,
+   "t_start": 281.34,
+   "t_end": 281.4
+  },
+  {
+   "char": "眾",
+   "segment_index": 15,
+   "t_start": 282.0,
+   "t_end": 282.06
+  },
+  {
+   "char": "生",
+   "segment_index": 15,
+   "t_start": 282.24,
+   "t_end": 282.3
+  },
+  {
+   "char": "常",
+   "segment_index": 15,
+   "t_start": 283.02,
+   "t_end": 283.08
+  },
+  {
+   "char": "以",
+   "segment_index": 15,
+   "t_start": 283.38,
+   "t_end": 283.44
+  },
+  {
+   "char": "清",
+   "segment_index": 15,
+   "t_start": 283.98,
+   "t_end": 284.04
+  },
+  {
+   "char": "旦",
+   "segment_index": 15,
+   "t_start": 284.46,
+   "t_end": 284.52
+  },
+  {
+   "char": "各",
+   "segment_index": 15,
+   "t_start": 284.76,
+   "t_end": 284.82
+  },
+  {
+   "char": "以",
+   "segment_index": 15,
+   "t_start": 285.36,
+   "t_end": 285.42
+  },
+  {
+   "char": "衣",
+   "segment_index": 15,
+   "t_start": 285.84,
+   "t_end": 285.9
+  },
+  {
+   "char": "裓",
+   "segment_index": 15,
+   "t_start": 286.2,
+   "t_end": 286.26
+  },
+  {
+   "char": "盛",
+   "segment_index": 15,
+   "t_start": 286.68,
+   "t_end": 286.74
+  },
+  {
+   "char": "眾",
+   "segment_index": 15,
+   "t_start": 287.1,
+   "t_end": 287.16
+  },
+  {
+   "char": "妙",
+   "segment_index": 15,
+   "t_start": 287.7,
+   "t_end": 287.76
+  },
+  {
+   "char": "華",
+   "segment_index": 15,
+   "t_start": 288.0,
+   "t_end": 288.06
+  },
+  {
+   "char": "供",
+   "segment_index": 15,
+   "t_start": 288.84,
+   "t_end": 288.9
+  },
+  {
+   "char": "養",
+   "segment_index": 15,
+   "t_start": 289.02,
+   "t_end": 289.08
+  },
+  {
+   "char": "他",
+   "segment_index": 15,
+   "t_start": 289.62,
+   "t_end": 289.68
+  },
+  {
+   "char": "方",
+   "segment_index": 15,
+   "t_start": 290.1,
+   "t_end": 290.16
+  },
+  {
+   "char": "十",
+   "segment_index": 15,
+   "t_start": 290.4,
+   "t_end": 290.46
+  },
+  {
+   "char": "萬",
+   "segment_index": 15,
+   "t_start": 291.12,
+   "t_end": 291.18
+  },
+  {
+   "char": "億",
+   "segment_index": 15,
+   "t_start": 291.54,
+   "t_end": 291.6
+  },
+  {
+   "char": "佛",
+   "segment_index": 15,
+   "t_start": 291.9,
+   "t_end": 291.96
+  },
+  {
+   "char": "即",
+   "segment_index": 15,
+   "t_start": 292.62,
+   "t_end": 292.68
+  },
+  {
+   "char": "以",
+   "segment_index": 15,
+   "t_start": 292.86,
+   "t_end": 292.92
+  },
+  {
+   "char": "食",
+   "segment_index": 15,
+   "t_start": 293.28,
+   "t_end": 293.34
+  },
+  {
+   "char": "時",
+   "segment_index": 15,
+   "t_start": 293.7,
+   "t_end": 293.76
+  },
+  {
+   "char": "還",
+   "segment_index": 15,
+   "t_start": 294.42,
+   "t_end": 294.48
+  },
+  {
+   "char": "到",
+   "segment_index": 15,
+   "t_start": 294.66,
+   "t_end": 294.72
+  },
+  {
+   "char": "本",
+   "segment_index": 15,
+   "t_start": 295.32,
+   "t_end": 295.38
+  },
+  {
+   "char": "國",
+   "segment_index": 15,
+   "t_start": 295.62,
+   "t_end": 295.68
+  },
+  {
+   "char": "飯",
+   "segment_index": 15,
+   "t_start": 296.34,
+   "t_end": 296.4
+  },
+  {
+   "char": "食",
+   "segment_index": 15,
+   "t_start": 296.46,
+   "t_end": 296.52
+  },
+  {
+   "char": "經",
+   "segment_index": 15,
+   "t_start": 297.3,
+   "t_end": 297.36
+  },
+  {
+   "char": "行",
+   "segment_index": 15,
+   "t_start": 297.54,
+   "t_end": 297.6
+  },
+  {
+   "char": "舍",
+   "segment_index": 16,
+   "t_start": 298.14,
+   "t_end": 298.2
+  },
+  {
+   "char": "利",
+   "segment_index": 16,
+   "t_start": 298.44,
+   "t_end": 298.5
+  },
+  {
+   "char": "弗",
+   "segment_index": 16,
+   "t_start": 299.1,
+   "t_end": 299.16
+  },
+  {
+   "char": "極",
+   "segment_index": 16,
+   "t_start": 299.64,
+   "t_end": 299.7
+  },
+  {
+   "char": "樂",
+   "segment_index": 16,
+   "t_start": 300.12,
+   "t_end": 300.18
+  },
+  {
+   "char": "國",
+   "segment_index": 16,
+   "t_start": 300.42,
+   "t_end": 300.48
+  },
+  {
+   "char": "土",
+   "segment_index": 16,
+   "t_start": 300.9,
+   "t_end": 300.96
+  },
+  {
+   "char": "成",
+   "segment_index": 16,
+   "t_start": 301.44,
+   "t_end": 301.5
+  },
+  {
+   "char": "就",
+   "segment_index": 16,
+   "t_start": 301.74,
+   "t_end": 301.8
+  },
+  {
+   "char": "如",
+   "segment_index": 16,
+   "t_start": 302.34,
+   "t_end": 302.4
+  },
+  {
+   "char": "是",
+   "segment_index": 16,
+   "t_start": 302.7,
+   "t_end": 302.76
+  },
+  {
+   "char": "功",
+   "segment_index": 16,
+   "t_start": 303.3,
+   "t_end": 303.36
+  },
+  {
+   "char": "德",
+   "segment_index": 16,
+   "t_start": 303.6,
+   "t_end": 303.66
+  },
+  {
+   "char": "莊",
+   "segment_index": 16,
+   "t_start": 304.32,
+   "t_end": 304.38
+  },
+  {
+   "char": "嚴",
+   "segment_index": 16,
+   "t_start": 304.5,
+   "t_end": 304.56
+  },
+  {
+   "char": "復",
+   "segment_index": 17,
+   "t_start": 305.22,
+   "t_end": 305.28
+  },
+  {
+   "char": "次",
+   "segment_index": 17,
+   "t_start": 305.46,
+   "t_end": 305.52
+  },
+  {
+   "char": "舍",
+   "segment_index": 17,
+   "t_start": 306.12,
+   "t_end": 306.18
+  },
+  {
+   "char": "利",
+   "segment_index": 17,
+   "t_start": 306.36,
+   "t_end": 306.42
+  },
+  {
+   "char": "弗",
+   "segment_index": 17,
+   "t_start": 307.14,
+   "t_end": 307.2
+  },
+  {
+   "char": "彼",
+   "segment_index": 17,
+   "t_start": 307.5,
+   "t_end": 307.56
+  },
+  {
+   "char": "國",
+   "segment_index": 17,
+   "t_start": 307.98,
+   "t_end": 308.04
+  },
+  {
+   "char": "常",
+   "segment_index": 17,
+   "t_start": 308.58,
+   "t_end": 308.64
+  },
+  {
+   "char": "有",
+   "segment_index": 17,
+   "t_start": 308.88,
+   "t_end": 308.94
+  },
+  {
+   "char": "種",
+   "segment_index": 17,
+   "t_start": 309.42,
+   "t_end": 309.48
+  },
+  {
+   "char": "種",
+   "segment_index": 17,
+   "t_start": 309.78,
+   "t_end": 309.84
+  },
+  {
+   "char": "奇",
+   "segment_index": 17,
+   "t_start": 310.38,
+   "t_end": 310.44
+  },
+  {
+   "char": "妙",
+   "segment_index": 17,
+   "t_start": 310.62,
+   "t_end": 310.68
+  },
+  {
+   "char": "雜",
+   "segment_index": 17,
+   "t_start": 311.34,
+   "t_end": 311.4
+  },
+  {
+   "char": "色",
+   "segment_index": 17,
+   "t_start": 311.58,
+   "t_end": 311.64
+  },
+  {
+   "char": "之",
+   "segment_index": 17,
+   "t_start": 312.18,
+   "t_end": 312.24
+  },
+  {
+   "char": "鳥",
+   "segment_index": 17,
+   "t_start": 312.54,
+   "t_end": 312.6
+  },
+  {
+   "char": "白",
+   "segment_index": 17,
+   "t_start": 313.26,
+   "t_end": 313.32
+  },
+  {
+   "char": "鶴",
+   "segment_index": 17,
+   "t_start": 313.5,
+   "t_end": 313.56
+  },
+  {
+   "char": "孔",
+   "segment_index": 17,
+   "t_start": 314.16,
+   "t_end": 314.22
+  },
+  {
+   "char": "雀",
+   "segment_index": 17,
+   "t_start": 314.4,
+   "t_end": 314.46
+  },
+  {
+   "char": "鸚",
+   "segment_index": 17,
+   "t_start": 315.12,
+   "t_end": 315.18
+  },
+  {
+   "char": "鵡",
+   "segment_index": 17,
+   "t_start": 315.48,
+   "t_end": 315.54
+  },
+  {
+   "char": "舍",
+   "segment_index": 17,
+   "t_start": 315.96,
+   "t_end": 316.02
+  },
+  {
+   "char": "利",
+   "segment_index": 17,
+   "t_start": 316.26,
+   "t_end": 316.32
+  },
+  {
+   "char": "迦",
+   "segment_index": 17,
+   "t_start": 317.04,
+   "t_end": 317.1
+  },
+  {
+   "char": "陵",
+   "segment_index": 17,
+   "t_start": 317.4,
+   "t_end": 317.46
+  },
+  {
+   "char": "頻",
+   "segment_index": 17,
+   "t_start": 317.94,
+   "t_end": 318.0
+  },
+  {
+   "char": "伽",
+   "segment_index": 17,
+   "t_start": 318.18,
+   "t_end": 318.24
+  },
+  {
+   "char": "共",
+   "segment_index": 17,
+   "t_start": 318.9,
+   "t_end": 318.96
+  },
+  {
+   "char": "命",
+   "segment_index": 17,
+   "t_start": 319.14,
+   "t_end": 319.2
+  },
+  {
+   "char": "之",
+   "segment_index": 17,
+   "t_start": 319.8,
+   "t_end": 319.86
+  },
+  {
+   "char": "鳥",
+   "segment_index": 17,
+   "t_start": 320.1,
+   "t_end": 320.16
+  },
+  {
+   "char": "是",
+   "segment_index": 18,
+   "t_start": 320.58,
+   "t_end": 320.64
+  },
+  {
+   "char": "諸",
+   "segment_index": 18,
+   "t_start": 320.94,
+   "t_end": 321.0
+  },
+  {
+   "char": "眾",
+   "segment_index": 18,
+   "t_start": 321.72,
+   "t_end": 321.78
+  },
+  {
+   "char": "鳥",
+   "segment_index": 18,
+   "t_start": 321.96,
+   "t_end": 322.02
+  },
+  {
+   "char": "晝",
+   "segment_index": 18,
+   "t_start": 322.62,
+   "t_end": 322.68
+  },
+  {
+   "char": "夜",
+   "segment_index": 18,
+   "t_start": 323.04,
+   "t_end": 323.1
+  },
+  {
+   "char": "六",
+   "segment_index": 18,
+   "t_start": 323.46,
+   "t_end": 323.52
+  },
+  {
+   "char": "時",
+   "segment_index": 18,
+   "t_start": 323.82,
+   "t_end": 323.88
+  },
+  {
+   "char": "出",
+   "segment_index": 18,
+   "t_start": 324.3,
+   "t_end": 324.36
+  },
+  {
+   "char": "和",
+   "segment_index": 18,
+   "t_start": 324.9,
+   "t_end": 324.96
+  },
+  {
+   "char": "雅",
+   "segment_index": 18,
+   "t_start": 325.44,
+   "t_end": 325.5
+  },
+  {
+   "char": "音",
+   "segment_index": 18,
+   "t_start": 325.8,
+   "t_end": 325.86
+  },
+  {
+   "char": "其",
+   "segment_index": 18,
+   "t_start": 326.4,
+   "t_end": 326.46
+  },
+  {
+   "char": "音",
+   "segment_index": 18,
+   "t_start": 326.82,
+   "t_end": 326.88
+  },
+  {
+   "char": "演",
+   "segment_index": 18,
+   "t_start": 327.36,
+   "t_end": 327.42
+  },
+  {
+   "char": "暢",
+   "segment_index": 18,
+   "t_start": 327.72,
+   "t_end": 327.78
+  },
+  {
+   "char": "五",
+   "segment_index": 18,
+   "t_start": 328.2,
+   "t_end": 328.26
+  },
+  {
+   "char": "根",
+   "segment_index": 18,
+   "t_start": 328.56,
+   "t_end": 328.62
+  },
+  {
+   "char": "五",
+   "segment_index": 18,
+   "t_start": 329.1,
+   "t_end": 329.16
+  },
+  {
+   "char": "力",
+   "segment_index": 18,
+   "t_start": 329.46,
+   "t_end": 329.52
+  },
+  {
+   "char": "七",
+   "segment_index": 18,
+   "t_start": 330.06,
+   "t_end": 330.12
+  },
+  {
+   "char": "菩",
+   "segment_index": 18,
+   "t_start": 330.48,
+   "t_end": 330.54
+  },
+  {
+   "char": "提",
+   "segment_index": 18,
+   "t_start": 330.9,
+   "t_end": 330.96
+  },
+  {
+   "char": "分",
+   "segment_index": 18,
+   "t_start": 331.44,
+   "t_end": 331.5
+  },
+  {
+   "char": "八",
+   "segment_index": 18,
+   "t_start": 331.74,
+   "t_end": 331.8
+  },
+  {
+   "char": "聖",
+   "segment_index": 18,
+   "t_start": 332.16,
+   "t_end": 332.22
+  },
+  {
+   "char": "道",
+   "segment_index": 18,
+   "t_start": 332.82,
+   "t_end": 332.88
+  },
+  {
+   "char": "分",
+   "segment_index": 18,
+   "t_start": 333.36,
+   "t_end": 333.42
+  },
+  {
+   "char": "如",
+   "segment_index": 18,
+   "t_start": 333.66,
+   "t_end": 333.72
+  },
+  {
+   "char": "是",
+   "segment_index": 18,
+   "t_start": 334.08,
+   "t_end": 334.14
+  },
+  {
+   "char": "等",
+   "segment_index": 18,
+   "t_start": 334.62,
+   "t_end": 334.68
+  },
+  {
+   "char": "法",
+   "segment_index": 18,
+   "t_start": 335.16,
+   "t_end": 335.22
+  },
+  {
+   "char": "其",
+   "segment_index": 19,
+   "t_start": 335.52,
+   "t_end": 335.58
+  },
+  {
+   "char": "土",
+   "segment_index": 19,
+   "t_start": 336.06,
+   "t_end": 336.12
+  },
+  {
+   "char": "眾",
+   "segment_index": 19,
+   "t_start": 336.54,
+   "t_end": 336.6
+  },
+  {
+   "char": "生",
+   "segment_index": 19,
+   "t_start": 336.78,
+   "t_end": 336.84
+  },
+  {
+   "char": "聞",
+   "segment_index": 19,
+   "t_start": 337.5,
+   "t_end": 337.56
+  },
+  {
+   "char": "是",
+   "segment_index": 19,
+   "t_start": 337.74,
+   "t_end": 337.8
+  },
+  {
+   "char": "音",
+   "segment_index": 19,
+   "t_start": 338.46,
+   "t_end": 338.52
+  },
+  {
+   "char": "已",
+   "segment_index": 19,
+   "t_start": 338.88,
+   "t_end": 338.94
+  },
+  {
+   "char": "皆",
+   "segment_index": 19,
+   "t_start": 339.18,
+   "t_end": 339.24
+  },
+  {
+   "char": "悉",
+   "segment_index": 19,
+   "t_start": 339.84,
+   "t_end": 339.9
+  },
+  {
+   "char": "念",
+   "segment_index": 19,
+   "t_start": 340.08,
+   "t_end": 340.14
+  },
+  {
+   "char": "佛",
+   "segment_index": 19,
+   "t_start": 340.74,
+   "t_end": 340.8
+  },
+  {
+   "char": "念",
+   "segment_index": 19,
+   "t_start": 341.04,
+   "t_end": 341.1
+  },
+  {
+   "char": "法",
+   "segment_index": 19,
+   "t_start": 341.76,
+   "t_end": 341.82
+  },
+  {
+   "char": "念",
+   "segment_index": 19,
+   "t_start": 342.06,
+   "t_end": 342.12
+  },
+  {
+   "char": "僧",
+   "segment_index": 19,
+   "t_start": 342.42,
+   "t_end": 342.48
+  },
+  {
+   "char": "舍",
+   "segment_index": 20,
+   "t_start": 342.9,
+   "t_end": 342.96
+  },
+  {
+   "char": "利",
+   "segment_index": 20,
+   "t_start": 343.44,
+   "t_end": 343.5
+  },
+  {
+   "char": "弗",
+   "segment_index": 20,
+   "t_start": 344.1,
+   "t_end": 344.16
+  },
+  {
+   "char": "汝",
+   "segment_index": 20,
+   "t_start": 344.4,
+   "t_end": 344.46
+  },
+  {
+   "char": "勿",
+   "segment_index": 20,
+   "t_start": 344.88,
+   "t_end": 344.94
+  },
+  {
+   "char": "謂",
+   "segment_index": 20,
+   "t_start": 345.36,
+   "t_end": 345.42
+  },
+  {
+   "char": "此",
+   "segment_index": 20,
+   "t_start": 345.66,
+   "t_end": 345.72
+  },
+  {
+   "char": "鳥",
+   "segment_index": 20,
+   "t_start": 346.2,
+   "t_end": 346.26
+  },
+  {
+   "char": "實",
+   "segment_index": 20,
+   "t_start": 346.62,
+   "t_end": 346.68
+  },
+  {
+   "char": "是",
+   "segment_index": 20,
+   "t_start": 346.98,
+   "t_end": 347.04
+  },
+  {
+   "char": "罪",
+   "segment_index": 20,
+   "t_start": 347.46,
+   "t_end": 347.52
+  },
+  {
+   "char": "報",
+   "segment_index": 20,
+   "t_start": 348.12,
+   "t_end": 348.18
+  },
+  {
+   "char": "所",
+   "segment_index": 20,
+   "t_start": 348.54,
+   "t_end": 348.6
+  },
+  {
+   "char": "生",
+   "segment_index": 20,
+   "t_start": 348.9,
+   "t_end": 348.96
+  },
+  {
+   "char": "所",
+   "segment_index": 20,
+   "t_start": 349.5,
+   "t_end": 349.56
+  },
+  {
+   "char": "以",
+   "segment_index": 20,
+   "t_start": 349.86,
+   "t_end": 349.92
+  },
+  {
+   "char": "者",
+   "segment_index": 20,
+   "t_start": 350.52,
+   "t_end": 350.58
+  },
+  {
+   "char": "何",
+   "segment_index": 20,
+   "t_start": 350.94,
+   "t_end": 351.0
+  },
+  {
+   "char": "彼",
+   "segment_index": 20,
+   "t_start": 351.36,
+   "t_end": 351.42
+  },
+  {
+   "char": "佛",
+   "segment_index": 20,
+   "t_start": 351.84,
+   "t_end": 351.9
+  },
+  {
+   "char": "國",
+   "segment_index": 20,
+   "t_start": 352.2,
+   "t_end": 352.26
+  },
+  {
+   "char": "土",
+   "segment_index": 20,
+   "t_start": 352.8,
+   "t_end": 352.86
+  },
+  {
+   "char": "無",
+   "segment_index": 20,
+   "t_start": 353.22,
+   "t_end": 353.28
+  },
+  {
+   "char": "三",
+   "segment_index": 20,
+   "t_start": 353.7,
+   "t_end": 353.76
+  },
+  {
+   "char": "惡",
+   "segment_index": 20,
+   "t_start": 354.18,
+   "t_end": 354.24
+  },
+  {
+   "char": "道",
+   "segment_index": 20,
+   "t_start": 354.54,
+   "t_end": 354.6
+  },
+  {
+   "char": "舍",
+   "segment_index": 21,
+   "t_start": 355.08,
+   "t_end": 355.14
+  },
+  {
+   "char": "利",
+   "segment_index": 21,
+   "t_start": 355.44,
+   "t_end": 355.5
+  },
+  {
+   "char": "弗",
+   "segment_index": 21,
+   "t_start": 355.98,
+   "t_end": 356.04
+  },
+  {
+   "char": "其",
+   "segment_index": 21,
+   "t_start": 356.46,
+   "t_end": 356.52
+  },
+  {
+   "char": "佛",
+   "segment_index": 21,
+   "t_start": 356.94,
+   "t_end": 357.0
+  },
+  {
+   "char": "國",
+   "segment_index": 21,
+   "t_start": 357.24,
+   "t_end": 357.3
+  },
+  {
+   "char": "土",
+   "segment_index": 21,
+   "t_start": 357.78,
+   "t_end": 357.84
+  },
+  {
+   "char": "尚",
+   "segment_index": 21,
+   "t_start": 358.32,
+   "t_end": 358.38
+  },
+  {
+   "char": "無",
+   "segment_index": 21,
+   "t_start": 358.8,
+   "t_end": 358.86
+  },
+  {
+   "char": "惡",
+   "segment_index": 21,
+   "t_start": 359.16,
+   "t_end": 359.22
+  },
+  {
+   "char": "道",
+   "segment_index": 21,
+   "t_start": 359.64,
+   "t_end": 359.7
+  },
+  {
+   "char": "之",
+   "segment_index": 21,
+   "t_start": 359.94,
+   "t_end": 360.0
+  },
+  {
+   "char": "名",
+   "segment_index": 21,
+   "t_start": 360.6,
+   "t_end": 360.66
+  },
+  {
+   "char": "何",
+   "segment_index": 21,
+   "t_start": 361.02,
+   "t_end": 361.08
+  },
+  {
+   "char": "況",
+   "segment_index": 21,
+   "t_start": 361.62,
+   "t_end": 361.68
+  },
+  {
+   "char": "有",
+   "segment_index": 21,
+   "t_start": 361.86,
+   "t_end": 361.92
+  },
+  {
+   "char": "實",
+   "segment_index": 21,
+   "t_start": 362.28,
+   "t_end": 362.34
+  },
+  {
+   "char": "是",
+   "segment_index": 22,
+   "t_start": 362.7,
+   "t_end": 362.76
+  },
+  {
+   "char": "諸",
+   "segment_index": 22,
+   "t_start": 363.3,
+   "t_end": 363.36
+  },
+  {
+   "char": "眾",
+   "segment_index": 22,
+   "t_start": 363.9,
+   "t_end": 363.96
+  },
+  {
+   "char": "鳥",
+   "segment_index": 22,
+   "t_start": 364.08,
+   "t_end": 364.14
+  },
+  {
+   "char": "皆",
+   "segment_index": 22,
+   "t_start": 364.74,
+   "t_end": 364.8
+  },
+  {
+   "char": "是",
+   "segment_index": 22,
+   "t_start": 365.1,
+   "t_end": 365.16
+  },
+  {
+   "char": "阿",
+   "segment_index": 22,
+   "t_start": 365.64,
+   "t_end": 365.7
+  },
+  {
+   "char": "彌",
+   "segment_index": 22,
+   "t_start": 366.12,
+   "t_end": 366.18
+  },
+  {
+   "char": "陀",
+   "segment_index": 22,
+   "t_start": 366.54,
+   "t_end": 366.6
+  },
+  {
+   "char": "佛",
+   "segment_index": 22,
+   "t_start": 366.84,
+   "t_end": 366.9
+  },
+  {
+   "char": "欲",
+   "segment_index": 22,
+   "t_start": 367.68,
+   "t_end": 367.74
+  },
+  {
+   "char": "令",
+   "segment_index": 22,
+   "t_start": 367.98,
+   "t_end": 368.04
+  },
+  {
+   "char": "法",
+   "segment_index": 22,
+   "t_start": 368.52,
+   "t_end": 368.58
+  },
+  {
+   "char": "音",
+   "segment_index": 22,
+   "t_start": 368.88,
+   "t_end": 368.94
+  },
+  {
+   "char": "宣",
+   "segment_index": 22,
+   "t_start": 369.36,
+   "t_end": 369.42
+  },
+  {
+   "char": "流",
+   "segment_index": 22,
+   "t_start": 369.66,
+   "t_end": 369.72
+  },
+  {
+   "char": "變",
+   "segment_index": 22,
+   "t_start": 370.2,
+   "t_end": 370.26
+  },
+  {
+   "char": "化",
+   "segment_index": 22,
+   "t_start": 370.62,
+   "t_end": 370.68
+  },
+  {
+   "char": "所",
+   "segment_index": 22,
+   "t_start": 371.1,
+   "t_end": 371.16
+  },
+  {
+   "char": "作",
+   "segment_index": 22,
+   "t_start": 371.46,
+   "t_end": 371.52
+  },
+  {
+   "char": "舍",
+   "segment_index": 23,
+   "t_start": 372.06,
+   "t_end": 372.12
+  },
+  {
+   "char": "利",
+   "segment_index": 23,
+   "t_start": 372.36,
+   "t_end": 372.42
+  },
+  {
+   "char": "弗",
+   "segment_index": 23,
+   "t_start": 373.02,
+   "t_end": 373.08
+  },
+  {
+   "char": "彼",
+   "segment_index": 23,
+   "t_start": 373.44,
+   "t_end": 373.5
+  },
+  {
+   "char": "佛",
+   "segment_index": 23,
+   "t_start": 373.92,
+   "t_end": 373.98
+  },
+  {
+   "char": "國",
+   "segment_index": 23,
+   "t_start": 374.28,
+   "t_end": 374.34
+  },
+  {
+   "char": "土",
+   "segment_index": 23,
+   "t_start": 374.76,
+   "t_end": 374.82
+  },
+  {
+   "char": "微",
+   "segment_index": 23,
+   "t_start": 375.24,
+   "t_end": 375.3
+  },
+  {
+   "char": "風",
+   "segment_index": 23,
+   "t_start": 375.54,
+   "t_end": 375.6
+  },
+  {
+   "char": "吹",
+   "segment_index": 23,
+   "t_start": 376.08,
+   "t_end": 376.14
+  },
+  {
+   "char": "動",
+   "segment_index": 23,
+   "t_start": 376.5,
+   "t_end": 376.56
+  },
+  {
+   "char": "諸",
+   "segment_index": 23,
+   "t_start": 377.1,
+   "t_end": 377.16
+  },
+  {
+   "char": "寶",
+   "segment_index": 23,
+   "t_start": 377.58,
+   "t_end": 377.64
+  },
+  {
+   "char": "行",
+   "segment_index": 23,
+   "t_start": 378.06,
+   "t_end": 378.12
+  },
+  {
+   "char": "樹",
+   "segment_index": 23,
+   "t_start": 378.3,
+   "t_end": 378.36
+  },
+  {
+   "char": "及",
+   "segment_index": 23,
+   "t_start": 379.02,
+   "t_end": 379.08
+  },
+  {
+   "char": "寶",
+   "segment_index": 23,
+   "t_start": 379.5,
+   "t_end": 379.56
+  },
+  {
+   "char": "羅",
+   "segment_index": 23,
+   "t_start": 379.86,
+   "t_end": 379.92
+  },
+  {
+   "char": "網",
+   "segment_index": 23,
+   "t_start": 380.34,
+   "t_end": 380.4
+  },
+  {
+   "char": "出",
+   "segment_index": 23,
+   "t_start": 380.76,
+   "t_end": 380.82
+  },
+  {
+   "char": "微",
+   "segment_index": 23,
+   "t_start": 381.18,
+   "t_end": 381.24
+  },
+  {
+   "char": "妙",
+   "segment_index": 23,
+   "t_start": 381.72,
+   "t_end": 381.78
+  },
+  {
+   "char": "音",
+   "segment_index": 23,
+   "t_start": 382.02,
+   "t_end": 382.08
+  },
+  {
+   "char": "譬",
+   "segment_index": 23,
+   "t_start": 382.74,
+   "t_end": 382.8
+  },
+  {
+   "char": "如",
+   "segment_index": 23,
+   "t_start": 383.04,
+   "t_end": 383.1
+  },
+  {
+   "char": "百",
+   "segment_index": 23,
+   "t_start": 383.58,
+   "t_end": 383.64
+  },
+  {
+   "char": "千",
+   "segment_index": 23,
+   "t_start": 383.82,
+   "t_end": 383.88
+  },
+  {
+   "char": "種",
+   "segment_index": 23,
+   "t_start": 384.48,
+   "t_end": 384.54
+  },
+  {
+   "char": "樂",
+   "segment_index": 23,
+   "t_start": 384.78,
+   "t_end": 384.84
+  },
+  {
+   "char": "同",
+   "segment_index": 23,
+   "t_start": 385.32,
+   "t_end": 385.38
+  },
+  {
+   "char": "時",
+   "segment_index": 23,
+   "t_start": 385.62,
+   "t_end": 385.68
+  },
+  {
+   "char": "俱",
+   "segment_index": 23,
+   "t_start": 386.04,
+   "t_end": 386.1
+  },
+  {
+   "char": "作",
+   "segment_index": 23,
+   "t_start": 386.64,
+   "t_end": 386.7
+  },
+  {
+   "char": "聞",
+   "segment_index": 24,
+   "t_start": 387.12,
+   "t_end": 387.18
+  },
+  {
+   "char": "是",
+   "segment_index": 24,
+   "t_start": 387.48,
+   "t_end": 387.54
+  },
+  {
+   "char": "音",
+   "segment_index": 24,
+   "t_start": 388.2,
+   "t_end": 388.26
+  },
+  {
+   "char": "者",
+   "segment_index": 24,
+   "t_start": 388.44,
+   "t_end": 388.5
+  },
+  {
+   "char": "自",
+   "segment_index": 24,
+   "t_start": 388.98,
+   "t_end": 389.04
+  },
+  {
+   "char": "然",
+   "segment_index": 24,
+   "t_start": 389.46,
+   "t_end": 389.52
+  },
+  {
+   "char": "皆",
+   "segment_index": 24,
+   "t_start": 389.76,
+   "t_end": 389.82
+  },
+  {
+   "char": "生",
+   "segment_index": 24,
+   "t_start": 390.36,
+   "t_end": 390.42
+  },
+  {
+   "char": "念",
+   "segment_index": 24,
+   "t_start": 390.6,
+   "t_end": 390.66
+  },
+  {
+   "char": "佛",
+   "segment_index": 24,
+   "t_start": 391.26,
+   "t_end": 391.32
+  },
+  {
+   "char": "念",
+   "segment_index": 24,
+   "t_start": 391.5,
+   "t_end": 391.56
+  },
+  {
+   "char": "法",
+   "segment_index": 24,
+   "t_start": 392.22,
+   "t_end": 392.28
+  },
+  {
+   "char": "念",
+   "segment_index": 24,
+   "t_start": 392.46,
+   "t_end": 392.52
+  },
+  {
+   "char": "僧",
+   "segment_index": 24,
+   "t_start": 392.94,
+   "t_end": 393.0
+  },
+  {
+   "char": "之",
+   "segment_index": 24,
+   "t_start": 393.3,
+   "t_end": 393.36
+  },
+  {
+   "char": "心",
+   "segment_index": 24,
+   "t_start": 393.96,
+   "t_end": 394.02
+  },
+  {
+   "char": "舍",
+   "segment_index": 25,
+   "t_start": 394.44,
+   "t_end": 394.5
+  },
+  {
+   "char": "利",
+   "segment_index": 25,
+   "t_start": 394.74,
+   "t_end": 394.8
+  },
+  {
+   "char": "弗",
+   "segment_index": 25,
+   "t_start": 395.34,
+   "t_end": 395.4
+  },
+  {
+   "char": "其",
+   "segment_index": 25,
+   "t_start": 395.82,
+   "t_end": 395.88
+  },
+  {
+   "char": "佛",
+   "segment_index": 25,
+   "t_start": 396.3,
+   "t_end": 396.36
+  },
+  {
+   "char": "國",
+   "segment_index": 25,
+   "t_start": 396.66,
+   "t_end": 396.72
+  },
+  {
+   "char": "土",
+   "segment_index": 25,
+   "t_start": 397.08,
+   "t_end": 397.14
+  },
+  {
+   "char": "成",
+   "segment_index": 25,
+   "t_start": 397.68,
+   "t_end": 397.74
+  },
+  {
+   "char": "就",
+   "segment_index": 25,
+   "t_start": 397.98,
+   "t_end": 398.04
+  },
+  {
+   "char": "如",
+   "segment_index": 25,
+   "t_start": 398.58,
+   "t_end": 398.64
+  },
+  {
+   "char": "是",
+   "segment_index": 25,
+   "t_start": 398.82,
+   "t_end": 398.88
+  },
+  {
+   "char": "功",
+   "segment_index": 25,
+   "t_start": 399.48,
+   "t_end": 399.54
+  },
+  {
+   "char": "德",
+   "segment_index": 25,
+   "t_start": 399.72,
+   "t_end": 399.78
+  },
+  {
+   "char": "莊",
+   "segment_index": 25,
+   "t_start": 400.44,
+   "t_end": 400.5
+  },
+  {
+   "char": "嚴",
+   "segment_index": 25,
+   "t_start": 400.62,
+   "t_end": 400.68
+  },
+  {
+   "char": "舍",
+   "segment_index": 26,
+   "t_start": 401.22,
+   "t_end": 401.28
+  },
+  {
+   "char": "利",
+   "segment_index": 26,
+   "t_start": 401.52,
+   "t_end": 401.58
+  },
+  {
+   "char": "弗",
+   "segment_index": 26,
+   "t_start": 402.18,
+   "t_end": 402.24
+  },
+  {
+   "char": "於",
+   "segment_index": 26,
+   "t_start": 402.72,
+   "t_end": 402.78
+  },
+  {
+   "char": "汝",
+   "segment_index": 26,
+   "t_start": 403.08,
+   "t_end": 403.14
+  },
+  {
+   "char": "意",
+   "segment_index": 26,
+   "t_start": 403.62,
+   "t_end": 403.68
+  },
+  {
+   "char": "云",
+   "segment_index": 26,
+   "t_start": 403.92,
+   "t_end": 403.98
+  },
+  {
+   "char": "何",
+   "segment_index": 26,
+   "t_start": 404.52,
+   "t_end": 404.58
+  },
+  {
+   "char": "彼",
+   "segment_index": 26,
+   "t_start": 404.88,
+   "t_end": 404.94
+  },
+  {
+   "char": "佛",
+   "segment_index": 26,
+   "t_start": 405.42,
+   "t_end": 405.48
+  },
+  {
+   "char": "何",
+   "segment_index": 26,
+   "t_start": 405.72,
+   "t_end": 405.78
+  },
+  {
+   "char": "故",
+   "segment_index": 26,
+   "t_start": 406.38,
+   "t_end": 406.44
+  },
+  {
+   "char": "號",
+   "segment_index": 26,
+   "t_start": 406.8,
+   "t_end": 406.86
+  },
+  {
+   "char": "阿",
+   "segment_index": 26,
+   "t_start": 407.16,
+   "t_end": 407.22
+  },
+  {
+   "char": "彌",
+   "segment_index": 26,
+   "t_start": 407.7,
+   "t_end": 407.76
+  },
+  {
+   "char": "陀",
+   "segment_index": 26,
+   "t_start": 407.94,
+   "t_end": 408.0
+  },
+  {
+   "char": "舍",
+   "segment_index": 27,
+   "t_start": 408.54,
+   "t_end": 408.6
+  },
+  {
+   "char": "利",
+   "segment_index": 27,
+   "t_start": 408.84,
+   "t_end": 408.9
+  },
+  {
+   "char": "弗",
+   "segment_index": 27,
+   "t_start": 409.44,
+   "t_end": 409.5
+  },
+  {
+   "char": "彼",
+   "segment_index": 27,
+   "t_start": 409.92,
+   "t_end": 409.98
+  },
+  {
+   "char": "佛",
+   "segment_index": 27,
+   "t_start": 410.34,
+   "t_end": 410.4
+  },
+  {
+   "char": "光",
+   "segment_index": 27,
+   "t_start": 410.82,
+   "t_end": 410.88
+  },
+  {
+   "char": "明",
+   "segment_index": 27,
+   "t_start": 411.18,
+   "t_end": 411.24
+  },
+  {
+   "char": "無",
+   "segment_index": 27,
+   "t_start": 411.78,
+   "t_end": 411.84
+  },
+  {
+   "char": "量",
+   "segment_index": 27,
+   "t_start": 412.02,
+   "t_end": 412.08
+  },
+  {
+   "char": "照",
+   "segment_index": 27,
+   "t_start": 412.62,
+   "t_end": 412.68
+  },
+  {
+   "char": "十",
+   "segment_index": 27,
+   "t_start": 412.86,
+   "t_end": 412.92
+  },
+  {
+   "char": "方",
+   "segment_index": 27,
+   "t_start": 413.52,
+   "t_end": 413.58
+  },
+  {
+   "char": "國",
+   "segment_index": 27,
+   "t_start": 413.88,
+   "t_end": 413.94
+  },
+  {
+   "char": "無",
+   "segment_index": 27,
+   "t_start": 414.42,
+   "t_end": 414.48
+  },
+  {
+   "char": "所",
+   "segment_index": 27,
+   "t_start": 414.78,
+   "t_end": 414.84
+  },
+  {
+   "char": "障",
+   "segment_index": 27,
+   "t_start": 415.38,
+   "t_end": 415.44
+  },
+  {
+   "char": "礙",
+   "segment_index": 27,
+   "t_start": 415.8,
+   "t_end": 415.86
+  },
+  {
+   "char": "是",
+   "segment_index": 27,
+   "t_start": 415.98,
+   "t_end": 416.04
+  },
+  {
+   "char": "故",
+   "segment_index": 27,
+   "t_start": 416.76,
+   "t_end": 416.82
+  },
+  {
+   "char": "號",
+   "segment_index": 27,
+   "t_start": 417.06,
+   "t_end": 417.12
+  },
+  {
+   "char": "為",
+   "segment_index": 27,
+   "t_start": 417.54,
+   "t_end": 417.6
+  },
+  {
+   "char": "阿",
+   "segment_index": 27,
+   "t_start": 417.96,
+   "t_end": 418.02
+  },
+  {
+   "char": "彌",
+   "segment_index": 27,
+   "t_start": 418.44,
+   "t_end": 418.5
+  },
+  {
+   "char": "陀",
+   "segment_index": 27,
+   "t_start": 418.86,
+   "t_end": 418.92
+  },
+  {
+   "char": "又",
+   "segment_index": 28,
+   "t_start": 419.28,
+   "t_end": 419.34
+  },
+  {
+   "char": "舍",
+   "segment_index": 28,
+   "t_start": 419.82,
+   "t_end": 419.88
+  },
+  {
+   "char": "利",
+   "segment_index": 28,
+   "t_start": 420.12,
+   "t_end": 420.18
+  },
+  {
+   "char": "弗",
+   "segment_index": 28,
+   "t_start": 420.66,
+   "t_end": 420.72
+  },
+  {
+   "char": "彼",
+   "segment_index": 28,
+   "t_start": 421.14,
+   "t_end": 421.2
+  },
+  {
+   "char": "佛",
+   "segment_index": 28,
+   "t_start": 421.56,
+   "t_end": 421.62
+  },
+  {
+   "char": "壽",
+   "segment_index": 28,
+   "t_start": 421.98,
+   "t_end": 422.04
+  },
+  {
+   "char": "命",
+   "segment_index": 28,
+   "t_start": 422.4,
+   "t_end": 422.46
+  },
+  {
+   "char": "及",
+   "segment_index": 28,
+   "t_start": 422.94,
+   "t_end": 423.0
+  },
+  {
+   "char": "其",
+   "segment_index": 28,
+   "t_start": 423.42,
+   "t_end": 423.48
+  },
+  {
+   "char": "人",
+   "segment_index": 28,
+   "t_start": 423.84,
+   "t_end": 423.9
+  },
+  {
+   "char": "民",
+   "segment_index": 28,
+   "t_start": 424.2,
+   "t_end": 424.26
+  },
+  {
+   "char": "無",
+   "segment_index": 28,
+   "t_start": 424.8,
+   "t_end": 424.86
+  },
+  {
+   "char": "量",
+   "segment_index": 28,
+   "t_start": 425.04,
+   "t_end": 425.1
+  },
+  {
+   "char": "無",
+   "segment_index": 28,
+   "t_start": 425.7,
+   "t_end": 425.76
+  },
+  {
+   "char": "邊",
+   "segment_index": 28,
+   "t_start": 425.94,
+   "t_end": 426.0
+  },
+  {
+   "char": "阿",
+   "segment_index": 28,
+   "t_start": 426.54,
+   "t_end": 426.6
+  },
+  {
+   "char": "僧",
+   "segment_index": 28,
+   "t_start": 426.78,
+   "t_end": 426.84
+  },
+  {
+   "char": "祇",
+   "segment_index": 28,
+   "t_start": 427.44,
+   "t_end": 427.5
+  },
+  {
+   "char": "劫",
+   "segment_index": 28,
+   "t_start": 427.68,
+   "t_end": 427.74
+  },
+  {
+   "char": "故",
+   "segment_index": 28,
+   "t_start": 428.4,
+   "t_end": 428.46
+  },
+  {
+   "char": "名",
+   "segment_index": 28,
+   "t_start": 428.7,
+   "t_end": 428.76
+  },
+  {
+   "char": "阿",
+   "segment_index": 28,
+   "t_start": 429.3,
+   "t_end": 429.36
+  },
+  {
+   "char": "彌",
+   "segment_index": 28,
+   "t_start": 429.66,
+   "t_end": 429.72
+  },
+  {
+   "char": "陀",
+   "segment_index": 28,
+   "t_start": 429.96,
+   "t_end": 430.02
+  },
+  {
+   "char": "舍",
+   "segment_index": 29,
+   "t_start": 430.56,
+   "t_end": 430.62
+  },
+  {
+   "char": "利",
+   "segment_index": 29,
+   "t_start": 430.86,
+   "t_end": 430.92
+  },
+  {
+   "char": "弗",
+   "segment_index": 29,
+   "t_start": 431.64,
+   "t_end": 431.7
+  },
+  {
+   "char": "阿",
+   "segment_index": 29,
+   "t_start": 431.94,
+   "t_end": 432.0
+  },
+  {
+   "char": "彌",
+   "segment_index": 29,
+   "t_start": 432.36,
+   "t_end": 432.42
+  },
+  {
+   "char": "陀",
+   "segment_index": 29,
+   "t_start": 432.84,
+   "t_end": 432.9
+  },
+  {
+   "char": "佛",
+   "segment_index": 29,
+   "t_start": 433.14,
+   "t_end": 433.2
+  },
+  {
+   "char": "成",
+   "segment_index": 29,
+   "t_start": 433.74,
+   "t_end": 433.8
+  },
+  {
+   "char": "佛",
+   "segment_index": 29,
+   "t_start": 434.1,
+   "t_end": 434.16
+  },
+  {
+   "char": "已",
+   "segment_index": 29,
+   "t_start": 434.7,
+   "t_end": 434.76
+  },
+  {
+   "char": "來",
+   "segment_index": 29,
+   "t_start": 435.18,
+   "t_end": 435.24
+  },
+  {
+   "char": "於",
+   "segment_index": 29,
+   "t_start": 435.54,
+   "t_end": 435.6
+  },
+  {
+   "char": "今",
+   "segment_index": 29,
+   "t_start": 435.9,
+   "t_end": 435.96
+  },
+  {
+   "char": "十",
+   "segment_index": 29,
+   "t_start": 436.32,
+   "t_end": 436.38
+  },
+  {
+   "char": "劫",
+   "segment_index": 29,
+   "t_start": 436.56,
+   "t_end": 436.62
+  },
+  {
+   "char": "又",
+   "segment_index": 30,
+   "t_start": 437.28,
+   "t_end": 437.34
+  },
+  {
+   "char": "舍",
+   "segment_index": 30,
+   "t_start": 437.76,
+   "t_end": 437.82
+  },
+  {
+   "char": "利",
+   "segment_index": 30,
+   "t_start": 438.06,
+   "t_end": 438.12
+  },
+  {
+   "char": "弗",
+   "segment_index": 30,
+   "t_start": 438.66,
+   "t_end": 438.72
+  },
+  {
+   "char": "彼",
+   "segment_index": 30,
+   "t_start": 439.08,
+   "t_end": 439.14
+  },
+  {
+   "char": "佛",
+   "segment_index": 30,
+   "t_start": 439.56,
+   "t_end": 439.62
+  },
+  {
+   "char": "有",
+   "segment_index": 30,
+   "t_start": 439.86,
+   "t_end": 439.92
+  },
+  {
+   "char": "無",
+   "segment_index": 30,
+   "t_start": 440.52,
+   "t_end": 440.58
+  },
+  {
+   "char": "量",
+   "segment_index": 30,
+   "t_start": 440.76,
+   "t_end": 440.82
+  },
+  {
+   "char": "無",
+   "segment_index": 30,
+   "t_start": 441.36,
+   "t_end": 441.42
+  },
+  {
+   "char": "邊",
+   "segment_index": 30,
+   "t_start": 441.6,
+   "t_end": 441.66
+  },
+  {
+   "char": "聲",
+   "segment_index": 30,
+   "t_start": 442.26,
+   "t_end": 442.32
+  },
+  {
+   "char": "聞",
+   "segment_index": 30,
+   "t_start": 442.56,
+   "t_end": 442.62
+  },
+  {
+   "char": "弟",
+   "segment_index": 30,
+   "t_start": 443.04,
+   "t_end": 443.1
+  },
+  {
+   "char": "子",
+   "segment_index": 30,
+   "t_start": 443.4,
+   "t_end": 443.46
+  },
+  {
+   "char": "皆",
+   "segment_index": 30,
+   "t_start": 443.82,
+   "t_end": 443.88
+  },
+  {
+   "char": "阿",
+   "segment_index": 30,
+   "t_start": 444.54,
+   "t_end": 444.6
+  },
+  {
+   "char": "羅",
+   "segment_index": 30,
+   "t_start": 444.9,
+   "t_end": 444.96
+  },
+  {
+   "char": "漢",
+   "segment_index": 30,
+   "t_start": 445.38,
+   "t_end": 445.44
+  },
+  {
+   "char": "非",
+   "segment_index": 30,
+   "t_start": 445.62,
+   "t_end": 445.68
+  },
+  {
+   "char": "是",
+   "segment_index": 30,
+   "t_start": 446.04,
+   "t_end": 446.1
+  },
+  {
+   "char": "算",
+   "segment_index": 30,
+   "t_start": 446.58,
+   "t_end": 446.64
+  },
+  {
+   "char": "數",
+   "segment_index": 30,
+   "t_start": 446.94,
+   "t_end": 447.0
+  },
+  {
+   "char": "之",
+   "segment_index": 30,
+   "t_start": 447.42,
+   "t_end": 447.48
+  },
+  {
+   "char": "所",
+   "segment_index": 30,
+   "t_start": 447.96,
+   "t_end": 448.02
+  },
+  {
+   "char": "能",
+   "segment_index": 30,
+   "t_start": 448.38,
+   "t_end": 448.44
+  },
+  {
+   "char": "知",
+   "segment_index": 30,
+   "t_start": 448.74,
+   "t_end": 448.8
+  },
+  {
+   "char": "諸",
+   "segment_index": 30,
+   "t_start": 449.1,
+   "t_end": 449.16
+  },
+  {
+   "char": "菩",
+   "segment_index": 30,
+   "t_start": 449.7,
+   "t_end": 449.76
+  },
+  {
+   "char": "薩",
+   "segment_index": 30,
+   "t_start": 450.24,
+   "t_end": 450.3
+  },
+  {
+   "char": "眾",
+   "segment_index": 30,
+   "t_start": 450.6,
+   "t_end": 450.66
+  },
+  {
+   "char": "亦",
+   "segment_index": 30,
+   "t_start": 451.08,
+   "t_end": 451.14
+  },
+  {
+   "char": "復",
+   "segment_index": 30,
+   "t_start": 451.62,
+   "t_end": 451.68
+  },
+  {
+   "char": "如",
+   "segment_index": 30,
+   "t_start": 451.86,
+   "t_end": 451.92
+  },
+  {
+   "char": "是",
+   "segment_index": 30,
+   "t_start": 452.28,
+   "t_end": 452.34
+  },
+  {
+   "char": "舍",
+   "segment_index": 31,
+   "t_start": 452.88,
+   "t_end": 452.94
+  },
+  {
+   "char": "利",
+   "segment_index": 31,
+   "t_start": 453.18,
+   "t_end": 453.24
+  },
+  {
+   "char": "弗",
+   "segment_index": 31,
+   "t_start": 453.84,
+   "t_end": 453.9
+  },
+  {
+   "char": "彼",
+   "segment_index": 31,
+   "t_start": 454.2,
+   "t_end": 454.26
+  },
+  {
+   "char": "佛",
+   "segment_index": 31,
+   "t_start": 454.62,
+   "t_end": 454.68
+  },
+  {
+   "char": "國",
+   "segment_index": 31,
+   "t_start": 455.1,
+   "t_end": 455.16
+  },
+  {
+   "char": "土",
+   "segment_index": 31,
+   "t_start": 455.34,
+   "t_end": 455.4
+  },
+  {
+   "char": "成",
+   "segment_index": 31,
+   "t_start": 456.0,
+   "t_end": 456.06
+  },
+  {
+   "char": "就",
+   "segment_index": 31,
+   "t_start": 456.24,
+   "t_end": 456.3
+  },
+  {
+   "char": "如",
+   "segment_index": 31,
+   "t_start": 456.84,
+   "t_end": 456.9
+  },
+  {
+   "char": "是",
+   "segment_index": 31,
+   "t_start": 457.08,
+   "t_end": 457.14
+  },
+  {
+   "char": "功",
+   "segment_index": 31,
+   "t_start": 457.74,
+   "t_end": 457.8
+  },
+  {
+   "char": "德",
+   "segment_index": 31,
+   "t_start": 458.04,
+   "t_end": 458.1
+  },
+  {
+   "char": "莊",
+   "segment_index": 31,
+   "t_start": 458.7,
+   "t_end": 458.76
+  },
+  {
+   "char": "嚴",
+   "segment_index": 31,
+   "t_start": 458.88,
+   "t_end": 458.94
+  },
+  {
+   "char": "又",
+   "segment_index": 32,
+   "t_start": 459.54,
+   "t_end": 459.6
+  },
+  {
+   "char": "舍",
+   "segment_index": 32,
+   "t_start": 459.96,
+   "t_end": 460.02
+  },
+  {
+   "char": "利",
+   "segment_index": 32,
+   "t_start": 460.26,
+   "t_end": 460.32
+  },
+  {
+   "char": "弗",
+   "segment_index": 32,
+   "t_start": 460.86,
+   "t_end": 460.92
+  },
+  {
+   "char": "極",
+   "segment_index": 32,
+   "t_start": 461.4,
+   "t_end": 461.46
+  },
+  {
+   "char": "樂",
+   "segment_index": 32,
+   "t_start": 461.7,
+   "t_end": 461.76
+  },
+  {
+   "char": "國",
+   "segment_index": 32,
+   "t_start": 462.18,
+   "t_end": 462.24
+  },
+  {
+   "char": "土",
+   "segment_index": 32,
+   "t_start": 462.36,
+   "t_end": 462.42
+  },
+  {
+   "char": "眾",
+   "segment_index": 32,
+   "t_start": 463.08,
+   "t_end": 463.14
+  },
+  {
+   "char": "生",
+   "segment_index": 32,
+   "t_start": 463.26,
+   "t_end": 463.32
+  },
+  {
+   "char": "生",
+   "segment_index": 32,
+   "t_start": 463.8,
+   "t_end": 463.86
+  },
+  {
+   "char": "者",
+   "segment_index": 32,
+   "t_start": 464.28,
+   "t_end": 464.34
+  },
+  {
+   "char": "皆",
+   "segment_index": 32,
+   "t_start": 464.76,
+   "t_end": 464.82
+  },
+  {
+   "char": "是",
+   "segment_index": 32,
+   "t_start": 465.06,
+   "t_end": 465.12
+  },
+  {
+   "char": "阿",
+   "segment_index": 32,
+   "t_start": 465.72,
+   "t_end": 465.78
+  },
+  {
+   "char": "鞞",
+   "segment_index": 32,
+   "t_start": 466.08,
+   "t_end": 466.14
+  },
+  {
+   "char": "跋",
+   "segment_index": 32,
+   "t_start": 466.56,
+   "t_end": 466.62
+  },
+  {
+   "char": "致",
+   "segment_index": 32,
+   "t_start": 466.8,
+   "t_end": 466.86
+  },
+  {
+   "char": "其",
+   "segment_index": 33,
+   "t_start": 467.46,
+   "t_end": 467.52
+  },
+  {
+   "char": "中",
+   "segment_index": 33,
+   "t_start": 467.7,
+   "t_end": 467.76
+  },
+  {
+   "char": "多",
+   "segment_index": 33,
+   "t_start": 468.3,
+   "t_end": 468.36
+  },
+  {
+   "char": "有",
+   "segment_index": 33,
+   "t_start": 468.72,
+   "t_end": 468.78
+  },
+  {
+   "char": "一",
+   "segment_index": 33,
+   "t_start": 469.32,
+   "t_end": 469.38
+  },
+  {
+   "char": "生",
+   "segment_index": 33,
+   "t_start": 469.5,
+   "t_end": 469.56
+  },
+  {
+   "char": "補",
+   "segment_index": 33,
+   "t_start": 470.1,
+   "t_end": 470.16
+  },
+  {
+   "char": "處",
+   "segment_index": 33,
+   "t_start": 470.4,
+   "t_end": 470.46
+  },
+  {
+   "char": "其",
+   "segment_index": 33,
+   "t_start": 471.0,
+   "t_end": 471.06
+  },
+  {
+   "char": "數",
+   "segment_index": 33,
+   "t_start": 471.3,
+   "t_end": 471.36
+  },
+  {
+   "char": "甚",
+   "segment_index": 33,
+   "t_start": 471.72,
+   "t_end": 471.78
+  },
+  {
+   "char": "多",
+   "segment_index": 33,
+   "t_start": 472.32,
+   "t_end": 472.38
+  },
+  {
+   "char": "非",
+   "segment_index": 33,
+   "t_start": 472.62,
+   "t_end": 472.68
+  },
+  {
+   "char": "是",
+   "segment_index": 33,
+   "t_start": 473.04,
+   "t_end": 473.1
+  },
+  {
+   "char": "算",
+   "segment_index": 33,
+   "t_start": 473.58,
+   "t_end": 473.64
+  },
+  {
+   "char": "數",
+   "segment_index": 33,
+   "t_start": 473.88,
+   "t_end": 473.94
+  },
+  {
+   "char": "所",
+   "segment_index": 33,
+   "t_start": 474.48,
+   "t_end": 474.54
+  },
+  {
+   "char": "能",
+   "segment_index": 33,
+   "t_start": 474.9,
+   "t_end": 474.96
+  },
+  {
+   "char": "知",
+   "segment_index": 33,
+   "t_start": 475.26,
+   "t_end": 475.32
+  },
+  {
+   "char": "之",
+   "segment_index": 33,
+   "t_start": 475.62,
+   "t_end": 475.68
+  },
+  {
+   "char": "但",
+   "segment_index": 33,
+   "t_start": 476.34,
+   "t_end": 476.4
+  },
+  {
+   "char": "可",
+   "segment_index": 33,
+   "t_start": 476.64,
+   "t_end": 476.7
+  },
+  {
+   "char": "以",
+   "segment_index": 33,
+   "t_start": 477.06,
+   "t_end": 477.12
+  },
+  {
+   "char": "無",
+   "segment_index": 33,
+   "t_start": 477.72,
+   "t_end": 477.78
+  },
+  {
+   "char": "量",
+   "segment_index": 33,
+   "t_start": 477.9,
+   "t_end": 477.96
+  },
+  {
+   "char": "無",
+   "segment_index": 33,
+   "t_start": 478.5,
+   "t_end": 478.56
+  },
+  {
+   "char": "邊",
+   "segment_index": 33,
+   "t_start": 478.74,
+   "t_end": 478.8
+  },
+  {
+   "char": "阿",
+   "segment_index": 33,
+   "t_start": 479.34,
+   "t_end": 479.4
+  },
+  {
+   "char": "僧",
+   "segment_index": 33,
+   "t_start": 479.58,
+   "t_end": 479.64
+  },
+  {
+   "char": "祇",
+   "segment_index": 33,
+   "t_start": 480.18,
+   "t_end": 480.24
+  },
+  {
+   "char": "說",
+   "segment_index": 33,
+   "t_start": 480.54,
+   "t_end": 480.6
+  },
+  {
+   "char": "舍",
+   "segment_index": 34,
+   "t_start": 481.08,
+   "t_end": 481.14
+  },
+  {
+   "char": "利",
+   "segment_index": 34,
+   "t_start": 481.5,
+   "t_end": 481.56
+  },
+  {
+   "char": "弗",
+   "segment_index": 34,
+   "t_start": 481.98,
+   "t_end": 482.04
+  },
+  {
+   "char": "眾",
+   "segment_index": 34,
+   "t_start": 482.46,
+   "t_end": 482.52
+  },
+  {
+   "char": "生",
+   "segment_index": 34,
+   "t_start": 482.64,
+   "t_end": 482.7
+  },
+  {
+   "char": "聞",
+   "segment_index": 34,
+   "t_start": 483.24,
+   "t_end": 483.3
+  },
+  {
+   "char": "者",
+   "segment_index": 34,
+   "t_start": 483.6,
+   "t_end": 483.66
+  },
+  {
+   "char": "應",
+   "segment_index": 34,
+   "t_start": 484.32,
+   "t_end": 484.38
+  },
+  {
+   "char": "當",
+   "segment_index": 34,
+   "t_start": 484.56,
+   "t_end": 484.62
+  },
+  {
+   "char": "發",
+   "segment_index": 34,
+   "t_start": 485.16,
+   "t_end": 485.22
+  },
+  {
+   "char": "願",
+   "segment_index": 34,
+   "t_start": 485.46,
+   "t_end": 485.52
+  },
+  {
+   "char": "願",
+   "segment_index": 34,
+   "t_start": 485.94,
+   "t_end": 486.0
+  },
+  {
+   "char": "生",
+   "segment_index": 34,
+   "t_start": 486.12,
+   "t_end": 486.18
+  },
+  {
+   "char": "彼",
+   "segment_index": 34,
+   "t_start": 486.78,
+   "t_end": 486.84
+  },
+  {
+   "char": "國",
+   "segment_index": 34,
+   "t_start": 487.08,
+   "t_end": 487.14
+  },
+  {
+   "char": "所",
+   "segment_index": 34,
+   "t_start": 487.62,
+   "t_end": 487.68
+  },
+  {
+   "char": "以",
+   "segment_index": 34,
+   "t_start": 488.1,
+   "t_end": 488.16
+  },
+  {
+   "char": "者",
+   "segment_index": 34,
+   "t_start": 488.46,
+   "t_end": 488.52
+  },
+  {
+   "char": "何",
+   "segment_index": 34,
+   "t_start": 488.94,
+   "t_end": 489.0
+  },
+  {
+   "char": "得",
+   "segment_index": 34,
+   "t_start": 489.3,
+   "t_end": 489.36
+  },
+  {
+   "char": "與",
+   "segment_index": 34,
+   "t_start": 489.9,
+   "t_end": 489.96
+  },
+  {
+   "char": "如",
+   "segment_index": 34,
+   "t_start": 490.32,
+   "t_end": 490.38
+  },
+  {
+   "char": "是",
+   "segment_index": 34,
+   "t_start": 490.56,
+   "t_end": 490.62
+  },
+  {
+   "char": "諸",
+   "segment_index": 34,
+   "t_start": 491.04,
+   "t_end": 491.1
+  },
+  {
+   "char": "上",
+   "segment_index": 34,
+   "t_start": 491.58,
+   "t_end": 491.64
+  },
+  {
+   "char": "善",
+   "segment_index": 34,
+   "t_start": 492.06,
+   "t_end": 492.12
+  },
+  {
+   "char": "人",
+   "segment_index": 34,
+   "t_start": 492.36,
+   "t_end": 492.42
+  },
+  {
+   "char": "俱",
+   "segment_index": 34,
+   "t_start": 492.84,
+   "t_end": 492.9
+  },
+  {
+   "char": "會",
+   "segment_index": 34,
+   "t_start": 493.32,
+   "t_end": 493.38
+  },
+  {
+   "char": "一",
+   "segment_index": 34,
+   "t_start": 493.68,
+   "t_end": 493.74
+  },
+  {
+   "char": "處",
+   "segment_index": 34,
+   "t_start": 494.04,
+   "t_end": 494.1
+  },
+  {
+   "char": "舍",
+   "segment_index": 35,
+   "t_start": 494.58,
+   "t_end": 494.64
+  },
+  {
+   "char": "利",
+   "segment_index": 35,
+   "t_start": 494.94,
+   "t_end": 495.0
+  },
+  {
+   "char": "弗",
+   "segment_index": 35,
+   "t_start": 495.42,
+   "t_end": 495.48
+  },
+  {
+   "char": "不",
+   "segment_index": 35,
+   "t_start": 495.9,
+   "t_end": 495.96
+  },
+  {
+   "char": "可",
+   "segment_index": 35,
+   "t_start": 496.26,
+   "t_end": 496.32
+  },
+  {
+   "char": "以",
+   "segment_index": 35,
+   "t_start": 496.68,
+   "t_end": 496.74
+  },
+  {
+   "char": "少",
+   "segment_index": 35,
+   "t_start": 497.16,
+   "t_end": 497.22
+  },
+  {
+   "char": "善",
+   "segment_index": 35,
+   "t_start": 497.64,
+   "t_end": 497.7
+  },
+  {
+   "char": "根",
+   "segment_index": 35,
+   "t_start": 497.94,
+   "t_end": 498.0
+  },
+  {
+   "char": "福",
+   "segment_index": 35,
+   "t_start": 498.48,
+   "t_end": 498.54
+  },
+  {
+   "char": "德",
+   "segment_index": 35,
+   "t_start": 498.9,
+   "t_end": 498.96
+  },
+  {
+   "char": "因",
+   "segment_index": 35,
+   "t_start": 499.38,
+   "t_end": 499.44
+  },
+  {
+   "char": "緣",
+   "segment_index": 35,
+   "t_start": 499.86,
+   "t_end": 499.92
+  },
+  {
+   "char": "得",
+   "segment_index": 35,
+   "t_start": 500.1,
+   "t_end": 500.16
+  },
+  {
+   "char": "生",
+   "segment_index": 35,
+   "t_start": 500.64,
+   "t_end": 500.7
+  },
+  {
+   "char": "彼",
+   "segment_index": 35,
+   "t_start": 501.0,
+   "t_end": 501.06
+  },
+  {
+   "char": "國",
+   "segment_index": 35,
+   "t_start": 501.42,
+   "t_end": 501.48
+  },
+  {
+   "char": "舍",
+   "segment_index": 36,
+   "t_start": 501.96,
+   "t_end": 502.02
+  },
+  {
+   "char": "利",
+   "segment_index": 36,
+   "t_start": 502.26,
+   "t_end": 502.32
+  },
+  {
+   "char": "弗",
+   "segment_index": 36,
+   "t_start": 502.86,
+   "t_end": 502.92
+  },
+  {
+   "char": "若",
+   "segment_index": 36,
+   "t_start": 503.22,
+   "t_end": 503.28
+  },
+  {
+   "char": "有",
+   "segment_index": 36,
+   "t_start": 503.58,
+   "t_end": 503.64
+  },
+  {
+   "char": "善",
+   "segment_index": 36,
+   "t_start": 504.12,
+   "t_end": 504.18
+  },
+  {
+   "char": "男",
+   "segment_index": 36,
+   "t_start": 504.54,
+   "t_end": 504.6
+  },
+  {
+   "char": "子",
+   "segment_index": 36,
+   "t_start": 504.78,
+   "t_end": 504.84
+  },
+  {
+   "char": "善",
+   "segment_index": 36,
+   "t_start": 505.38,
+   "t_end": 505.44
+  },
+  {
+   "char": "女",
+   "segment_index": 36,
+   "t_start": 505.86,
+   "t_end": 505.92
+  },
+  {
+   "char": "人",
+   "segment_index": 36,
+   "t_start": 506.16,
+   "t_end": 506.22
+  },
+  {
+   "char": "聞",
+   "segment_index": 36,
+   "t_start": 506.58,
+   "t_end": 506.64
+  },
+  {
+   "char": "說",
+   "segment_index": 36,
+   "t_start": 507.0,
+   "t_end": 507.06
+  },
+  {
+   "char": "阿",
+   "segment_index": 36,
+   "t_start": 507.48,
+   "t_end": 507.54
+  },
+  {
+   "char": "彌",
+   "segment_index": 36,
+   "t_start": 507.96,
+   "t_end": 508.02
+  },
+  {
+   "char": "陀",
+   "segment_index": 36,
+   "t_start": 508.32,
+   "t_end": 508.38
+  },
+  {
+   "char": "佛",
+   "segment_index": 36,
+   "t_start": 508.68,
+   "t_end": 508.74
+  },
+  {
+   "char": "執",
+   "segment_index": 36,
+   "t_start": 509.16,
+   "t_end": 509.22
+  },
+  {
+   "char": "持",
+   "segment_index": 36,
+   "t_start": 509.52,
+   "t_end": 509.58
+  },
+  {
+   "char": "名",
+   "segment_index": 36,
+   "t_start": 510.06,
+   "t_end": 510.12
+  },
+  {
+   "char": "號",
+   "segment_index": 36,
+   "t_start": 510.6,
+   "t_end": 510.66
+  },
+  {
+   "char": "若",
+   "segment_index": 36,
+   "t_start": 510.96,
+   "t_end": 511.02
+  },
+  {
+   "char": "一",
+   "segment_index": 36,
+   "t_start": 511.44,
+   "t_end": 511.5
+  },
+  {
+   "char": "日",
+   "segment_index": 36,
+   "t_start": 511.8,
+   "t_end": 511.86
+  },
+  {
+   "char": "若",
+   "segment_index": 36,
+   "t_start": 512.28,
+   "t_end": 512.34
+  },
+  {
+   "char": "二",
+   "segment_index": 36,
+   "t_start": 512.76,
+   "t_end": 512.82
+  },
+  {
+   "char": "日",
+   "segment_index": 36,
+   "t_start": 513.0,
+   "t_end": 513.06
+  },
+  {
+   "char": "若",
+   "segment_index": 36,
+   "t_start": 513.48,
+   "t_end": 513.54
+  },
+  {
+   "char": "三",
+   "segment_index": 36,
+   "t_start": 513.96,
+   "t_end": 514.02
+  },
+  {
+   "char": "日",
+   "segment_index": 36,
+   "t_start": 514.26,
+   "t_end": 514.32
+  },
+  {
+   "char": "若",
+   "segment_index": 36,
+   "t_start": 514.74,
+   "t_end": 514.8
+  },
+  {
+   "char": "四",
+   "segment_index": 36,
+   "t_start": 515.1,
+   "t_end": 515.16
+  },
+  {
+   "char": "日",
+   "segment_index": 36,
+   "t_start": 515.52,
+   "t_end": 515.58
+  },
+  {
+   "char": "若",
+   "segment_index": 36,
+   "t_start": 516.06,
+   "t_end": 516.12
+  },
+  {
+   "char": "五",
+   "segment_index": 36,
+   "t_start": 516.48,
+   "t_end": 516.54
+  },
+  {
+   "char": "日",
+   "segment_index": 36,
+   "t_start": 516.9,
+   "t_end": 516.96
+  },
+  {
+   "char": "若",
+   "segment_index": 36,
+   "t_start": 517.32,
+   "t_end": 517.38
+  },
+  {
+   "char": "六",
+   "segment_index": 36,
+   "t_start": 517.68,
+   "t_end": 517.74
+  },
+  {
+   "char": "日",
+   "segment_index": 36,
+   "t_start": 518.22,
+   "t_end": 518.28
+  },
+  {
+   "char": "若",
+   "segment_index": 36,
+   "t_start": 518.58,
+   "t_end": 518.64
+  },
+  {
+   "char": "七",
+   "segment_index": 36,
+   "t_start": 519.12,
+   "t_end": 519.18
+  },
+  {
+   "char": "日",
+   "segment_index": 36,
+   "t_start": 519.48,
+   "t_end": 519.54
+  },
+  {
+   "char": "一",
+   "segment_index": 36,
+   "t_start": 519.9,
+   "t_end": 519.96
+  },
+  {
+   "char": "心",
+   "segment_index": 36,
+   "t_start": 520.26,
+   "t_end": 520.32
+  },
+  {
+   "char": "不",
+   "segment_index": 36,
+   "t_start": 520.68,
+   "t_end": 520.74
+  },
+  {
+   "char": "亂",
+   "segment_index": 36,
+   "t_start": 521.04,
+   "t_end": 521.1
+  },
+  {
+   "char": "其",
+   "segment_index": 37,
+   "t_start": 521.64,
+   "t_end": 521.7
+  },
+  {
+   "char": "人",
+   "segment_index": 37,
+   "t_start": 521.88,
+   "t_end": 521.94
+  },
+  {
+   "char": "臨",
+   "segment_index": 37,
+   "t_start": 522.48,
+   "t_end": 522.54
+  },
+  {
+   "char": "命",
+   "segment_index": 37,
+   "t_start": 522.78,
+   "t_end": 522.84
+  },
+  {
+   "char": "終",
+   "segment_index": 37,
+   "t_start": 523.2,
+   "t_end": 523.26
+  },
+  {
+   "char": "時",
+   "segment_index": 37,
+   "t_start": 523.44,
+   "t_end": 523.5
+  },
+  {
+   "char": "阿",
+   "segment_index": 37,
+   "t_start": 524.16,
+   "t_end": 524.22
+  },
+  {
+   "char": "彌",
+   "segment_index": 37,
+   "t_start": 524.52,
+   "t_end": 524.58
+  },
+  {
+   "char": "陀",
+   "segment_index": 37,
+   "t_start": 524.88,
+   "t_end": 524.94
+  },
+  {
+   "char": "佛",
+   "segment_index": 37,
+   "t_start": 525.18,
+   "t_end": 525.24
+  },
+  {
+   "char": "與",
+   "segment_index": 37,
+   "t_start": 525.78,
+   "t_end": 525.84
+  },
+  {
+   "char": "諸",
+   "segment_index": 37,
+   "t_start": 526.2,
+   "t_end": 526.26
+  },
+  {
+   "char": "聖",
+   "segment_index": 37,
+   "t_start": 526.44,
+   "t_end": 526.5
+  },
+  {
+   "char": "眾",
+   "segment_index": 37,
+   "t_start": 526.92,
+   "t_end": 526.98
+  },
+  {
+   "char": "現",
+   "segment_index": 37,
+   "t_start": 527.4,
+   "t_end": 527.46
+  },
+  {
+   "char": "在",
+   "segment_index": 37,
+   "t_start": 527.7,
+   "t_end": 527.76
+  },
+  {
+   "char": "其",
+   "segment_index": 37,
+   "t_start": 528.36,
+   "t_end": 528.42
+  },
+  {
+   "char": "前",
+   "segment_index": 37,
+   "t_start": 528.6,
+   "t_end": 528.66
+  },
+  {
+   "char": "是",
+   "segment_index": 38,
+   "t_start": 529.14,
+   "t_end": 529.2
+  },
+  {
+   "char": "人",
+   "segment_index": 38,
+   "t_start": 529.38,
+   "t_end": 529.44
+  },
+  {
+   "char": "終",
+   "segment_index": 38,
+   "t_start": 529.98,
+   "t_end": 530.04
+  },
+  {
+   "char": "時",
+   "segment_index": 38,
+   "t_start": 530.16,
+   "t_end": 530.22
+  },
+  {
+   "char": "心",
+   "segment_index": 38,
+   "t_start": 530.88,
+   "t_end": 530.94
+  },
+  {
+   "char": "不",
+   "segment_index": 38,
+   "t_start": 531.12,
+   "t_end": 531.18
+  },
+  {
+   "char": "顛",
+   "segment_index": 38,
+   "t_start": 531.72,
+   "t_end": 531.78
+  },
+  {
+   "char": "倒",
+   "segment_index": 38,
+   "t_start": 531.9,
+   "t_end": 531.96
+  },
+  {
+   "char": "即",
+   "segment_index": 38,
+   "t_start": 532.56,
+   "t_end": 532.62
+  },
+  {
+   "char": "得",
+   "segment_index": 38,
+   "t_start": 532.86,
+   "t_end": 532.92
+  },
+  {
+   "char": "往",
+   "segment_index": 38,
+   "t_start": 533.28,
+   "t_end": 533.34
+  },
+  {
+   "char": "生",
+   "segment_index": 38,
+   "t_start": 533.52,
+   "t_end": 533.58
+  },
+  {
+   "char": "阿",
+   "segment_index": 38,
+   "t_start": 534.24,
+   "t_end": 534.3
+  },
+  {
+   "char": "彌",
+   "segment_index": 38,
+   "t_start": 534.6,
+   "t_end": 534.66
+  },
+  {
+   "char": "陀",
+   "segment_index": 38,
+   "t_start": 534.96,
+   "t_end": 535.02
+  },
+  {
+   "char": "佛",
+   "segment_index": 38,
+   "t_start": 535.26,
+   "t_end": 535.32
+  },
+  {
+   "char": "極",
+   "segment_index": 38,
+   "t_start": 535.98,
+   "t_end": 536.04
+  },
+  {
+   "char": "樂",
+   "segment_index": 38,
+   "t_start": 536.22,
+   "t_end": 536.28
+  },
+  {
+   "char": "國",
+   "segment_index": 38,
+   "t_start": 536.58,
+   "t_end": 536.64
+  },
+  {
+   "char": "土",
+   "segment_index": 38,
+   "t_start": 536.94,
+   "t_end": 537.0
+  },
+  {
+   "char": "舍",
+   "segment_index": 39,
+   "t_start": 537.48,
+   "t_end": 537.54
+  },
+  {
+   "char": "利",
+   "segment_index": 39,
+   "t_start": 537.78,
+   "t_end": 537.84
+  },
+  {
+   "char": "弗",
+   "segment_index": 39,
+   "t_start": 538.38,
+   "t_end": 538.44
+  },
+  {
+   "char": "我",
+   "segment_index": 39,
+   "t_start": 538.68,
+   "t_end": 538.74
+  },
+  {
+   "char": "見",
+   "segment_index": 39,
+   "t_start": 539.16,
+   "t_end": 539.22
+  },
+  {
+   "char": "是",
+   "segment_index": 39,
+   "t_start": 539.46,
+   "t_end": 539.52
+  },
+  {
+   "char": "利",
+   "segment_index": 39,
+   "t_start": 539.88,
+   "t_end": 539.94
+  },
+  {
+   "char": "故",
+   "segment_index": 39,
+   "t_start": 540.42,
+   "t_end": 540.48
+  },
+  {
+   "char": "說",
+   "segment_index": 39,
+   "t_start": 540.72,
+   "t_end": 540.78
+  },
+  {
+   "char": "此",
+   "segment_index": 39,
+   "t_start": 541.2,
+   "t_end": 541.26
+  },
+  {
+   "char": "言",
+   "segment_index": 39,
+   "t_start": 541.62,
+   "t_end": 541.68
+  },
+  {
+   "char": "若",
+   "segment_index": 39,
+   "t_start": 542.16,
+   "t_end": 542.22
+  },
+  {
+   "char": "有",
+   "segment_index": 39,
+   "t_start": 542.4,
+   "t_end": 542.46
+  },
+  {
+   "char": "眾",
+   "segment_index": 39,
+   "t_start": 542.88,
+   "t_end": 542.94
+  },
+  {
+   "char": "生",
+   "segment_index": 39,
+   "t_start": 543.12,
+   "t_end": 543.18
+  },
+  {
+   "char": "聞",
+   "segment_index": 39,
+   "t_start": 543.66,
+   "t_end": 543.72
+  },
+  {
+   "char": "是",
+   "segment_index": 39,
+   "t_start": 543.96,
+   "t_end": 544.02
+  },
+  {
+   "char": "說",
+   "segment_index": 39,
+   "t_start": 544.44,
+   "t_end": 544.5
+  },
+  {
+   "char": "者",
+   "segment_index": 39,
+   "t_start": 544.86,
+   "t_end": 544.92
+  },
+  {
+   "char": "應",
+   "segment_index": 39,
+   "t_start": 545.52,
+   "t_end": 545.58
+  },
+  {
+   "char": "當",
+   "segment_index": 39,
+   "t_start": 545.76,
+   "t_end": 545.82
+  },
+  {
+   "char": "發",
+   "segment_index": 39,
+   "t_start": 546.3,
+   "t_end": 546.36
+  },
+  {
+   "char": "願",
+   "segment_index": 39,
+   "t_start": 546.54,
+   "t_end": 546.6
+  },
+  {
+   "char": "生",
+   "segment_index": 39,
+   "t_start": 546.96,
+   "t_end": 547.02
+  },
+  {
+   "char": "彼",
+   "segment_index": 39,
+   "t_start": 547.26,
+   "t_end": 547.32
+  },
+  {
+   "char": "國",
+   "segment_index": 39,
+   "t_start": 547.86,
+   "t_end": 547.92
+  },
+  {
+   "char": "土",
+   "segment_index": 39,
+   "t_start": 548.1,
+   "t_end": 548.16
+  },
+  {
+   "char": "舍",
+   "segment_index": 40,
+   "t_start": 548.7,
+   "t_end": 548.76
+  },
+  {
+   "char": "利",
+   "segment_index": 40,
+   "t_start": 548.94,
+   "t_end": 549.0
+  },
+  {
+   "char": "弗",
+   "segment_index": 40,
+   "t_start": 549.54,
+   "t_end": 549.6
+  },
+  {
+   "char": "如",
+   "segment_index": 40,
+   "t_start": 549.9,
+   "t_end": 549.96
+  },
+  {
+   "char": "我",
+   "segment_index": 40,
+   "t_start": 550.26,
+   "t_end": 550.32
+  },
+  {
+   "char": "今",
+   "segment_index": 40,
+   "t_start": 550.8,
+   "t_end": 550.86
+  },
+  {
+   "char": "者",
+   "segment_index": 40,
+   "t_start": 551.1,
+   "t_end": 551.16
+  },
+  {
+   "char": "讚",
+   "segment_index": 40,
+   "t_start": 551.58,
+   "t_end": 551.64
+  },
+  {
+   "char": "歎",
+   "segment_index": 40,
+   "t_start": 551.94,
+   "t_end": 552.0
+  },
+  {
+   "char": "阿",
+   "segment_index": 40,
+   "t_start": 552.42,
+   "t_end": 552.48
+  },
+  {
+   "char": "彌",
+   "segment_index": 40,
+   "t_start": 552.78,
+   "t_end": 552.84
+  },
+  {
+   "char": "陀",
+   "segment_index": 40,
+   "t_start": 553.14,
+   "t_end": 553.2
+  },
+  {
+   "char": "佛",
+   "segment_index": 40,
+   "t_start": 553.5,
+   "t_end": 553.56
+  },
+  {
+   "char": "不",
+   "segment_index": 40,
+   "t_start": 554.04,
+   "t_end": 554.1
+  },
+  {
+   "char": "可",
+   "segment_index": 40,
+   "t_start": 554.4,
+   "t_end": 554.46
+  },
+  {
+   "char": "思",
+   "segment_index": 40,
+   "t_start": 554.76,
+   "t_end": 554.82
+  },
+  {
+   "char": "議",
+   "segment_index": 40,
+   "t_start": 555.12,
+   "t_end": 555.18
+  },
+  {
+   "char": "功",
+   "segment_index": 40,
+   "t_start": 555.78,
+   "t_end": 555.84
+  },
+  {
+   "char": "德",
+   "segment_index": 40,
+   "t_start": 556.02,
+   "t_end": 556.08
+  },
+  {
+   "char": "之",
+   "segment_index": 40,
+   "t_start": 556.5,
+   "t_end": 556.56
+  },
+  {
+   "char": "利",
+   "segment_index": 40,
+   "t_start": 556.74,
+   "t_end": 556.8
+  },
+  {
+   "char": "東",
+   "segment_index": 41,
+   "t_start": 557.4,
+   "t_end": 557.46
+  },
+  {
+   "char": "方",
+   "segment_index": 41,
+   "t_start": 557.64,
+   "t_end": 557.7
+  },
+  {
+   "char": "亦",
+   "segment_index": 41,
+   "t_start": 558.24,
+   "t_end": 558.3
+  },
+  {
+   "char": "有",
+   "segment_index": 41,
+   "t_start": 558.48,
+   "t_end": 558.54
+  },
+  {
+   "char": "阿",
+   "segment_index": 41,
+   "t_start": 558.9,
+   "t_end": 558.96
+  },
+  {
+   "char": "閦",
+   "segment_index": 41,
+   "t_start": 559.44,
+   "t_end": 559.5
+  },
+  {
+   "char": "鞞",
+   "segment_index": 41,
+   "t_start": 559.8,
+   "t_end": 559.86
+  },
+  {
+   "char": "佛",
+   "segment_index": 41,
+   "t_start": 560.16,
+   "t_end": 560.22
+  },
+  {
+   "char": "須",
+   "segment_index": 41,
+   "t_start": 560.64,
+   "t_end": 560.7
+  },
+  {
+   "char": "彌",
+   "segment_index": 41,
+   "t_start": 560.94,
+   "t_end": 561.0
+  },
+  {
+   "char": "相",
+   "segment_index": 41,
+   "t_start": 561.36,
+   "t_end": 561.42
+  },
+  {
+   "char": "佛",
+   "segment_index": 41,
+   "t_start": 561.78,
+   "t_end": 561.84
+  },
+  {
+   "char": "大",
+   "segment_index": 41,
+   "t_start": 562.14,
+   "t_end": 562.2
+  },
+  {
+   "char": "須",
+   "segment_index": 41,
+   "t_start": 562.68,
+   "t_end": 562.74
+  },
+  {
+   "char": "彌",
+   "segment_index": 41,
+   "t_start": 562.98,
+   "t_end": 563.04
+  },
+  {
+   "char": "佛",
+   "segment_index": 41,
+   "t_start": 563.4,
+   "t_end": 563.46
+  },
+  {
+   "char": "須",
+   "segment_index": 41,
+   "t_start": 563.82,
+   "t_end": 563.88
+  },
+  {
+   "char": "彌",
+   "segment_index": 41,
+   "t_start": 564.24,
+   "t_end": 564.3
+  },
+  {
+   "char": "光",
+   "segment_index": 41,
+   "t_start": 564.78,
+   "t_end": 564.84
+  },
+  {
+   "char": "佛",
+   "segment_index": 41,
+   "t_start": 564.96,
+   "t_end": 565.02
+  },
+  {
+   "char": "妙",
+   "segment_index": 41,
+   "t_start": 565.56,
+   "t_end": 565.62
+  },
+  {
+   "char": "音",
+   "segment_index": 41,
+   "t_start": 565.8,
+   "t_end": 565.86
+  },
+  {
+   "char": "佛",
+   "segment_index": 41,
+   "t_start": 566.4,
+   "t_end": 566.46
+  },
+  {
+   "char": "如",
+   "segment_index": 41,
+   "t_start": 566.64,
+   "t_end": 566.7
+  },
+  {
+   "char": "是",
+   "segment_index": 41,
+   "t_start": 567.0,
+   "t_end": 567.06
+  },
+  {
+   "char": "等",
+   "segment_index": 41,
+   "t_start": 567.54,
+   "t_end": 567.6
+  },
+  {
+   "char": "恆",
+   "segment_index": 41,
+   "t_start": 567.96,
+   "t_end": 568.02
+  },
+  {
+   "char": "河",
+   "segment_index": 41,
+   "t_start": 568.26,
+   "t_end": 568.32
+  },
+  {
+   "char": "沙",
+   "segment_index": 41,
+   "t_start": 568.74,
+   "t_end": 568.8
+  },
+  {
+   "char": "數",
+   "segment_index": 41,
+   "t_start": 569.04,
+   "t_end": 569.1
+  },
+  {
+   "char": "諸",
+   "segment_index": 41,
+   "t_start": 569.58,
+   "t_end": 569.64
+  },
+  {
+   "char": "佛",
+   "segment_index": 41,
+   "t_start": 569.88,
+   "t_end": 569.94
+  },
+  {
+   "char": "各",
+   "segment_index": 42,
+   "t_start": 570.42,
+   "t_end": 570.48
+  },
+  {
+   "char": "於",
+   "segment_index": 42,
+   "t_start": 570.78,
+   "t_end": 570.84
+  },
+  {
+   "char": "其",
+   "segment_index": 42,
+   "t_start": 571.26,
+   "t_end": 571.32
+  },
+  {
+   "char": "國",
+   "segment_index": 42,
+   "t_start": 571.62,
+   "t_end": 571.68
+  },
+  {
+   "char": "出",
+   "segment_index": 42,
+   "t_start": 571.92,
+   "t_end": 571.98
+  },
+  {
+   "char": "廣",
+   "segment_index": 42,
+   "t_start": 572.4,
+   "t_end": 572.46
+  },
+  {
+   "char": "長",
+   "segment_index": 42,
+   "t_start": 572.82,
+   "t_end": 572.88
+  },
+  {
+   "char": "舌",
+   "segment_index": 42,
+   "t_start": 573.06,
+   "t_end": 573.12
+  },
+  {
+   "char": "相",
+   "segment_index": 42,
+   "t_start": 573.66,
+   "t_end": 573.72
+  },
+  {
+   "char": "遍",
+   "segment_index": 42,
+   "t_start": 573.96,
+   "t_end": 574.02
+  },
+  {
+   "char": "覆",
+   "segment_index": 42,
+   "t_start": 574.38,
+   "t_end": 574.44
+  },
+  {
+   "char": "三",
+   "segment_index": 42,
+   "t_start": 574.86,
+   "t_end": 574.92
+  },
+  {
+   "char": "千",
+   "segment_index": 42,
+   "t_start": 575.16,
+   "t_end": 575.22
+  },
+  {
+   "char": "大",
+   "segment_index": 42,
+   "t_start": 575.64,
+   "t_end": 575.7
+  },
+  {
+   "char": "千",
+   "segment_index": 42,
+   "t_start": 576.18,
+   "t_end": 576.24
+  },
+  {
+   "char": "世",
+   "segment_index": 42,
+   "t_start": 576.36,
+   "t_end": 576.42
+  },
+  {
+   "char": "界",
+   "segment_index": 42,
+   "t_start": 576.66,
+   "t_end": 576.72
+  },
+  {
+   "char": "說",
+   "segment_index": 42,
+   "t_start": 577.32,
+   "t_end": 577.38
+  },
+  {
+   "char": "誠",
+   "segment_index": 42,
+   "t_start": 577.56,
+   "t_end": 577.62
+  },
+  {
+   "char": "實",
+   "segment_index": 42,
+   "t_start": 578.1,
+   "t_end": 578.16
+  },
+  {
+   "char": "言",
+   "segment_index": 42,
+   "t_start": 578.4,
+   "t_end": 578.46
+  },
+  {
+   "char": "汝",
+   "segment_index": 43,
+   "t_start": 579.0,
+   "t_end": 579.06
+  },
+  {
+   "char": "等",
+   "segment_index": 43,
+   "t_start": 579.24,
+   "t_end": 579.3
+  },
+  {
+   "char": "眾",
+   "segment_index": 43,
+   "t_start": 579.78,
+   "t_end": 579.84
+  },
+  {
+   "char": "生",
+   "segment_index": 43,
+   "t_start": 579.96,
+   "t_end": 580.02
+  },
+  {
+   "char": "當",
+   "segment_index": 43,
+   "t_start": 580.62,
+   "t_end": 580.68
+  },
+  {
+   "char": "信",
+   "segment_index": 43,
+   "t_start": 580.86,
+   "t_end": 580.92
+  },
+  {
+   "char": "是",
+   "segment_index": 43,
+   "t_start": 581.22,
+   "t_end": 581.28
+  },
+  {
+   "char": "稱",
+   "segment_index": 43,
+   "t_start": 581.76,
+   "t_end": 581.82
+  },
+  {
+   "char": "讚",
+   "segment_index": 43,
+   "t_start": 582.06,
+   "t_end": 582.12
+  },
+  {
+   "char": "不",
+   "segment_index": 43,
+   "t_start": 582.6,
+   "t_end": 582.66
+  },
+  {
+   "char": "可",
+   "segment_index": 43,
+   "t_start": 582.9,
+   "t_end": 582.96
+  },
+  {
+   "char": "思",
+   "segment_index": 43,
+   "t_start": 583.38,
+   "t_end": 583.44
+  },
+  {
+   "char": "議",
+   "segment_index": 43,
+   "t_start": 583.74,
+   "t_end": 583.8
+  },
+  {
+   "char": "功",
+   "segment_index": 43,
+   "t_start": 584.28,
+   "t_end": 584.34
+  },
+  {
+   "char": "德",
+   "segment_index": 43,
+   "t_start": 584.64,
+   "t_end": 584.7
+  },
+  {
+   "char": "一",
+   "segment_index": 43,
+   "t_start": 585.12,
+   "t_end": 585.18
+  },
+  {
+   "char": "切",
+   "segment_index": 43,
+   "t_start": 585.42,
+   "t_end": 585.48
+  },
+  {
+   "char": "諸",
+   "segment_index": 43,
+   "t_start": 585.9,
+   "t_end": 585.96
+  },
+  {
+   "char": "佛",
+   "segment_index": 43,
+   "t_start": 586.26,
+   "t_end": 586.32
+  },
+  {
+   "char": "所",
+   "segment_index": 43,
+   "t_start": 586.56,
+   "t_end": 586.62
+  },
+  {
+   "char": "護",
+   "segment_index": 43,
+   "t_start": 587.22,
+   "t_end": 587.28
+  },
+  {
+   "char": "念",
+   "segment_index": 43,
+   "t_start": 587.52,
+   "t_end": 587.58
+  },
+  {
+   "char": "經",
+   "segment_index": 43,
+   "t_start": 587.82,
+   "t_end": 587.88
+  },
+  {
+   "char": "舍",
+   "segment_index": 44,
+   "t_start": 588.42,
+   "t_end": 588.48
+  },
+  {
+   "char": "利",
+   "segment_index": 44,
+   "t_start": 588.66,
+   "t_end": 588.72
+  },
+  {
+   "char": "弗",
+   "segment_index": 44,
+   "t_start": 589.2,
+   "t_end": 589.26
+  },
+  {
+   "char": "南",
+   "segment_index": 44,
+   "t_start": 589.56,
+   "t_end": 589.62
+  },
+  {
+   "char": "方",
+   "segment_index": 44,
+   "t_start": 589.92,
+   "t_end": 589.98
+  },
+  {
+   "char": "世",
+   "segment_index": 44,
+   "t_start": 590.34,
+   "t_end": 590.4
+  },
+  {
+   "char": "界",
+   "segment_index": 44,
+   "t_start": 590.58,
+   "t_end": 590.64
+  },
+  {
+   "char": "有",
+   "segment_index": 44,
+   "t_start": 591.3,
+   "t_end": 591.36
+  },
+  {
+   "char": "日",
+   "segment_index": 44,
+   "t_start": 591.6,
+   "t_end": 591.66
+  },
+  {
+   "char": "月",
+   "segment_index": 44,
+   "t_start": 592.14,
+   "t_end": 592.2
+  },
+  {
+   "char": "燈",
+   "segment_index": 44,
+   "t_start": 592.5,
+   "t_end": 592.56
+  },
+  {
+   "char": "佛",
+   "segment_index": 44,
+   "t_start": 592.74,
+   "t_end": 592.8
+  },
+  {
+   "char": "名",
+   "segment_index": 44,
+   "t_start": 593.28,
+   "t_end": 593.34
+  },
+  {
+   "char": "聞",
+   "segment_index": 44,
+   "t_start": 593.64,
+   "t_end": 593.7
+  },
+  {
+   "char": "光",
+   "segment_index": 44,
+   "t_start": 594.12,
+   "t_end": 594.18
+  },
+  {
+   "char": "佛",
+   "segment_index": 44,
+   "t_start": 594.36,
+   "t_end": 594.42
+  },
+  {
+   "char": "大",
+   "segment_index": 44,
+   "t_start": 594.9,
+   "t_end": 594.96
+  },
+  {
+   "char": "焰",
+   "segment_index": 44,
+   "t_start": 595.26,
+   "t_end": 595.32
+  },
+  {
+   "char": "肩",
+   "segment_index": 44,
+   "t_start": 595.56,
+   "t_end": 595.62
+  },
+  {
+   "char": "佛",
+   "segment_index": 44,
+   "t_start": 596.1,
+   "t_end": 596.16
+  },
+  {
+   "char": "須",
+   "segment_index": 44,
+   "t_start": 596.4,
+   "t_end": 596.46
+  },
+  {
+   "char": "彌",
+   "segment_index": 44,
+   "t_start": 596.94,
+   "t_end": 597.0
+  },
+  {
+   "char": "燈",
+   "segment_index": 44,
+   "t_start": 597.36,
+   "t_end": 597.42
+  },
+  {
+   "char": "佛",
+   "segment_index": 44,
+   "t_start": 597.72,
+   "t_end": 597.78
+  },
+  {
+   "char": "無",
+   "segment_index": 44,
+   "t_start": 598.26,
+   "t_end": 598.32
+  },
+  {
+   "char": "量",
+   "segment_index": 44,
+   "t_start": 598.5,
+   "t_end": 598.56
+  },
+  {
+   "char": "精",
+   "segment_index": 44,
+   "t_start": 599.04,
+   "t_end": 599.1
+  },
+  {
+   "char": "進",
+   "segment_index": 44,
+   "t_start": 599.34,
+   "t_end": 599.4
+  },
+  {
+   "char": "佛",
+   "segment_index": 44,
+   "t_start": 599.82,
+   "t_end": 599.88
+  },
+  {
+   "char": "如",
+   "segment_index": 44,
+   "t_start": 600.12,
+   "t_end": 600.18
+  },
+  {
+   "char": "是",
+   "segment_index": 44,
+   "t_start": 600.48,
+   "t_end": 600.54
+  },
+  {
+   "char": "等",
+   "segment_index": 44,
+   "t_start": 600.96,
+   "t_end": 601.02
+  },
+  {
+   "char": "恆",
+   "segment_index": 44,
+   "t_start": 601.44,
+   "t_end": 601.5
+  },
+  {
+   "char": "河",
+   "segment_index": 44,
+   "t_start": 601.8,
+   "t_end": 601.86
+  },
+  {
+   "char": "沙",
+   "segment_index": 44,
+   "t_start": 602.16,
+   "t_end": 602.22
+  },
+  {
+   "char": "數",
+   "segment_index": 44,
+   "t_start": 602.52,
+   "t_end": 602.58
+  },
+  {
+   "char": "諸",
+   "segment_index": 44,
+   "t_start": 603.06,
+   "t_end": 603.12
+  },
+  {
+   "char": "佛",
+   "segment_index": 44,
+   "t_start": 603.36,
+   "t_end": 603.42
+  },
+  {
+   "char": "各",
+   "segment_index": 45,
+   "t_start": 603.84,
+   "t_end": 603.9
+  },
+  {
+   "char": "於",
+   "segment_index": 45,
+   "t_start": 604.26,
+   "t_end": 604.32
+  },
+  {
+   "char": "其",
+   "segment_index": 45,
+   "t_start": 604.74,
+   "t_end": 604.8
+  },
+  {
+   "char": "國",
+   "segment_index": 45,
+   "t_start": 605.04,
+   "t_end": 605.1
+  },
+  {
+   "char": "出",
+   "segment_index": 45,
+   "t_start": 605.4,
+   "t_end": 605.46
+  },
+  {
+   "char": "廣",
+   "segment_index": 45,
+   "t_start": 605.94,
+   "t_end": 606.0
+  },
+  {
+   "char": "長",
+   "segment_index": 45,
+   "t_start": 606.18,
+   "t_end": 606.24
+  },
+  {
+   "char": "舌",
+   "segment_index": 45,
+   "t_start": 606.6,
+   "t_end": 606.66
+  },
+  {
+   "char": "相",
+   "segment_index": 45,
+   "t_start": 607.02,
+   "t_end": 607.08
+  },
+  {
+   "char": "遍",
+   "segment_index": 45,
+   "t_start": 607.5,
+   "t_end": 607.56
+  },
+  {
+   "char": "覆",
+   "segment_index": 45,
+   "t_start": 607.92,
+   "t_end": 607.98
+  },
+  {
+   "char": "三",
+   "segment_index": 45,
+   "t_start": 608.4,
+   "t_end": 608.46
+  },
+  {
+   "char": "千",
+   "segment_index": 45,
+   "t_start": 608.64,
+   "t_end": 608.7
+  },
+  {
+   "char": "大",
+   "segment_index": 45,
+   "t_start": 609.18,
+   "t_end": 609.24
+  },
+  {
+   "char": "千",
+   "segment_index": 45,
+   "t_start": 609.42,
+   "t_end": 609.48
+  },
+  {
+   "char": "世",
+   "segment_index": 45,
+   "t_start": 609.78,
+   "t_end": 609.84
+  },
+  {
+   "char": "界",
+   "segment_index": 45,
+   "t_start": 610.14,
+   "t_end": 610.2
+  },
+  {
+   "char": "說",
+   "segment_index": 45,
+   "t_start": 610.8,
+   "t_end": 610.86
+  },
+  {
+   "char": "誠",
+   "segment_index": 45,
+   "t_start": 611.04,
+   "t_end": 611.1
+  },
+  {
+   "char": "實",
+   "segment_index": 45,
+   "t_start": 611.52,
+   "t_end": 611.58
+  },
+  {
+   "char": "言",
+   "segment_index": 45,
+   "t_start": 611.82,
+   "t_end": 611.88
+  },
+  {
+   "char": "汝",
+   "segment_index": 46,
+   "t_start": 612.48,
+   "t_end": 612.54
+  },
+  {
+   "char": "等",
+   "segment_index": 46,
+   "t_start": 612.72,
+   "t_end": 612.78
+  },
+  {
+   "char": "眾",
+   "segment_index": 46,
+   "t_start": 613.26,
+   "t_end": 613.32
+  },
+  {
+   "char": "生",
+   "segment_index": 46,
+   "t_start": 613.44,
+   "t_end": 613.5
+  },
+  {
+   "char": "當",
+   "segment_index": 46,
+   "t_start": 614.04,
+   "t_end": 614.1
+  },
+  {
+   "char": "信",
+   "segment_index": 46,
+   "t_start": 614.46,
+   "t_end": 614.52
+  },
+  {
+   "char": "是",
+   "segment_index": 46,
+   "t_start": 614.64,
+   "t_end": 614.7
+  },
+  {
+   "char": "稱",
+   "segment_index": 46,
+   "t_start": 615.24,
+   "t_end": 615.3
+  },
+  {
+   "char": "讚",
+   "segment_index": 46,
+   "t_start": 615.54,
+   "t_end": 615.6
+  },
+  {
+   "char": "不",
+   "segment_index": 46,
+   "t_start": 616.08,
+   "t_end": 616.14
+  },
+  {
+   "char": "可",
+   "segment_index": 46,
+   "t_start": 616.38,
+   "t_end": 616.44
+  },
+  {
+   "char": "思",
+   "segment_index": 46,
+   "t_start": 616.86,
+   "t_end": 616.92
+  },
+  {
+   "char": "議",
+   "segment_index": 46,
+   "t_start": 617.28,
+   "t_end": 617.34
+  },
+  {
+   "char": "功",
+   "segment_index": 46,
+   "t_start": 617.82,
+   "t_end": 617.88
+  },
+  {
+   "char": "德",
+   "segment_index": 46,
+   "t_start": 618.0,
+   "t_end": 618.06
+  },
+  {
+   "char": "一",
+   "segment_index": 46,
+   "t_start": 618.54,
+   "t_end": 618.6
+  },
+  {
+   "char": "切",
+   "segment_index": 46,
+   "t_start": 618.72,
+   "t_end": 618.78
+  },
+  {
+   "char": "諸",
+   "segment_index": 46,
+   "t_start": 619.44,
+   "t_end": 619.5
+  },
+  {
+   "char": "佛",
+   "segment_index": 46,
+   "t_start": 619.62,
+   "t_end": 619.68
+  },
+  {
+   "char": "所",
+   "segment_index": 46,
+   "t_start": 620.16,
+   "t_end": 620.22
+  },
+  {
+   "char": "護",
+   "segment_index": 46,
+   "t_start": 620.7,
+   "t_end": 620.76
+  },
+  {
+   "char": "念",
+   "segment_index": 46,
+   "t_start": 620.88,
+   "t_end": 620.94
+  },
+  {
+   "char": "經",
+   "segment_index": 46,
+   "t_start": 621.42,
+   "t_end": 621.48
+  },
+  {
+   "char": "舍",
+   "segment_index": 47,
+   "t_start": 621.84,
+   "t_end": 621.9
+  },
+  {
+   "char": "利",
+   "segment_index": 47,
+   "t_start": 622.14,
+   "t_end": 622.2
+  },
+  {
+   "char": "弗",
+   "segment_index": 47,
+   "t_start": 622.68,
+   "t_end": 622.74
+  },
+  {
+   "char": "西",
+   "segment_index": 47,
+   "t_start": 623.1,
+   "t_end": 623.16
+  },
+  {
+   "char": "方",
+   "segment_index": 47,
+   "t_start": 623.34,
+   "t_end": 623.4
+  },
+  {
+   "char": "世",
+   "segment_index": 47,
+   "t_start": 623.82,
+   "t_end": 623.88
+  },
+  {
+   "char": "界",
+   "segment_index": 47,
+   "t_start": 624.06,
+   "t_end": 624.12
+  },
+  {
+   "char": "有",
+   "segment_index": 47,
+   "t_start": 624.72,
+   "t_end": 624.78
+  },
+  {
+   "char": "無",
+   "segment_index": 47,
+   "t_start": 625.2,
+   "t_end": 625.26
+  },
+  {
+   "char": "量",
+   "segment_index": 47,
+   "t_start": 625.38,
+   "t_end": 625.44
+  },
+  {
+   "char": "壽",
+   "segment_index": 47,
+   "t_start": 625.92,
+   "t_end": 625.98
+  },
+  {
+   "char": "佛",
+   "segment_index": 47,
+   "t_start": 626.16,
+   "t_end": 626.22
+  },
+  {
+   "char": "無",
+   "segment_index": 47,
+   "t_start": 626.82,
+   "t_end": 626.88
+  },
+  {
+   "char": "量",
+   "segment_index": 47,
+   "t_start": 627.0,
+   "t_end": 627.06
+  },
+  {
+   "char": "相",
+   "segment_index": 47,
+   "t_start": 627.54,
+   "t_end": 627.6
+  },
+  {
+   "char": "佛",
+   "segment_index": 47,
+   "t_start": 627.84,
+   "t_end": 627.9
+  },
+  {
+   "char": "無",
+   "segment_index": 47,
+   "t_start": 628.44,
+   "t_end": 628.5
+  },
+  {
+   "char": "量",
+   "segment_index": 47,
+   "t_start": 628.62,
+   "t_end": 628.68
+  },
+  {
+   "char": "幢",
+   "segment_index": 47,
+   "t_start": 629.22,
+   "t_end": 629.28
+  },
+  {
+   "char": "佛",
+   "segment_index": 47,
+   "t_start": 629.46,
+   "t_end": 629.52
+  },
+  {
+   "char": "大",
+   "segment_index": 47,
+   "t_start": 630.06,
+   "t_end": 630.12
+  },
+  {
+   "char": "光",
+   "segment_index": 47,
+   "t_start": 630.42,
+   "t_end": 630.48
+  },
+  {
+   "char": "佛",
+   "segment_index": 47,
+   "t_start": 630.78,
+   "t_end": 630.84
+  },
+  {
+   "char": "大",
+   "segment_index": 47,
+   "t_start": 631.26,
+   "t_end": 631.32
+  },
+  {
+   "char": "明",
+   "segment_index": 47,
+   "t_start": 631.5,
+   "t_end": 631.56
+  },
+  {
+   "char": "佛",
+   "segment_index": 47,
+   "t_start": 632.04,
+   "t_end": 632.1
+  },
+  {
+   "char": "寶",
+   "segment_index": 47,
+   "t_start": 632.34,
+   "t_end": 632.4
+  },
+  {
+   "char": "相",
+   "segment_index": 47,
+   "t_start": 632.7,
+   "t_end": 632.76
+  },
+  {
+   "char": "佛",
+   "segment_index": 47,
+   "t_start": 633.24,
+   "t_end": 633.3
+  },
+  {
+   "char": "淨",
+   "segment_index": 47,
+   "t_start": 633.66,
+   "t_end": 633.72
+  },
+  {
+   "char": "光",
+   "segment_index": 47,
+   "t_start": 634.14,
+   "t_end": 634.2
+  },
+  {
+   "char": "佛",
+   "segment_index": 47,
+   "t_start": 634.32,
+   "t_end": 634.38
+  },
+  {
+   "char": "如",
+   "segment_index": 47,
+   "t_start": 634.86,
+   "t_end": 634.92
+  },
+  {
+   "char": "是",
+   "segment_index": 47,
+   "t_start": 635.1,
+   "t_end": 635.16
+  },
+  {
+   "char": "等",
+   "segment_index": 47,
+   "t_start": 635.58,
+   "t_end": 635.64
+  },
+  {
+   "char": "恆",
+   "segment_index": 47,
+   "t_start": 636.12,
+   "t_end": 636.18
+  },
+  {
+   "char": "河",
+   "segment_index": 47,
+   "t_start": 636.42,
+   "t_end": 636.48
+  },
+  {
+   "char": "沙",
+   "segment_index": 47,
+   "t_start": 636.9,
+   "t_end": 636.96
+  },
+  {
+   "char": "數",
+   "segment_index": 47,
+   "t_start": 637.2,
+   "t_end": 637.26
+  },
+  {
+   "char": "諸",
+   "segment_index": 47,
+   "t_start": 637.68,
+   "t_end": 637.74
+  },
+  {
+   "char": "佛",
+   "segment_index": 47,
+   "t_start": 638.16,
+   "t_end": 638.22
+  },
+  {
+   "char": "各",
+   "segment_index": 48,
+   "t_start": 638.52,
+   "t_end": 638.58
+  },
+  {
+   "char": "於",
+   "segment_index": 48,
+   "t_start": 638.94,
+   "t_end": 639.0
+  },
+  {
+   "char": "其",
+   "segment_index": 48,
+   "t_start": 639.42,
+   "t_end": 639.48
+  },
+  {
+   "char": "國",
+   "segment_index": 48,
+   "t_start": 639.78,
+   "t_end": 639.84
+  },
+  {
+   "char": "出",
+   "segment_index": 48,
+   "t_start": 640.08,
+   "t_end": 640.14
+  },
+  {
+   "char": "廣",
+   "segment_index": 48,
+   "t_start": 640.62,
+   "t_end": 640.68
+  },
+  {
+   "char": "長",
+   "segment_index": 48,
+   "t_start": 640.92,
+   "t_end": 640.98
+  },
+  {
+   "char": "舌",
+   "segment_index": 48,
+   "t_start": 641.28,
+   "t_end": 641.34
+  },
+  {
+   "char": "相",
+   "segment_index": 48,
+   "t_start": 641.7,
+   "t_end": 641.76
+  },
+  {
+   "char": "遍",
+   "segment_index": 48,
+   "t_start": 642.12,
+   "t_end": 642.18
+  },
+  {
+   "char": "覆",
+   "segment_index": 48,
+   "t_start": 642.54,
+   "t_end": 642.6
+  },
+  {
+   "char": "三",
+   "segment_index": 48,
+   "t_start": 643.08,
+   "t_end": 643.14
+  },
+  {
+   "char": "千",
+   "segment_index": 48,
+   "t_start": 643.26,
+   "t_end": 643.32
+  },
+  {
+   "char": "大",
+   "segment_index": 48,
+   "t_start": 643.92,
+   "t_end": 643.98
+  },
+  {
+   "char": "千",
+   "segment_index": 48,
+   "t_start": 644.1,
+   "t_end": 644.16
+  },
+  {
+   "char": "世",
+   "segment_index": 48,
+   "t_start": 644.52,
+   "t_end": 644.58
+  },
+  {
+   "char": "界",
+   "segment_index": 48,
+   "t_start": 644.82,
+   "t_end": 644.88
+  },
+  {
+   "char": "說",
+   "segment_index": 48,
+   "t_start": 645.48,
+   "t_end": 645.54
+  },
+  {
+   "char": "誠",
+   "segment_index": 48,
+   "t_start": 645.72,
+   "t_end": 645.78
+  },
+  {
+   "char": "實",
+   "segment_index": 48,
+   "t_start": 646.2,
+   "t_end": 646.26
+  },
+  {
+   "char": "言",
+   "segment_index": 48,
+   "t_start": 646.56,
+   "t_end": 646.62
+  },
+  {
+   "char": "汝",
+   "segment_index": 49,
+   "t_start": 647.22,
+   "t_end": 647.28
+  },
+  {
+   "char": "等",
+   "segment_index": 49,
+   "t_start": 647.46,
+   "t_end": 647.52
+  },
+  {
+   "char": "眾",
+   "segment_index": 49,
+   "t_start": 647.94,
+   "t_end": 648.0
+  },
+  {
+   "char": "生",
+   "segment_index": 49,
+   "t_start": 648.18,
+   "t_end": 648.24
+  },
+  {
+   "char": "當",
+   "segment_index": 49,
+   "t_start": 648.78,
+   "t_end": 648.84
+  },
+  {
+   "char": "信",
+   "segment_index": 49,
+   "t_start": 649.08,
+   "t_end": 649.14
+  },
+  {
+   "char": "是",
+   "segment_index": 49,
+   "t_start": 649.38,
+   "t_end": 649.44
+  },
+  {
+   "char": "稱",
+   "segment_index": 49,
+   "t_start": 649.98,
+   "t_end": 650.04
+  },
+  {
+   "char": "讚",
+   "segment_index": 49,
+   "t_start": 650.28,
+   "t_end": 650.34
+  },
+  {
+   "char": "不",
+   "segment_index": 49,
+   "t_start": 650.76,
+   "t_end": 650.82
+  },
+  {
+   "char": "可",
+   "segment_index": 49,
+   "t_start": 651.06,
+   "t_end": 651.12
+  },
+  {
+   "char": "思",
+   "segment_index": 49,
+   "t_start": 651.48,
+   "t_end": 651.54
+  },
+  {
+   "char": "議",
+   "segment_index": 49,
+   "t_start": 652.02,
+   "t_end": 652.08
+  },
+  {
+   "char": "功",
+   "segment_index": 49,
+   "t_start": 652.5,
+   "t_end": 652.56
+  },
+  {
+   "char": "德",
+   "segment_index": 49,
+   "t_start": 652.8,
+   "t_end": 652.86
+  },
+  {
+   "char": "一",
+   "segment_index": 49,
+   "t_start": 653.28,
+   "t_end": 653.34
+  },
+  {
+   "char": "切",
+   "segment_index": 49,
+   "t_start": 653.46,
+   "t_end": 653.52
+  },
+  {
+   "char": "諸",
+   "segment_index": 49,
+   "t_start": 654.12,
+   "t_end": 654.18
+  },
+  {
+   "char": "佛",
+   "segment_index": 49,
+   "t_start": 654.36,
+   "t_end": 654.42
+  },
+  {
+   "char": "所",
+   "segment_index": 49,
+   "t_start": 654.84,
+   "t_end": 654.9
+  },
+  {
+   "char": "護",
+   "segment_index": 49,
+   "t_start": 655.26,
+   "t_end": 655.32
+  },
+  {
+   "char": "念",
+   "segment_index": 49,
+   "t_start": 655.62,
+   "t_end": 655.68
+  },
+  {
+   "char": "經",
+   "segment_index": 49,
+   "t_start": 656.1,
+   "t_end": 656.16
+  },
+  {
+   "char": "舍",
+   "segment_index": 50,
+   "t_start": 656.46,
+   "t_end": 656.52
+  },
+  {
+   "char": "利",
+   "segment_index": 50,
+   "t_start": 656.76,
+   "t_end": 656.82
+  },
+  {
+   "char": "弗",
+   "segment_index": 50,
+   "t_start": 657.3,
+   "t_end": 657.36
+  },
+  {
+   "char": "北",
+   "segment_index": 50,
+   "t_start": 657.72,
+   "t_end": 657.78
+  },
+  {
+   "char": "方",
+   "segment_index": 50,
+   "t_start": 657.96,
+   "t_end": 658.02
+  },
+  {
+   "char": "世",
+   "segment_index": 50,
+   "t_start": 658.44,
+   "t_end": 658.5
+  },
+  {
+   "char": "界",
+   "segment_index": 50,
+   "t_start": 658.68,
+   "t_end": 658.74
+  },
+  {
+   "char": "有",
+   "segment_index": 50,
+   "t_start": 659.46,
+   "t_end": 659.52
+  },
+  {
+   "char": "焰",
+   "segment_index": 50,
+   "t_start": 659.76,
+   "t_end": 659.82
+  },
+  {
+   "char": "肩",
+   "segment_index": 50,
+   "t_start": 660.0,
+   "t_end": 660.06
+  },
+  {
+   "char": "佛",
+   "segment_index": 50,
+   "t_start": 660.54,
+   "t_end": 660.6
+  },
+  {
+   "char": "最",
+   "segment_index": 50,
+   "t_start": 660.9,
+   "t_end": 660.96
+  },
+  {
+   "char": "勝",
+   "segment_index": 50,
+   "t_start": 661.2,
+   "t_end": 661.26
+  },
+  {
+   "char": "音",
+   "segment_index": 50,
+   "t_start": 661.8,
+   "t_end": 661.86
+  },
+  {
+   "char": "佛",
+   "segment_index": 50,
+   "t_start": 662.28,
+   "t_end": 662.34
+  },
+  {
+   "char": "難",
+   "segment_index": 50,
+   "t_start": 662.58,
+   "t_end": 662.64
+  },
+  {
+   "char": "沮",
+   "segment_index": 50,
+   "t_start": 663.06,
+   "t_end": 663.12
+  },
+  {
+   "char": "佛",
+   "segment_index": 50,
+   "t_start": 663.36,
+   "t_end": 663.42
+  },
+  {
+   "char": "日",
+   "segment_index": 50,
+   "t_start": 663.84,
+   "t_end": 663.9
+  },
+  {
+   "char": "生",
+   "segment_index": 50,
+   "t_start": 664.14,
+   "t_end": 664.2
+  },
+  {
+   "char": "佛",
+   "segment_index": 50,
+   "t_start": 664.62,
+   "t_end": 664.68
+  },
+  {
+   "char": "網",
+   "segment_index": 50,
+   "t_start": 665.1,
+   "t_end": 665.16
+  },
+  {
+   "char": "明",
+   "segment_index": 50,
+   "t_start": 665.46,
+   "t_end": 665.52
+  },
+  {
+   "char": "佛",
+   "segment_index": 50,
+   "t_start": 665.94,
+   "t_end": 666.0
+  },
+  {
+   "char": "如",
+   "segment_index": 50,
+   "t_start": 666.24,
+   "t_end": 666.3
+  },
+  {
+   "char": "是",
+   "segment_index": 50,
+   "t_start": 666.6,
+   "t_end": 666.66
+  },
+  {
+   "char": "等",
+   "segment_index": 50,
+   "t_start": 667.02,
+   "t_end": 667.08
+  },
+  {
+   "char": "恆",
+   "segment_index": 50,
+   "t_start": 667.56,
+   "t_end": 667.62
+  },
+  {
+   "char": "河",
+   "segment_index": 50,
+   "t_start": 667.86,
+   "t_end": 667.92
+  },
+  {
+   "char": "沙",
+   "segment_index": 50,
+   "t_start": 668.28,
+   "t_end": 668.34
+  },
+  {
+   "char": "數",
+   "segment_index": 50,
+   "t_start": 668.64,
+   "t_end": 668.7
+  },
+  {
+   "char": "諸",
+   "segment_index": 50,
+   "t_start": 669.12,
+   "t_end": 669.18
+  },
+  {
+   "char": "佛",
+   "segment_index": 50,
+   "t_start": 669.54,
+   "t_end": 669.6
+  },
+  {
+   "char": "各",
+   "segment_index": 51,
+   "t_start": 669.96,
+   "t_end": 670.02
+  },
+  {
+   "char": "於",
+   "segment_index": 51,
+   "t_start": 670.32,
+   "t_end": 670.38
+  },
+  {
+   "char": "其",
+   "segment_index": 51,
+   "t_start": 670.8,
+   "t_end": 670.86
+  },
+  {
+   "char": "國",
+   "segment_index": 51,
+   "t_start": 671.22,
+   "t_end": 671.28
+  },
+  {
+   "char": "出",
+   "segment_index": 51,
+   "t_start": 671.46,
+   "t_end": 671.52
+  },
+  {
+   "char": "廣",
+   "segment_index": 51,
+   "t_start": 672.06,
+   "t_end": 672.12
+  },
+  {
+   "char": "長",
+   "segment_index": 51,
+   "t_start": 672.3,
+   "t_end": 672.36
+  },
+  {
+   "char": "舌",
+   "segment_index": 51,
+   "t_start": 672.72,
+   "t_end": 672.78
+  },
+  {
+   "char": "相",
+   "segment_index": 51,
+   "t_start": 673.08,
+   "t_end": 673.14
+  },
+  {
+   "char": "遍",
+   "segment_index": 51,
+   "t_start": 673.5,
+   "t_end": 673.56
+  },
+  {
+   "char": "覆",
+   "segment_index": 51,
+   "t_start": 674.04,
+   "t_end": 674.1
+  },
+  {
+   "char": "三",
+   "segment_index": 51,
+   "t_start": 674.52,
+   "t_end": 674.58
+  },
+  {
+   "char": "千",
+   "segment_index": 51,
+   "t_start": 674.7,
+   "t_end": 674.76
+  },
+  {
+   "char": "大",
+   "segment_index": 51,
+   "t_start": 675.36,
+   "t_end": 675.42
+  },
+  {
+   "char": "千",
+   "segment_index": 51,
+   "t_start": 675.54,
+   "t_end": 675.6
+  },
+  {
+   "char": "世",
+   "segment_index": 51,
+   "t_start": 675.96,
+   "t_end": 676.02
+  },
+  {
+   "char": "界",
+   "segment_index": 51,
+   "t_start": 676.26,
+   "t_end": 676.32
+  },
+  {
+   "char": "說",
+   "segment_index": 51,
+   "t_start": 676.92,
+   "t_end": 676.98
+  },
+  {
+   "char": "誠",
+   "segment_index": 51,
+   "t_start": 677.22,
+   "t_end": 677.28
+  },
+  {
+   "char": "實",
+   "segment_index": 51,
+   "t_start": 677.58,
+   "t_end": 677.64
+  },
+  {
+   "char": "言",
+   "segment_index": 51,
+   "t_start": 678.0,
+   "t_end": 678.06
+  },
+  {
+   "char": "汝",
+   "segment_index": 52,
+   "t_start": 678.66,
+   "t_end": 678.72
+  },
+  {
+   "char": "等",
+   "segment_index": 52,
+   "t_start": 678.84,
+   "t_end": 678.9
+  },
+  {
+   "char": "眾",
+   "segment_index": 52,
+   "t_start": 679.38,
+   "t_end": 679.44
+  },
+  {
+   "char": "生",
+   "segment_index": 52,
+   "t_start": 679.56,
+   "t_end": 679.62
+  },
+  {
+   "char": "當",
+   "segment_index": 52,
+   "t_start": 680.22,
+   "t_end": 680.28
+  },
+  {
+   "char": "信",
+   "segment_index": 52,
+   "t_start": 680.58,
+   "t_end": 680.64
+  },
+  {
+   "char": "是",
+   "segment_index": 52,
+   "t_start": 680.82,
+   "t_end": 680.88
+  },
+  {
+   "char": "稱",
+   "segment_index": 52,
+   "t_start": 681.36,
+   "t_end": 681.42
+  },
+  {
+   "char": "讚",
+   "segment_index": 52,
+   "t_start": 681.66,
+   "t_end": 681.72
+  },
+  {
+   "char": "不",
+   "segment_index": 52,
+   "t_start": 682.2,
+   "t_end": 682.26
+  },
+  {
+   "char": "可",
+   "segment_index": 52,
+   "t_start": 682.5,
+   "t_end": 682.56
+  },
+  {
+   "char": "思",
+   "segment_index": 52,
+   "t_start": 682.98,
+   "t_end": 683.04
+  },
+  {
+   "char": "議",
+   "segment_index": 52,
+   "t_start": 683.28,
+   "t_end": 683.34
+  },
+  {
+   "char": "功",
+   "segment_index": 52,
+   "t_start": 683.88,
+   "t_end": 683.94
+  },
+  {
+   "char": "德",
+   "segment_index": 52,
+   "t_start": 684.12,
+   "t_end": 684.18
+  },
+  {
+   "char": "一",
+   "segment_index": 52,
+   "t_start": 684.72,
+   "t_end": 684.78
+  },
+  {
+   "char": "切",
+   "segment_index": 52,
+   "t_start": 684.9,
+   "t_end": 684.96
+  },
+  {
+   "char": "諸",
+   "segment_index": 52,
+   "t_start": 685.5,
+   "t_end": 685.56
+  },
+  {
+   "char": "佛",
+   "segment_index": 52,
+   "t_start": 685.8,
+   "t_end": 685.86
+  },
+  {
+   "char": "所",
+   "segment_index": 52,
+   "t_start": 686.28,
+   "t_end": 686.34
+  },
+  {
+   "char": "護",
+   "segment_index": 52,
+   "t_start": 686.7,
+   "t_end": 686.76
+  },
+  {
+   "char": "念",
+   "segment_index": 52,
+   "t_start": 687.12,
+   "t_end": 687.18
+  },
+  {
+   "char": "經",
+   "segment_index": 52,
+   "t_start": 687.36,
+   "t_end": 687.42
+  },
+  {
+   "char": "舍",
+   "segment_index": 53,
+   "t_start": 688.02,
+   "t_end": 688.08
+  },
+  {
+   "char": "利",
+   "segment_index": 53,
+   "t_start": 688.2,
+   "t_end": 688.26
+  },
+  {
+   "char": "弗",
+   "segment_index": 53,
+   "t_start": 688.86,
+   "t_end": 688.92
+  },
+  {
+   "char": "下",
+   "segment_index": 53,
+   "t_start": 688.98,
+   "t_end": 689.04
+  },
+  {
+   "char": "方",
+   "segment_index": 53,
+   "t_start": 689.64,
+   "t_end": 689.7
+  },
+  {
+   "char": "世",
+   "segment_index": 53,
+   "t_start": 689.82,
+   "t_end": 689.88
+  },
+  {
+   "char": "界",
+   "segment_index": 53,
+   "t_start": 690.18,
+   "t_end": 690.24
+  },
+  {
+   "char": "有",
+   "segment_index": 53,
+   "t_start": 690.84,
+   "t_end": 690.9
+  },
+  {
+   "char": "師",
+   "segment_index": 53,
+   "t_start": 691.08,
+   "t_end": 691.14
+  },
+  {
+   "char": "子",
+   "segment_index": 53,
+   "t_start": 691.38,
+   "t_end": 691.44
+  },
+  {
+   "char": "佛",
+   "segment_index": 53,
+   "t_start": 692.1,
+   "t_end": 692.16
+  },
+  {
+   "char": "名",
+   "segment_index": 53,
+   "t_start": 692.46,
+   "t_end": 692.52
+  },
+  {
+   "char": "聞",
+   "segment_index": 53,
+   "t_start": 692.82,
+   "t_end": 692.88
+  },
+  {
+   "char": "佛",
+   "segment_index": 53,
+   "t_start": 693.3,
+   "t_end": 693.36
+  },
+  {
+   "char": "名",
+   "segment_index": 53,
+   "t_start": 693.72,
+   "t_end": 693.78
+  },
+  {
+   "char": "光",
+   "segment_index": 53,
+   "t_start": 694.14,
+   "t_end": 694.2
+  },
+  {
+   "char": "佛",
+   "segment_index": 53,
+   "t_start": 694.38,
+   "t_end": 694.44
+  },
+  {
+   "char": "達",
+   "segment_index": 53,
+   "t_start": 694.92,
+   "t_end": 694.98
+  },
+  {
+   "char": "摩",
+   "segment_index": 53,
+   "t_start": 695.16,
+   "t_end": 695.22
+  },
+  {
+   "char": "佛",
+   "segment_index": 53,
+   "t_start": 695.76,
+   "t_end": 695.82
+  },
+  {
+   "char": "法",
+   "segment_index": 53,
+   "t_start": 696.12,
+   "t_end": 696.18
+  },
+  {
+   "char": "幢",
+   "segment_index": 53,
+   "t_start": 696.54,
+   "t_end": 696.6
+  },
+  {
+   "char": "佛",
+   "segment_index": 53,
+   "t_start": 696.78,
+   "t_end": 696.84
+  },
+  {
+   "char": "持",
+   "segment_index": 53,
+   "t_start": 697.2,
+   "t_end": 697.26
+  },
+  {
+   "char": "法",
+   "segment_index": 53,
+   "t_start": 697.8,
+   "t_end": 697.86
+  },
+  {
+   "char": "佛",
+   "segment_index": 53,
+   "t_start": 698.04,
+   "t_end": 698.1
+  },
+  {
+   "char": "如",
+   "segment_index": 53,
+   "t_start": 698.58,
+   "t_end": 698.64
+  },
+  {
+   "char": "是",
+   "segment_index": 53,
+   "t_start": 698.82,
+   "t_end": 698.88
+  },
+  {
+   "char": "等",
+   "segment_index": 53,
+   "t_start": 699.3,
+   "t_end": 699.36
+  },
+  {
+   "char": "恆",
+   "segment_index": 53,
+   "t_start": 699.78,
+   "t_end": 699.84
+  },
+  {
+   "char": "河",
+   "segment_index": 53,
+   "t_start": 700.14,
+   "t_end": 700.2
+  },
+  {
+   "char": "沙",
+   "segment_index": 53,
+   "t_start": 700.56,
+   "t_end": 700.62
+  },
+  {
+   "char": "數",
+   "segment_index": 53,
+   "t_start": 700.92,
+   "t_end": 700.98
+  },
+  {
+   "char": "諸",
+   "segment_index": 53,
+   "t_start": 701.4,
+   "t_end": 701.46
+  },
+  {
+   "char": "佛",
+   "segment_index": 53,
+   "t_start": 701.82,
+   "t_end": 701.88
+  },
+  {
+   "char": "各",
+   "segment_index": 54,
+   "t_start": 702.24,
+   "t_end": 702.3
+  },
+  {
+   "char": "於",
+   "segment_index": 54,
+   "t_start": 702.6,
+   "t_end": 702.66
+  },
+  {
+   "char": "其",
+   "segment_index": 54,
+   "t_start": 703.08,
+   "t_end": 703.14
+  },
+  {
+   "char": "國",
+   "segment_index": 54,
+   "t_start": 703.32,
+   "t_end": 703.38
+  },
+  {
+   "char": "出",
+   "segment_index": 54,
+   "t_start": 703.8,
+   "t_end": 703.86
+  },
+  {
+   "char": "廣",
+   "segment_index": 54,
+   "t_start": 704.22,
+   "t_end": 704.28
+  },
+  {
+   "char": "長",
+   "segment_index": 54,
+   "t_start": 704.64,
+   "t_end": 704.7
+  },
+  {
+   "char": "舌",
+   "segment_index": 54,
+   "t_start": 705.0,
+   "t_end": 705.06
+  },
+  {
+   "char": "相",
+   "segment_index": 54,
+   "t_start": 705.36,
+   "t_end": 705.42
+  },
+  {
+   "char": "遍",
+   "segment_index": 54,
+   "t_start": 705.78,
+   "t_end": 705.84
+  },
+  {
+   "char": "覆",
+   "segment_index": 54,
+   "t_start": 706.32,
+   "t_end": 706.38
+  },
+  {
+   "char": "三",
+   "segment_index": 54,
+   "t_start": 706.74,
+   "t_end": 706.8
+  },
+  {
+   "char": "千",
+   "segment_index": 54,
+   "t_start": 706.98,
+   "t_end": 707.04
+  },
+  {
+   "char": "大",
+   "segment_index": 54,
+   "t_start": 707.64,
+   "t_end": 707.7
+  },
+  {
+   "char": "千",
+   "segment_index": 54,
+   "t_start": 707.88,
+   "t_end": 707.94
+  },
+  {
+   "char": "世",
+   "segment_index": 54,
+   "t_start": 708.24,
+   "t_end": 708.3
+  },
+  {
+   "char": "界",
+   "segment_index": 54,
+   "t_start": 708.54,
+   "t_end": 708.6
+  },
+  {
+   "char": "說",
+   "segment_index": 54,
+   "t_start": 709.14,
+   "t_end": 709.2
+  },
+  {
+   "char": "誠",
+   "segment_index": 54,
+   "t_start": 709.44,
+   "t_end": 709.5
+  },
+  {
+   "char": "實",
+   "segment_index": 54,
+   "t_start": 709.86,
+   "t_end": 709.92
+  },
+  {
+   "char": "言",
+   "segment_index": 54,
+   "t_start": 710.16,
+   "t_end": 710.22
+  },
+  {
+   "char": "汝",
+   "segment_index": 55,
+   "t_start": 710.82,
+   "t_end": 710.88
+  },
+  {
+   "char": "等",
+   "segment_index": 55,
+   "t_start": 711.12,
+   "t_end": 711.18
+  },
+  {
+   "char": "眾",
+   "segment_index": 55,
+   "t_start": 711.6,
+   "t_end": 711.66
+  },
+  {
+   "char": "生",
+   "segment_index": 55,
+   "t_start": 711.84,
+   "t_end": 711.9
+  },
+  {
+   "char": "當",
+   "segment_index": 55,
+   "t_start": 712.44,
+   "t_end": 712.5
+  },
+  {
+   "char": "信",
+   "segment_index": 55,
+   "t_start": 712.74,
+   "t_end": 712.8
+  },
+  {
+   "char": "是",
+   "segment_index": 55,
+   "t_start": 713.04,
+   "t_end": 713.1
+  },
+  {
+   "char": "稱",
+   "segment_index": 55,
+   "t_start": 713.58,
+   "t_end": 713.64
+  },
+  {
+   "char": "讚",
+   "segment_index": 55,
+   "t_start": 714.0,
+   "t_end": 714.06
+  },
+  {
+   "char": "不",
+   "segment_index": 55,
+   "t_start": 714.54,
+   "t_end": 714.6
+  },
+  {
+   "char": "可",
+   "segment_index": 55,
+   "t_start": 714.78,
+   "t_end": 714.84
+  },
+  {
+   "char": "思",
+   "segment_index": 55,
+   "t_start": 715.2,
+   "t_end": 715.26
+  },
+  {
+   "char": "議",
+   "segment_index": 55,
+   "t_start": 715.68,
+   "t_end": 715.74
+  },
+  {
+   "char": "功",
+   "segment_index": 55,
+   "t_start": 716.16,
+   "t_end": 716.22
+  },
+  {
+   "char": "德",
+   "segment_index": 55,
+   "t_start": 716.46,
+   "t_end": 716.52
+  },
+  {
+   "char": "一",
+   "segment_index": 55,
+   "t_start": 717.0,
+   "t_end": 717.06
+  },
+  {
+   "char": "切",
+   "segment_index": 55,
+   "t_start": 717.18,
+   "t_end": 717.24
+  },
+  {
+   "char": "諸",
+   "segment_index": 55,
+   "t_start": 717.78,
+   "t_end": 717.84
+  },
+  {
+   "char": "佛",
+   "segment_index": 55,
+   "t_start": 718.02,
+   "t_end": 718.08
+  },
+  {
+   "char": "所",
+   "segment_index": 55,
+   "t_start": 718.44,
+   "t_end": 718.5
+  },
+  {
+   "char": "護",
+   "segment_index": 55,
+   "t_start": 718.98,
+   "t_end": 719.04
+  },
+  {
+   "char": "念",
+   "segment_index": 55,
+   "t_start": 719.28,
+   "t_end": 719.34
+  },
+  {
+   "char": "經",
+   "segment_index": 55,
+   "t_start": 719.76,
+   "t_end": 719.82
+  },
+  {
+   "char": "舍",
+   "segment_index": 56,
+   "t_start": 720.18,
+   "t_end": 720.24
+  },
+  {
+   "char": "利",
+   "segment_index": 56,
+   "t_start": 720.48,
+   "t_end": 720.54
+  },
+  {
+   "char": "弗",
+   "segment_index": 56,
+   "t_start": 721.02,
+   "t_end": 721.08
+  },
+  {
+   "char": "上",
+   "segment_index": 56,
+   "t_start": 721.44,
+   "t_end": 721.5
+  },
+  {
+   "char": "方",
+   "segment_index": 56,
+   "t_start": 721.8,
+   "t_end": 721.86
+  },
+  {
+   "char": "世",
+   "segment_index": 56,
+   "t_start": 722.1,
+   "t_end": 722.16
+  },
+  {
+   "char": "界",
+   "segment_index": 56,
+   "t_start": 722.4,
+   "t_end": 722.46
+  },
+  {
+   "char": "有",
+   "segment_index": 56,
+   "t_start": 723.0,
+   "t_end": 723.06
+  },
+  {
+   "char": "梵",
+   "segment_index": 56,
+   "t_start": 723.54,
+   "t_end": 723.6
+  },
+  {
+   "char": "音",
+   "segment_index": 56,
+   "t_start": 723.84,
+   "t_end": 723.9
+  },
+  {
+   "char": "佛",
+   "segment_index": 56,
+   "t_start": 724.26,
+   "t_end": 724.32
+  },
+  {
+   "char": "宿",
+   "segment_index": 56,
+   "t_start": 724.56,
+   "t_end": 724.62
+  },
+  {
+   "char": "王",
+   "segment_index": 56,
+   "t_start": 725.16,
+   "t_end": 725.22
+  },
+  {
+   "char": "佛",
+   "segment_index": 56,
+   "t_start": 725.34,
+   "t_end": 725.4
+  },
+  {
+   "char": "香",
+   "segment_index": 56,
+   "t_start": 725.76,
+   "t_end": 725.82
+  },
+  {
+   "char": "上",
+   "segment_index": 56,
+   "t_start": 726.24,
+   "t_end": 726.3
+  },
+  {
+   "char": "佛",
+   "segment_index": 56,
+   "t_start": 726.66,
+   "t_end": 726.72
+  },
+  {
+   "char": "香",
+   "segment_index": 56,
+   "t_start": 726.96,
+   "t_end": 727.02
+  },
+  {
+   "char": "光",
+   "segment_index": 56,
+   "t_start": 727.56,
+   "t_end": 727.62
+  },
+  {
+   "char": "佛",
+   "segment_index": 56,
+   "t_start": 727.86,
+   "t_end": 727.92
+  },
+  {
+   "char": "大",
+   "segment_index": 56,
+   "t_start": 728.34,
+   "t_end": 728.4
+  },
+  {
+   "char": "焰",
+   "segment_index": 56,
+   "t_start": 728.7,
+   "t_end": 728.76
+  },
+  {
+   "char": "肩",
+   "segment_index": 56,
+   "t_start": 729.06,
+   "t_end": 729.12
+  },
+  {
+   "char": "佛",
+   "segment_index": 56,
+   "t_start": 729.54,
+   "t_end": 729.6
+  },
+  {
+   "char": "雜",
+   "segment_index": 57,
+   "t_start": 729.96,
+   "t_end": 730.02
+  },
+  {
+   "char": "色",
+   "segment_index": 57,
+   "t_start": 730.26,
+   "t_end": 730.32
+  },
+  {
+   "char": "寶",
+   "segment_index": 57,
+   "t_start": 730.74,
+   "t_end": 730.8
+  },
+  {
+   "char": "華",
+   "segment_index": 57,
+   "t_start": 731.16,
+   "t_end": 731.22
+  },
+  {
+   "char": "嚴",
+   "segment_index": 57,
+   "t_start": 731.58,
+   "t_end": 731.64
+  },
+  {
+   "char": "身",
+   "segment_index": 57,
+   "t_start": 731.82,
+   "t_end": 731.88
+  },
+  {
+   "char": "佛",
+   "segment_index": 57,
+   "t_start": 732.36,
+   "t_end": 732.42
+  },
+  {
+   "char": "娑",
+   "segment_index": 57,
+   "t_start": 732.78,
+   "t_end": 732.84
+  },
+  {
+   "char": "羅",
+   "segment_index": 57,
+   "t_start": 733.14,
+   "t_end": 733.2
+  },
+  {
+   "char": "樹",
+   "segment_index": 57,
+   "t_start": 733.62,
+   "t_end": 733.68
+  },
+  {
+   "char": "王",
+   "segment_index": 57,
+   "t_start": 734.04,
+   "t_end": 734.1
+  },
+  {
+   "char": "佛",
+   "segment_index": 57,
+   "t_start": 734.34,
+   "t_end": 734.4
+  },
+  {
+   "char": "寶",
+   "segment_index": 57,
+   "t_start": 734.94,
+   "t_end": 735.0
+  },
+  {
+   "char": "華",
+   "segment_index": 57,
+   "t_start": 735.3,
+   "t_end": 735.36
+  },
+  {
+   "char": "德",
+   "segment_index": 57,
+   "t_start": 735.66,
+   "t_end": 735.72
+  },
+  {
+   "char": "佛",
+   "segment_index": 57,
+   "t_start": 736.08,
+   "t_end": 736.14
+  },
+  {
+   "char": "見",
+   "segment_index": 57,
+   "t_start": 736.5,
+   "t_end": 736.56
+  },
+  {
+   "char": "一",
+   "segment_index": 57,
+   "t_start": 736.98,
+   "t_end": 737.04
+  },
+  {
+   "char": "切",
+   "segment_index": 57,
+   "t_start": 737.22,
+   "t_end": 737.28
+  },
+  {
+   "char": "義",
+   "segment_index": 57,
+   "t_start": 737.82,
+   "t_end": 737.88
+  },
+  {
+   "char": "佛",
+   "segment_index": 57,
+   "t_start": 738.18,
+   "t_end": 738.24
+  },
+  {
+   "char": "如",
+   "segment_index": 57,
+   "t_start": 738.54,
+   "t_end": 738.6
+  },
+  {
+   "char": "須",
+   "segment_index": 57,
+   "t_start": 739.02,
+   "t_end": 739.08
+  },
+  {
+   "char": "彌",
+   "segment_index": 57,
+   "t_start": 739.32,
+   "t_end": 739.38
+  },
+  {
+   "char": "山",
+   "segment_index": 57,
+   "t_start": 739.86,
+   "t_end": 739.92
+  },
+  {
+   "char": "佛",
+   "segment_index": 57,
+   "t_start": 740.22,
+   "t_end": 740.28
+  },
+  {
+   "char": "如",
+   "segment_index": 57,
+   "t_start": 740.58,
+   "t_end": 740.64
+  },
+  {
+   "char": "是",
+   "segment_index": 57,
+   "t_start": 740.94,
+   "t_end": 741.0
+  },
+  {
+   "char": "等",
+   "segment_index": 57,
+   "t_start": 741.42,
+   "t_end": 741.48
+  },
+  {
+   "char": "恆",
+   "segment_index": 57,
+   "t_start": 741.84,
+   "t_end": 741.9
+  },
+  {
+   "char": "河",
+   "segment_index": 57,
+   "t_start": 742.2,
+   "t_end": 742.26
+  },
+  {
+   "char": "沙",
+   "segment_index": 57,
+   "t_start": 742.62,
+   "t_end": 742.68
+  },
+  {
+   "char": "數",
+   "segment_index": 57,
+   "t_start": 743.04,
+   "t_end": 743.1
+  },
+  {
+   "char": "諸",
+   "segment_index": 57,
+   "t_start": 743.34,
+   "t_end": 743.4
+  },
+  {
+   "char": "佛",
+   "segment_index": 57,
+   "t_start": 743.88,
+   "t_end": 743.94
+  },
+  {
+   "char": "各",
+   "segment_index": 58,
+   "t_start": 744.24,
+   "t_end": 744.3
+  },
+  {
+   "char": "於",
+   "segment_index": 58,
+   "t_start": 744.72,
+   "t_end": 744.78
+  },
+  {
+   "char": "其",
+   "segment_index": 58,
+   "t_start": 745.08,
+   "t_end": 745.14
+  },
+  {
+   "char": "國",
+   "segment_index": 58,
+   "t_start": 745.5,
+   "t_end": 745.56
+  },
+  {
+   "char": "出",
+   "segment_index": 58,
+   "t_start": 745.8,
+   "t_end": 745.86
+  },
+  {
+   "char": "廣",
+   "segment_index": 58,
+   "t_start": 746.28,
+   "t_end": 746.34
+  },
+  {
+   "char": "長",
+   "segment_index": 58,
+   "t_start": 746.7,
+   "t_end": 746.76
+  },
+  {
+   "char": "舌",
+   "segment_index": 58,
+   "t_start": 747.0,
+   "t_end": 747.06
+  },
+  {
+   "char": "相",
+   "segment_index": 58,
+   "t_start": 747.54,
+   "t_end": 747.6
+  },
+  {
+   "char": "遍",
+   "segment_index": 58,
+   "t_start": 747.78,
+   "t_end": 747.84
+  },
+  {
+   "char": "覆",
+   "segment_index": 58,
+   "t_start": 748.26,
+   "t_end": 748.32
+  },
+  {
+   "char": "三",
+   "segment_index": 58,
+   "t_start": 748.74,
+   "t_end": 748.8
+  },
+  {
+   "char": "千",
+   "segment_index": 58,
+   "t_start": 748.98,
+   "t_end": 749.04
+  },
+  {
+   "char": "大",
+   "segment_index": 58,
+   "t_start": 749.58,
+   "t_end": 749.64
+  },
+  {
+   "char": "千",
+   "segment_index": 58,
+   "t_start": 749.82,
+   "t_end": 749.88
+  },
+  {
+   "char": "世",
+   "segment_index": 58,
+   "t_start": 750.12,
+   "t_end": 750.18
+  },
+  {
+   "char": "界",
+   "segment_index": 58,
+   "t_start": 750.48,
+   "t_end": 750.54
+  },
+  {
+   "char": "說",
+   "segment_index": 58,
+   "t_start": 751.08,
+   "t_end": 751.14
+  },
+  {
+   "char": "誠",
+   "segment_index": 58,
+   "t_start": 751.44,
+   "t_end": 751.5
+  },
+  {
+   "char": "實",
+   "segment_index": 58,
+   "t_start": 751.74,
+   "t_end": 751.8
+  },
+  {
+   "char": "言",
+   "segment_index": 58,
+   "t_start": 752.34,
+   "t_end": 752.4
+  },
+  {
+   "char": "汝",
+   "segment_index": 59,
+   "t_start": 752.76,
+   "t_end": 752.82
+  },
+  {
+   "char": "等",
+   "segment_index": 59,
+   "t_start": 753.12,
+   "t_end": 753.18
+  },
+  {
+   "char": "眾",
+   "segment_index": 59,
+   "t_start": 753.54,
+   "t_end": 753.6
+  },
+  {
+   "char": "生",
+   "segment_index": 59,
+   "t_start": 753.78,
+   "t_end": 753.84
+  },
+  {
+   "char": "當",
+   "segment_index": 59,
+   "t_start": 754.32,
+   "t_end": 754.38
+  },
+  {
+   "char": "信",
+   "segment_index": 59,
+   "t_start": 754.74,
+   "t_end": 754.8
+  },
+  {
+   "char": "是",
+   "segment_index": 59,
+   "t_start": 754.92,
+   "t_end": 754.98
+  },
+  {
+   "char": "稱",
+   "segment_index": 59,
+   "t_start": 755.52,
+   "t_end": 755.58
+  },
+  {
+   "char": "讚",
+   "segment_index": 59,
+   "t_start": 755.88,
+   "t_end": 755.94
+  },
+  {
+   "char": "不",
+   "segment_index": 59,
+   "t_start": 756.36,
+   "t_end": 756.42
+  },
+  {
+   "char": "可",
+   "segment_index": 59,
+   "t_start": 756.66,
+   "t_end": 756.72
+  },
+  {
+   "char": "思",
+   "segment_index": 59,
+   "t_start": 757.08,
+   "t_end": 757.14
+  },
+  {
+   "char": "議",
+   "segment_index": 59,
+   "t_start": 757.5,
+   "t_end": 757.56
+  },
+  {
+   "char": "功",
+   "segment_index": 59,
+   "t_start": 758.04,
+   "t_end": 758.1
+  },
+  {
+   "char": "德",
+   "segment_index": 59,
+   "t_start": 758.28,
+   "t_end": 758.34
+  },
+  {
+   "char": "一",
+   "segment_index": 59,
+   "t_start": 758.82,
+   "t_end": 758.88
+  },
+  {
+   "char": "切",
+   "segment_index": 59,
+   "t_start": 759.0,
+   "t_end": 759.06
+  },
+  {
+   "char": "諸",
+   "segment_index": 59,
+   "t_start": 759.6,
+   "t_end": 759.66
+  },
+  {
+   "char": "佛",
+   "segment_index": 59,
+   "t_start": 759.9,
+   "t_end": 759.96
+  },
+  {
+   "char": "所",
+   "segment_index": 59,
+   "t_start": 760.26,
+   "t_end": 760.32
+  },
+  {
+   "char": "護",
+   "segment_index": 59,
+   "t_start": 760.8,
+   "t_end": 760.86
+  },
+  {
+   "char": "念",
+   "segment_index": 59,
+   "t_start": 761.04,
+   "t_end": 761.1
+  },
+  {
+   "char": "經",
+   "segment_index": 59,
+   "t_start": 761.58,
+   "t_end": 761.64
+  },
+  {
+   "char": "舍",
+   "segment_index": 60,
+   "t_start": 762.0,
+   "t_end": 762.06
+  },
+  {
+   "char": "利",
+   "segment_index": 60,
+   "t_start": 762.36,
+   "t_end": 762.42
+  },
+  {
+   "char": "弗",
+   "segment_index": 60,
+   "t_start": 762.72,
+   "t_end": 762.78
+  },
+  {
+   "char": "於",
+   "segment_index": 60,
+   "t_start": 763.26,
+   "t_end": 763.32
+  },
+  {
+   "char": "汝",
+   "segment_index": 60,
+   "t_start": 763.62,
+   "t_end": 763.68
+  },
+  {
+   "char": "意",
+   "segment_index": 60,
+   "t_start": 764.16,
+   "t_end": 764.22
+  },
+  {
+   "char": "云",
+   "segment_index": 60,
+   "t_start": 764.4,
+   "t_end": 764.46
+  },
+  {
+   "char": "何",
+   "segment_index": 60,
+   "t_start": 764.94,
+   "t_end": 765.0
+  },
+  {
+   "char": "何",
+   "segment_index": 60,
+   "t_start": 765.12,
+   "t_end": 765.18
+  },
+  {
+   "char": "故",
+   "segment_index": 60,
+   "t_start": 765.66,
+   "t_end": 765.72
+  },
+  {
+   "char": "名",
+   "segment_index": 60,
+   "t_start": 765.96,
+   "t_end": 766.02
+  },
+  {
+   "char": "為",
+   "segment_index": 60,
+   "t_start": 766.44,
+   "t_end": 766.5
+  },
+  {
+   "char": "一",
+   "segment_index": 60,
+   "t_start": 766.8,
+   "t_end": 766.86
+  },
+  {
+   "char": "切",
+   "segment_index": 60,
+   "t_start": 767.16,
+   "t_end": 767.22
+  },
+  {
+   "char": "諸",
+   "segment_index": 60,
+   "t_start": 767.64,
+   "t_end": 767.7
+  },
+  {
+   "char": "佛",
+   "segment_index": 60,
+   "t_start": 767.94,
+   "t_end": 768.0
+  },
+  {
+   "char": "所",
+   "segment_index": 60,
+   "t_start": 768.3,
+   "t_end": 768.36
+  },
+  {
+   "char": "護",
+   "segment_index": 60,
+   "t_start": 768.84,
+   "t_end": 768.9
+  },
+  {
+   "char": "念",
+   "segment_index": 60,
+   "t_start": 769.08,
+   "t_end": 769.14
+  },
+  {
+   "char": "經",
+   "segment_index": 60,
+   "t_start": 769.68,
+   "t_end": 769.74
+  },
+  {
+   "char": "舍",
+   "segment_index": 61,
+   "t_start": 770.04,
+   "t_end": 770.1
+  },
+  {
+   "char": "利",
+   "segment_index": 61,
+   "t_start": 770.4,
+   "t_end": 770.46
+  },
+  {
+   "char": "弗",
+   "segment_index": 61,
+   "t_start": 770.76,
+   "t_end": 770.82
+  },
+  {
+   "char": "若",
+   "segment_index": 61,
+   "t_start": 771.18,
+   "t_end": 771.24
+  },
+  {
+   "char": "有",
+   "segment_index": 61,
+   "t_start": 771.6,
+   "t_end": 771.66
+  },
+  {
+   "char": "善",
+   "segment_index": 61,
+   "t_start": 772.08,
+   "t_end": 772.14
+  },
+  {
+   "char": "男",
+   "segment_index": 61,
+   "t_start": 772.44,
+   "t_end": 772.5
+  },
+  {
+   "char": "子",
+   "segment_index": 61,
+   "t_start": 772.62,
+   "t_end": 772.68
+  },
+  {
+   "char": "善",
+   "segment_index": 61,
+   "t_start": 773.22,
+   "t_end": 773.28
+  },
+  {
+   "char": "女",
+   "segment_index": 61,
+   "t_start": 773.58,
+   "t_end": 773.64
+  },
+  {
+   "char": "人",
+   "segment_index": 61,
+   "t_start": 773.88,
+   "t_end": 773.94
+  },
+  {
+   "char": "聞",
+   "segment_index": 61,
+   "t_start": 774.3,
+   "t_end": 774.36
+  },
+  {
+   "char": "是",
+   "segment_index": 61,
+   "t_start": 774.6,
+   "t_end": 774.66
+  },
+  {
+   "char": "經",
+   "segment_index": 61,
+   "t_start": 775.2,
+   "t_end": 775.26
+  },
+  {
+   "char": "受",
+   "segment_index": 61,
+   "t_start": 775.56,
+   "t_end": 775.62
+  },
+  {
+   "char": "持",
+   "segment_index": 61,
+   "t_start": 775.86,
+   "t_end": 775.92
+  },
+  {
+   "char": "者",
+   "segment_index": 61,
+   "t_start": 776.28,
+   "t_end": 776.34
+  },
+  {
+   "char": "及",
+   "segment_index": 61,
+   "t_start": 776.88,
+   "t_end": 776.94
+  },
+  {
+   "char": "聞",
+   "segment_index": 61,
+   "t_start": 777.06,
+   "t_end": 777.12
+  },
+  {
+   "char": "諸",
+   "segment_index": 61,
+   "t_start": 777.6,
+   "t_end": 777.66
+  },
+  {
+   "char": "佛",
+   "segment_index": 61,
+   "t_start": 777.84,
+   "t_end": 777.9
+  },
+  {
+   "char": "名",
+   "segment_index": 61,
+   "t_start": 778.32,
+   "t_end": 778.38
+  },
+  {
+   "char": "者",
+   "segment_index": 61,
+   "t_start": 778.68,
+   "t_end": 778.74
+  },
+  {
+   "char": "是",
+   "segment_index": 62,
+   "t_start": 779.04,
+   "t_end": 779.1
+  },
+  {
+   "char": "諸",
+   "segment_index": 62,
+   "t_start": 779.52,
+   "t_end": 779.58
+  },
+  {
+   "char": "善",
+   "segment_index": 62,
+   "t_start": 780.0,
+   "t_end": 780.06
+  },
+  {
+   "char": "男",
+   "segment_index": 62,
+   "t_start": 780.36,
+   "t_end": 780.42
+  },
+  {
+   "char": "子",
+   "segment_index": 62,
+   "t_start": 780.54,
+   "t_end": 780.6
+  },
+  {
+   "char": "善",
+   "segment_index": 62,
+   "t_start": 781.2,
+   "t_end": 781.26
+  },
+  {
+   "char": "女",
+   "segment_index": 62,
+   "t_start": 781.5,
+   "t_end": 781.56
+  },
+  {
+   "char": "人",
+   "segment_index": 62,
+   "t_start": 781.86,
+   "t_end": 781.92
+  },
+  {
+   "char": "皆",
+   "segment_index": 62,
+   "t_start": 782.28,
+   "t_end": 782.34
+  },
+  {
+   "char": "為",
+   "segment_index": 62,
+   "t_start": 782.7,
+   "t_end": 782.76
+  },
+  {
+   "char": "一",
+   "segment_index": 62,
+   "t_start": 783.06,
+   "t_end": 783.12
+  },
+  {
+   "char": "切",
+   "segment_index": 62,
+   "t_start": 783.36,
+   "t_end": 783.42
+  },
+  {
+   "char": "諸",
+   "segment_index": 62,
+   "t_start": 783.9,
+   "t_end": 783.96
+  },
+  {
+   "char": "佛",
+   "segment_index": 62,
+   "t_start": 784.14,
+   "t_end": 784.2
+  },
+  {
+   "char": "之",
+   "segment_index": 62,
+   "t_start": 784.5,
+   "t_end": 784.56
+  },
+  {
+   "char": "所",
+   "segment_index": 62,
+   "t_start": 784.92,
+   "t_end": 784.98
+  },
+  {
+   "char": "護",
+   "segment_index": 62,
+   "t_start": 785.52,
+   "t_end": 785.58
+  },
+  {
+   "char": "念",
+   "segment_index": 62,
+   "t_start": 785.7,
+   "t_end": 785.76
+  },
+  {
+   "char": "皆",
+   "segment_index": 62,
+   "t_start": 786.12,
+   "t_end": 786.18
+  },
+  {
+   "char": "得",
+   "segment_index": 62,
+   "t_start": 786.54,
+   "t_end": 786.6
+  },
+  {
+   "char": "不",
+   "segment_index": 62,
+   "t_start": 787.02,
+   "t_end": 787.08
+  },
+  {
+   "char": "退",
+   "segment_index": 62,
+   "t_start": 787.26,
+   "t_end": 787.32
+  },
+  {
+   "char": "轉",
+   "segment_index": 62,
+   "t_start": 787.8,
+   "t_end": 787.86
+  },
+  {
+   "char": "於",
+   "segment_index": 62,
+   "t_start": 788.22,
+   "t_end": 788.28
+  },
+  {
+   "char": "阿",
+   "segment_index": 62,
+   "t_start": 788.7,
+   "t_end": 788.76
+  },
+  {
+   "char": "耨",
+   "segment_index": 62,
+   "t_start": 788.88,
+   "t_end": 788.94
+  },
+  {
+   "char": "多",
+   "segment_index": 62,
+   "t_start": 789.42,
+   "t_end": 789.48
+  },
+  {
+   "char": "羅",
+   "segment_index": 62,
+   "t_start": 789.66,
+   "t_end": 789.72
+  },
+  {
+   "char": "三",
+   "segment_index": 62,
+   "t_start": 790.26,
+   "t_end": 790.32
+  },
+  {
+   "char": "藐",
+   "segment_index": 62,
+   "t_start": 790.44,
+   "t_end": 790.5
+  },
+  {
+   "char": "三",
+   "segment_index": 62,
+   "t_start": 791.04,
+   "t_end": 791.1
+  },
+  {
+   "char": "菩",
+   "segment_index": 62,
+   "t_start": 791.28,
+   "t_end": 791.34
+  },
+  {
+   "char": "提",
+   "segment_index": 62,
+   "t_start": 791.64,
+   "t_end": 791.7
+  },
+  {
+   "char": "是",
+   "segment_index": 63,
+   "t_start": 792.0,
+   "t_end": 792.06
+  },
+  {
+   "char": "故",
+   "segment_index": 63,
+   "t_start": 792.48,
+   "t_end": 792.54
+  },
+  {
+   "char": "舍",
+   "segment_index": 63,
+   "t_start": 792.96,
+   "t_end": 793.02
+  },
+  {
+   "char": "利",
+   "segment_index": 63,
+   "t_start": 793.2,
+   "t_end": 793.26
+  },
+  {
+   "char": "弗",
+   "segment_index": 63,
+   "t_start": 793.74,
+   "t_end": 793.8
+  },
+  {
+   "char": "汝",
+   "segment_index": 63,
+   "t_start": 794.04,
+   "t_end": 794.1
+  },
+  {
+   "char": "等",
+   "segment_index": 63,
+   "t_start": 794.52,
+   "t_end": 794.58
+  },
+  {
+   "char": "皆",
+   "segment_index": 63,
+   "t_start": 794.82,
+   "t_end": 794.88
+  },
+  {
+   "char": "當",
+   "segment_index": 63,
+   "t_start": 795.3,
+   "t_end": 795.36
+  },
+  {
+   "char": "信",
+   "segment_index": 63,
+   "t_start": 795.72,
+   "t_end": 795.78
+  },
+  {
+   "char": "受",
+   "segment_index": 63,
+   "t_start": 795.9,
+   "t_end": 795.96
+  },
+  {
+   "char": "我",
+   "segment_index": 63,
+   "t_start": 796.44,
+   "t_end": 796.5
+  },
+  {
+   "char": "語",
+   "segment_index": 63,
+   "t_start": 796.92,
+   "t_end": 796.98
+  },
+  {
+   "char": "及",
+   "segment_index": 63,
+   "t_start": 797.28,
+   "t_end": 797.34
+  },
+  {
+   "char": "諸",
+   "segment_index": 63,
+   "t_start": 797.52,
+   "t_end": 797.58
+  },
+  {
+   "char": "佛",
+   "segment_index": 63,
+   "t_start": 797.94,
+   "t_end": 798.0
+  },
+  {
+   "char": "所",
+   "segment_index": 63,
+   "t_start": 798.36,
+   "t_end": 798.42
+  },
+  {
+   "char": "說",
+   "segment_index": 63,
+   "t_start": 798.66,
+   "t_end": 798.72
+  },
+  {
+   "char": "舍",
+   "segment_index": 64,
+   "t_start": 799.2,
+   "t_end": 799.26
+  },
+  {
+   "char": "利",
+   "segment_index": 64,
+   "t_start": 799.5,
+   "t_end": 799.56
+  },
+  {
+   "char": "弗",
+   "segment_index": 64,
+   "t_start": 799.98,
+   "t_end": 800.04
+  },
+  {
+   "char": "若",
+   "segment_index": 64,
+   "t_start": 800.34,
+   "t_end": 800.4
+  },
+  {
+   "char": "有",
+   "segment_index": 64,
+   "t_start": 800.82,
+   "t_end": 800.88
+  },
+  {
+   "char": "人",
+   "segment_index": 64,
+   "t_start": 801.12,
+   "t_end": 801.18
+  },
+  {
+   "char": "已",
+   "segment_index": 64,
+   "t_start": 801.6,
+   "t_end": 801.66
+  },
+  {
+   "char": "發",
+   "segment_index": 64,
+   "t_start": 802.02,
+   "t_end": 802.08
+  },
+  {
+   "char": "願",
+   "segment_index": 64,
+   "t_start": 802.32,
+   "t_end": 802.38
+  },
+  {
+   "char": "今",
+   "segment_index": 64,
+   "t_start": 802.74,
+   "t_end": 802.8
+  },
+  {
+   "char": "發",
+   "segment_index": 64,
+   "t_start": 803.16,
+   "t_end": 803.22
+  },
+  {
+   "char": "願",
+   "segment_index": 64,
+   "t_start": 803.52,
+   "t_end": 803.58
+  },
+  {
+   "char": "當",
+   "segment_index": 64,
+   "t_start": 803.94,
+   "t_end": 804.0
+  },
+  {
+   "char": "發",
+   "segment_index": 64,
+   "t_start": 804.3,
+   "t_end": 804.36
+  },
+  {
+   "char": "願",
+   "segment_index": 64,
+   "t_start": 804.66,
+   "t_end": 804.72
+  },
+  {
+   "char": "欲",
+   "segment_index": 64,
+   "t_start": 805.08,
+   "t_end": 805.14
+  },
+  {
+   "char": "生",
+   "segment_index": 64,
+   "t_start": 805.32,
+   "t_end": 805.38
+  },
+  {
+   "char": "阿",
+   "segment_index": 64,
+   "t_start": 805.92,
+   "t_end": 805.98
+  },
+  {
+   "char": "彌",
+   "segment_index": 64,
+   "t_start": 806.22,
+   "t_end": 806.28
+  },
+  {
+   "char": "陀",
+   "segment_index": 64,
+   "t_start": 806.52,
+   "t_end": 806.58
+  },
+  {
+   "char": "佛",
+   "segment_index": 64,
+   "t_start": 806.94,
+   "t_end": 807.0
+  },
+  {
+   "char": "國",
+   "segment_index": 64,
+   "t_start": 807.36,
+   "t_end": 807.42
+  },
+  {
+   "char": "者",
+   "segment_index": 64,
+   "t_start": 807.6,
+   "t_end": 807.66
+  },
+  {
+   "char": "是",
+   "segment_index": 65,
+   "t_start": 807.96,
+   "t_end": 808.02
+  },
+  {
+   "char": "諸",
+   "segment_index": 65,
+   "t_start": 808.62,
+   "t_end": 808.68
+  },
+  {
+   "char": "人",
+   "segment_index": 65,
+   "t_start": 808.8,
+   "t_end": 808.86
+  },
+  {
+   "char": "等",
+   "segment_index": 65,
+   "t_start": 809.34,
+   "t_end": 809.4
+  },
+  {
+   "char": "皆",
+   "segment_index": 65,
+   "t_start": 809.58,
+   "t_end": 809.64
+  },
+  {
+   "char": "得",
+   "segment_index": 65,
+   "t_start": 810.0,
+   "t_end": 810.06
+  },
+  {
+   "char": "不",
+   "segment_index": 65,
+   "t_start": 810.42,
+   "t_end": 810.48
+  },
+  {
+   "char": "退",
+   "segment_index": 65,
+   "t_start": 810.66,
+   "t_end": 810.72
+  },
+  {
+   "char": "轉",
+   "segment_index": 65,
+   "t_start": 811.2,
+   "t_end": 811.26
+  },
+  {
+   "char": "於",
+   "segment_index": 65,
+   "t_start": 811.56,
+   "t_end": 811.62
+  },
+  {
+   "char": "阿",
+   "segment_index": 65,
+   "t_start": 812.1,
+   "t_end": 812.16
+  },
+  {
+   "char": "耨",
+   "segment_index": 65,
+   "t_start": 812.28,
+   "t_end": 812.34
+  },
+  {
+   "char": "多",
+   "segment_index": 65,
+   "t_start": 812.82,
+   "t_end": 812.88
+  },
+  {
+   "char": "羅",
+   "segment_index": 65,
+   "t_start": 813.06,
+   "t_end": 813.12
+  },
+  {
+   "char": "三",
+   "segment_index": 65,
+   "t_start": 813.6,
+   "t_end": 813.66
+  },
+  {
+   "char": "藐",
+   "segment_index": 65,
+   "t_start": 813.84,
+   "t_end": 813.9
+  },
+  {
+   "char": "三",
+   "segment_index": 65,
+   "t_start": 814.38,
+   "t_end": 814.44
+  },
+  {
+   "char": "菩",
+   "segment_index": 65,
+   "t_start": 814.62,
+   "t_end": 814.68
+  },
+  {
+   "char": "提",
+   "segment_index": 65,
+   "t_start": 815.1,
+   "t_end": 815.16
+  },
+  {
+   "char": "於",
+   "segment_index": 65,
+   "t_start": 815.4,
+   "t_end": 815.46
+  },
+  {
+   "char": "彼",
+   "segment_index": 65,
+   "t_start": 815.88,
+   "t_end": 815.94
+  },
+  {
+   "char": "國",
+   "segment_index": 65,
+   "t_start": 816.18,
+   "t_end": 816.24
+  },
+  {
+   "char": "土",
+   "segment_index": 65,
+   "t_start": 816.48,
+   "t_end": 816.54
+  },
+  {
+   "char": "若",
+   "segment_index": 65,
+   "t_start": 817.02,
+   "t_end": 817.08
+  },
+  {
+   "char": "已",
+   "segment_index": 65,
+   "t_start": 817.44,
+   "t_end": 817.5
+  },
+  {
+   "char": "生",
+   "segment_index": 65,
+   "t_start": 817.68,
+   "t_end": 817.74
+  },
+  {
+   "char": "若",
+   "segment_index": 65,
+   "t_start": 818.16,
+   "t_end": 818.22
+  },
+  {
+   "char": "今",
+   "segment_index": 65,
+   "t_start": 818.52,
+   "t_end": 818.58
+  },
+  {
+   "char": "生",
+   "segment_index": 65,
+   "t_start": 818.76,
+   "t_end": 818.82
+  },
+  {
+   "char": "若",
+   "segment_index": 65,
+   "t_start": 819.3,
+   "t_end": 819.36
+  },
+  {
+   "char": "當",
+   "segment_index": 65,
+   "t_start": 819.66,
+   "t_end": 819.72
+  },
+  {
+   "char": "生",
+   "segment_index": 65,
+   "t_start": 819.9,
+   "t_end": 819.96
+  },
+  {
+   "char": "是",
+   "segment_index": 66,
+   "t_start": 820.26,
+   "t_end": 820.32
+  },
+  {
+   "char": "故",
+   "segment_index": 66,
+   "t_start": 820.8,
+   "t_end": 820.86
+  },
+  {
+   "char": "舍",
+   "segment_index": 66,
+   "t_start": 821.22,
+   "t_end": 821.28
+  },
+  {
+   "char": "利",
+   "segment_index": 66,
+   "t_start": 821.52,
+   "t_end": 821.58
+  },
+  {
+   "char": "弗",
+   "segment_index": 66,
+   "t_start": 821.94,
+   "t_end": 822.0
+  },
+  {
+   "char": "諸",
+   "segment_index": 66,
+   "t_start": 822.3,
+   "t_end": 822.36
+  },
+  {
+   "char": "善",
+   "segment_index": 66,
+   "t_start": 822.78,
+   "t_end": 822.84
+  },
+  {
+   "char": "男",
+   "segment_index": 66,
+   "t_start": 823.14,
+   "t_end": 823.2
+  },
+  {
+   "char": "子",
+   "segment_index": 66,
+   "t_start": 823.32,
+   "t_end": 823.38
+  },
+  {
+   "char": "善",
+   "segment_index": 66,
+   "t_start": 823.92,
+   "t_end": 823.98
+  },
+  {
+   "char": "女",
+   "segment_index": 66,
+   "t_start": 824.28,
+   "t_end": 824.34
+  },
+  {
+   "char": "人",
+   "segment_index": 66,
+   "t_start": 824.64,
+   "t_end": 824.7
+  },
+  {
+   "char": "若",
+   "segment_index": 66,
+   "t_start": 825.06,
+   "t_end": 825.12
+  },
+  {
+   "char": "有",
+   "segment_index": 66,
+   "t_start": 825.42,
+   "t_end": 825.48
+  },
+  {
+   "char": "信",
+   "segment_index": 66,
+   "t_start": 825.84,
+   "t_end": 825.9
+  },
+  {
+   "char": "者",
+   "segment_index": 66,
+   "t_start": 826.2,
+   "t_end": 826.26
+  },
+  {
+   "char": "應",
+   "segment_index": 66,
+   "t_start": 826.74,
+   "t_end": 826.8
+  },
+  {
+   "char": "當",
+   "segment_index": 66,
+   "t_start": 826.98,
+   "t_end": 827.04
+  },
+  {
+   "char": "發",
+   "segment_index": 66,
+   "t_start": 827.46,
+   "t_end": 827.52
+  },
+  {
+   "char": "願",
+   "segment_index": 66,
+   "t_start": 827.76,
+   "t_end": 827.82
+  },
+  {
+   "char": "生",
+   "segment_index": 66,
+   "t_start": 827.94,
+   "t_end": 828.0
+  },
+  {
+   "char": "彼",
+   "segment_index": 66,
+   "t_start": 828.48,
+   "t_end": 828.54
+  },
+  {
+   "char": "國",
+   "segment_index": 66,
+   "t_start": 828.84,
+   "t_end": 828.9
+  },
+  {
+   "char": "土",
+   "segment_index": 66,
+   "t_start": 829.14,
+   "t_end": 829.2
+  },
+  {
+   "char": "舍",
+   "segment_index": 67,
+   "t_start": 829.68,
+   "t_end": 829.74
+  },
+  {
+   "char": "利",
+   "segment_index": 67,
+   "t_start": 829.86,
+   "t_end": 829.92
+  },
+  {
+   "char": "弗",
+   "segment_index": 67,
+   "t_start": 830.4,
+   "t_end": 830.46
+  },
+  {
+   "char": "如",
+   "segment_index": 67,
+   "t_start": 830.82,
+   "t_end": 830.88
+  },
+  {
+   "char": "我",
+   "segment_index": 67,
+   "t_start": 831.06,
+   "t_end": 831.12
+  },
+  {
+   "char": "今",
+   "segment_index": 67,
+   "t_start": 831.6,
+   "t_end": 831.66
+  },
+  {
+   "char": "者",
+   "segment_index": 67,
+   "t_start": 831.84,
+   "t_end": 831.9
+  },
+  {
+   "char": "稱",
+   "segment_index": 67,
+   "t_start": 832.32,
+   "t_end": 832.38
+  },
+  {
+   "char": "讚",
+   "segment_index": 67,
+   "t_start": 832.62,
+   "t_end": 832.68
+  },
+  {
+   "char": "諸",
+   "segment_index": 67,
+   "t_start": 833.04,
+   "t_end": 833.1
+  },
+  {
+   "char": "佛",
+   "segment_index": 67,
+   "t_start": 833.34,
+   "t_end": 833.4
+  },
+  {
+   "char": "不",
+   "segment_index": 67,
+   "t_start": 833.82,
+   "t_end": 833.88
+  },
+  {
+   "char": "可",
+   "segment_index": 67,
+   "t_start": 834.12,
+   "t_end": 834.18
+  },
+  {
+   "char": "思",
+   "segment_index": 67,
+   "t_start": 834.54,
+   "t_end": 834.6
+  },
+  {
+   "char": "議",
+   "segment_index": 67,
+   "t_start": 834.78,
+   "t_end": 834.84
+  },
+  {
+   "char": "功",
+   "segment_index": 67,
+   "t_start": 835.44,
+   "t_end": 835.5
+  },
+  {
+   "char": "德",
+   "segment_index": 67,
+   "t_start": 835.62,
+   "t_end": 835.68
+  },
+  {
+   "char": "彼",
+   "segment_index": 67,
+   "t_start": 836.16,
+   "t_end": 836.22
+  },
+  {
+   "char": "諸",
+   "segment_index": 67,
+   "t_start": 836.4,
+   "t_end": 836.46
+  },
+  {
+   "char": "佛",
+   "segment_index": 67,
+   "t_start": 836.82,
+   "t_end": 836.88
+  },
+  {
+   "char": "等",
+   "segment_index": 67,
+   "t_start": 837.12,
+   "t_end": 837.18
+  },
+  {
+   "char": "亦",
+   "segment_index": 67,
+   "t_start": 837.48,
+   "t_end": 837.54
+  },
+  {
+   "char": "稱",
+   "segment_index": 67,
+   "t_start": 837.96,
+   "t_end": 838.02
+  },
+  {
+   "char": "讚",
+   "segment_index": 67,
+   "t_start": 838.32,
+   "t_end": 838.38
+  },
+  {
+   "char": "我",
+   "segment_index": 67,
+   "t_start": 838.68,
+   "t_end": 838.74
+  },
+  {
+   "char": "不",
+   "segment_index": 67,
+   "t_start": 839.1,
+   "t_end": 839.16
+  },
+  {
+   "char": "可",
+   "segment_index": 67,
+   "t_start": 839.34,
+   "t_end": 839.4
+  },
+  {
+   "char": "思",
+   "segment_index": 67,
+   "t_start": 839.82,
+   "t_end": 839.88
+  },
+  {
+   "char": "議",
+   "segment_index": 67,
+   "t_start": 840.12,
+   "t_end": 840.18
+  },
+  {
+   "char": "功",
+   "segment_index": 67,
+   "t_start": 840.66,
+   "t_end": 840.72
+  },
+  {
+   "char": "德",
+   "segment_index": 67,
+   "t_start": 840.9,
+   "t_end": 840.96
+  },
+  {
+   "char": "而",
+   "segment_index": 67,
+   "t_start": 841.38,
+   "t_end": 841.44
+  },
+  {
+   "char": "作",
+   "segment_index": 67,
+   "t_start": 841.56,
+   "t_end": 841.62
+  },
+  {
+   "char": "是",
+   "segment_index": 67,
+   "t_start": 842.04,
+   "t_end": 842.1
+  },
+  {
+   "char": "言",
+   "segment_index": 67,
+   "t_start": 842.46,
+   "t_end": 842.52
+  },
+  {
+   "char": "釋",
+   "segment_index": 68,
+   "t_start": 842.76,
+   "t_end": 842.82
+  },
+  {
+   "char": "迦",
+   "segment_index": 68,
+   "t_start": 843.12,
+   "t_end": 843.18
+  },
+  {
+   "char": "牟",
+   "segment_index": 68,
+   "t_start": 843.6,
+   "t_end": 843.66
+  },
+  {
+   "char": "尼",
+   "segment_index": 68,
+   "t_start": 843.96,
+   "t_end": 844.02
+  },
+  {
+   "char": "佛",
+   "segment_index": 68,
+   "t_start": 844.44,
+   "t_end": 844.5
+  },
+  {
+   "char": "能",
+   "segment_index": 68,
+   "t_start": 844.74,
+   "t_end": 844.8
+  },
+  {
+   "char": "為",
+   "segment_index": 68,
+   "t_start": 845.1,
+   "t_end": 845.16
+  },
+  {
+   "char": "甚",
+   "segment_index": 68,
+   "t_start": 845.34,
+   "t_end": 845.4
+  },
+  {
+   "char": "難",
+   "segment_index": 68,
+   "t_start": 845.88,
+   "t_end": 845.94
+  },
+  {
+   "char": "希",
+   "segment_index": 68,
+   "t_start": 846.36,
+   "t_end": 846.42
+  },
+  {
+   "char": "有",
+   "segment_index": 68,
+   "t_start": 846.6,
+   "t_end": 846.66
+  },
+  {
+   "char": "之",
+   "segment_index": 68,
+   "t_start": 846.9,
+   "t_end": 846.96
+  },
+  {
+   "char": "事",
+   "segment_index": 68,
+   "t_start": 847.26,
+   "t_end": 847.32
+  },
+  {
+   "char": "能",
+   "segment_index": 69,
+   "t_start": 847.74,
+   "t_end": 847.8
+  },
+  {
+   "char": "於",
+   "segment_index": 69,
+   "t_start": 848.1,
+   "t_end": 848.16
+  },
+  {
+   "char": "娑",
+   "segment_index": 69,
+   "t_start": 848.46,
+   "t_end": 848.52
+  },
+  {
+   "char": "婆",
+   "segment_index": 69,
+   "t_start": 848.76,
+   "t_end": 848.82
+  },
+  {
+   "char": "國",
+   "segment_index": 69,
+   "t_start": 849.24,
+   "t_end": 849.3
+  },
+  {
+   "char": "土",
+   "segment_index": 69,
+   "t_start": 849.6,
+   "t_end": 849.66
+  },
+  {
+   "char": "五",
+   "segment_index": 69,
+   "t_start": 850.02,
+   "t_end": 850.08
+  },
+  {
+   "char": "濁",
+   "segment_index": 69,
+   "t_start": 850.32,
+   "t_end": 850.38
+  },
+  {
+   "char": "惡",
+   "segment_index": 69,
+   "t_start": 850.74,
+   "t_end": 850.8
+  },
+  {
+   "char": "世",
+   "segment_index": 69,
+   "t_start": 851.04,
+   "t_end": 851.1
+  },
+  {
+   "char": "劫",
+   "segment_index": 69,
+   "t_start": 851.28,
+   "t_end": 851.34
+  },
+  {
+   "char": "濁",
+   "segment_index": 69,
+   "t_start": 851.82,
+   "t_end": 851.88
+  },
+  {
+   "char": "見",
+   "segment_index": 69,
+   "t_start": 852.18,
+   "t_end": 852.24
+  },
+  {
+   "char": "濁",
+   "segment_index": 69,
+   "t_start": 852.54,
+   "t_end": 852.6
+  },
+  {
+   "char": "煩",
+   "segment_index": 69,
+   "t_start": 853.08,
+   "t_end": 853.14
+  },
+  {
+   "char": "惱",
+   "segment_index": 69,
+   "t_start": 853.32,
+   "t_end": 853.38
+  },
+  {
+   "char": "濁",
+   "segment_index": 69,
+   "t_start": 853.68,
+   "t_end": 853.74
+  },
+  {
+   "char": "眾",
+   "segment_index": 69,
+   "t_start": 854.1,
+   "t_end": 854.16
+  },
+  {
+   "char": "生",
+   "segment_index": 69,
+   "t_start": 854.28,
+   "t_end": 854.34
+  },
+  {
+   "char": "濁",
+   "segment_index": 69,
+   "t_start": 854.82,
+   "t_end": 854.88
+  },
+  {
+   "char": "命",
+   "segment_index": 69,
+   "t_start": 855.24,
+   "t_end": 855.3
+  },
+  {
+   "char": "濁",
+   "segment_index": 69,
+   "t_start": 855.54,
+   "t_end": 855.6
+  },
+  {
+   "char": "中",
+   "segment_index": 69,
+   "t_start": 855.96,
+   "t_end": 856.02
+  },
+  {
+   "char": "得",
+   "segment_index": 70,
+   "t_start": 856.44,
+   "t_end": 856.5
+  },
+  {
+   "char": "阿",
+   "segment_index": 70,
+   "t_start": 856.74,
+   "t_end": 856.8
+  },
+  {
+   "char": "耨",
+   "segment_index": 70,
+   "t_start": 856.98,
+   "t_end": 857.04
+  },
+  {
+   "char": "多",
+   "segment_index": 70,
+   "t_start": 857.52,
+   "t_end": 857.58
+  },
+  {
+   "char": "羅",
+   "segment_index": 70,
+   "t_start": 857.76,
+   "t_end": 857.82
+  },
+  {
+   "char": "三",
+   "segment_index": 70,
+   "t_start": 858.3,
+   "t_end": 858.36
+  },
+  {
+   "char": "藐",
+   "segment_index": 70,
+   "t_start": 858.48,
+   "t_end": 858.54
+  },
+  {
+   "char": "三",
+   "segment_index": 70,
+   "t_start": 859.02,
+   "t_end": 859.08
+  },
+  {
+   "char": "菩",
+   "segment_index": 70,
+   "t_start": 859.32,
+   "t_end": 859.38
+  },
+  {
+   "char": "提",
+   "segment_index": 70,
+   "t_start": 859.74,
+   "t_end": 859.8
+  },
+  {
+   "char": "為",
+   "segment_index": 70,
+   "t_start": 860.1,
+   "t_end": 860.16
+  },
+  {
+   "char": "諸",
+   "segment_index": 70,
+   "t_start": 860.4,
+   "t_end": 860.46
+  },
+  {
+   "char": "眾",
+   "segment_index": 70,
+   "t_start": 860.88,
+   "t_end": 860.94
+  },
+  {
+   "char": "生",
+   "segment_index": 70,
+   "t_start": 861.06,
+   "t_end": 861.12
+  },
+  {
+   "char": "說",
+   "segment_index": 70,
+   "t_start": 861.54,
+   "t_end": 861.6
+  },
+  {
+   "char": "是",
+   "segment_index": 70,
+   "t_start": 861.84,
+   "t_end": 861.9
+  },
+  {
+   "char": "一",
+   "segment_index": 70,
+   "t_start": 862.32,
+   "t_end": 862.38
+  },
+  {
+   "char": "切",
+   "segment_index": 70,
+   "t_start": 862.5,
+   "t_end": 862.56
+  },
+  {
+   "char": "世",
+   "segment_index": 70,
+   "t_start": 862.98,
+   "t_end": 863.04
+  },
+  {
+   "char": "間",
+   "segment_index": 70,
+   "t_start": 863.22,
+   "t_end": 863.28
+  },
+  {
+   "char": "難",
+   "segment_index": 70,
+   "t_start": 863.88,
+   "t_end": 863.94
+  },
+  {
+   "char": "信",
+   "segment_index": 70,
+   "t_start": 864.06,
+   "t_end": 864.12
+  },
+  {
+   "char": "之",
+   "segment_index": 70,
+   "t_start": 864.42,
+   "t_end": 864.48
+  },
+  {
+   "char": "法",
+   "segment_index": 70,
+   "t_start": 864.9,
+   "t_end": 864.96
+  },
+  {
+   "char": "舍",
+   "segment_index": 71,
+   "t_start": 865.26,
+   "t_end": 865.32
+  },
+  {
+   "char": "利",
+   "segment_index": 71,
+   "t_start": 865.62,
+   "t_end": 865.68
+  },
+  {
+   "char": "弗",
+   "segment_index": 71,
+   "t_start": 865.92,
+   "t_end": 865.98
+  },
+  {
+   "char": "當",
+   "segment_index": 71,
+   "t_start": 866.4,
+   "t_end": 866.46
+  },
+  {
+   "char": "知",
+   "segment_index": 71,
+   "t_start": 866.58,
+   "t_end": 866.64
+  },
+  {
+   "char": "我",
+   "segment_index": 71,
+   "t_start": 867.06,
+   "t_end": 867.12
+  },
+  {
+   "char": "於",
+   "segment_index": 71,
+   "t_start": 867.6,
+   "t_end": 867.66
+  },
+  {
+   "char": "五",
+   "segment_index": 71,
+   "t_start": 867.84,
+   "t_end": 867.9
+  },
+  {
+   "char": "濁",
+   "segment_index": 71,
+   "t_start": 868.14,
+   "t_end": 868.2
+  },
+  {
+   "char": "惡",
+   "segment_index": 71,
+   "t_start": 868.62,
+   "t_end": 868.68
+  },
+  {
+   "char": "世",
+   "segment_index": 71,
+   "t_start": 868.8,
+   "t_end": 868.86
+  },
+  {
+   "char": "行",
+   "segment_index": 71,
+   "t_start": 869.34,
+   "t_end": 869.4
+  },
+  {
+   "char": "此",
+   "segment_index": 71,
+   "t_start": 869.58,
+   "t_end": 869.64
+  },
+  {
+   "char": "難",
+   "segment_index": 71,
+   "t_start": 870.12,
+   "t_end": 870.18
+  },
+  {
+   "char": "事",
+   "segment_index": 71,
+   "t_start": 870.3,
+   "t_end": 870.36
+  },
+  {
+   "char": "得",
+   "segment_index": 71,
+   "t_start": 870.9,
+   "t_end": 870.96
+  },
+  {
+   "char": "阿",
+   "segment_index": 71,
+   "t_start": 871.26,
+   "t_end": 871.32
+  },
+  {
+   "char": "耨",
+   "segment_index": 71,
+   "t_start": 871.44,
+   "t_end": 871.5
+  },
+  {
+   "char": "多",
+   "segment_index": 71,
+   "t_start": 871.98,
+   "t_end": 872.04
+  },
+  {
+   "char": "羅",
+   "segment_index": 71,
+   "t_start": 872.22,
+   "t_end": 872.28
+  },
+  {
+   "char": "三",
+   "segment_index": 71,
+   "t_start": 872.76,
+   "t_end": 872.82
+  },
+  {
+   "char": "藐",
+   "segment_index": 71,
+   "t_start": 872.94,
+   "t_end": 873.0
+  },
+  {
+   "char": "三",
+   "segment_index": 71,
+   "t_start": 873.48,
+   "t_end": 873.54
+  },
+  {
+   "char": "菩",
+   "segment_index": 71,
+   "t_start": 873.72,
+   "t_end": 873.78
+  },
+  {
+   "char": "提",
+   "segment_index": 71,
+   "t_start": 874.14,
+   "t_end": 874.2
+  },
+  {
+   "char": "為",
+   "segment_index": 71,
+   "t_start": 874.5,
+   "t_end": 874.56
+  },
+  {
+   "char": "一",
+   "segment_index": 71,
+   "t_start": 874.92,
+   "t_end": 874.98
+  },
+  {
+   "char": "切",
+   "segment_index": 71,
+   "t_start": 875.1,
+   "t_end": 875.16
+  },
+  {
+   "char": "世",
+   "segment_index": 71,
+   "t_start": 875.58,
+   "t_end": 875.64
+  },
+  {
+   "char": "間",
+   "segment_index": 71,
+   "t_start": 875.76,
+   "t_end": 875.82
+  },
+  {
+   "char": "說",
+   "segment_index": 71,
+   "t_start": 876.3,
+   "t_end": 876.36
+  },
+  {
+   "char": "此",
+   "segment_index": 71,
+   "t_start": 876.6,
+   "t_end": 876.66
+  },
+  {
+   "char": "難",
+   "segment_index": 71,
+   "t_start": 877.14,
+   "t_end": 877.2
+  },
+  {
+   "char": "信",
+   "segment_index": 71,
+   "t_start": 877.38,
+   "t_end": 877.44
+  },
+  {
+   "char": "之",
+   "segment_index": 71,
+   "t_start": 877.74,
+   "t_end": 877.8
+  },
+  {
+   "char": "法",
+   "segment_index": 71,
+   "t_start": 878.16,
+   "t_end": 878.22
+  },
+  {
+   "char": "是",
+   "segment_index": 71,
+   "t_start": 878.52,
+   "t_end": 878.58
+  },
+  {
+   "char": "為",
+   "segment_index": 71,
+   "t_start": 878.88,
+   "t_end": 878.94
+  },
+  {
+   "char": "甚",
+   "segment_index": 71,
+   "t_start": 879.18,
+   "t_end": 879.24
+  },
+  {
+   "char": "難",
+   "segment_index": 71,
+   "t_start": 879.72,
+   "t_end": 879.78
+  },
+  {
+   "char": "佛",
+   "segment_index": 72,
+   "t_start": 879.96,
+   "t_end": 880.02
+  },
+  {
+   "char": "說",
+   "segment_index": 72,
+   "t_start": 880.26,
+   "t_end": 880.32
+  },
+  {
+   "char": "此",
+   "segment_index": 72,
+   "t_start": 880.68,
+   "t_end": 880.74
+  },
+  {
+   "char": "經",
+   "segment_index": 72,
+   "t_start": 881.16,
+   "t_end": 881.22
+  },
+  {
+   "char": "已",
+   "segment_index": 72,
+   "t_start": 881.52,
+   "t_end": 881.58
+  },
+  {
+   "char": "舍",
+   "segment_index": 72,
+   "t_start": 881.88,
+   "t_end": 881.94
+  },
+  {
+   "char": "利",
+   "segment_index": 72,
+   "t_start": 882.12,
+   "t_end": 882.18
+  },
+  {
+   "char": "弗",
+   "segment_index": 72,
+   "t_start": 882.6,
+   "t_end": 882.66
+  },
+  {
+   "char": "及",
+   "segment_index": 72,
+   "t_start": 883.02,
+   "t_end": 883.08
+  },
+  {
+   "char": "諸",
+   "segment_index": 72,
+   "t_start": 883.2,
+   "t_end": 883.26
+  },
+  {
+   "char": "比",
+   "segment_index": 72,
+   "t_start": 883.74,
+   "t_end": 883.8
+  },
+  {
+   "char": "丘",
+   "segment_index": 72,
+   "t_start": 883.98,
+   "t_end": 884.04
+  },
+  {
+   "char": "一",
+   "segment_index": 72,
+   "t_start": 884.52,
+   "t_end": 884.58
+  },
+  {
+   "char": "切",
+   "segment_index": 72,
+   "t_start": 884.7,
+   "t_end": 884.76
+  },
+  {
+   "char": "世",
+   "segment_index": 72,
+   "t_start": 885.12,
+   "t_end": 885.18
+  },
+  {
+   "char": "間",
+   "segment_index": 72,
+   "t_start": 885.36,
+   "t_end": 885.42
+  },
+  {
+   "char": "天",
+   "segment_index": 72,
+   "t_start": 886.02,
+   "t_end": 886.08
+  },
+  {
+   "char": "人",
+   "segment_index": 72,
+   "t_start": 886.2,
+   "t_end": 886.26
+  },
+  {
+   "char": "阿",
+   "segment_index": 72,
+   "t_start": 886.68,
+   "t_end": 886.74
+  },
+  {
+   "char": "修",
+   "segment_index": 72,
+   "t_start": 886.98,
+   "t_end": 887.04
+  },
+  {
+   "char": "羅",
+   "segment_index": 72,
+   "t_start": 887.28,
+   "t_end": 887.34
+  },
+  {
+   "char": "等",
+   "segment_index": 72,
+   "t_start": 887.82,
+   "t_end": 887.88
+  },
+  {
+   "char": "聞",
+   "segment_index": 72,
+   "t_start": 888.18,
+   "t_end": 888.24
+  },
+  {
+   "char": "佛",
+   "segment_index": 72,
+   "t_start": 888.42,
+   "t_end": 888.48
+  },
+  {
+   "char": "所",
+   "segment_index": 72,
+   "t_start": 888.78,
+   "t_end": 888.84
+  },
+  {
+   "char": "說",
+   "segment_index": 72,
+   "t_start": 889.08,
+   "t_end": 889.14
+  },
+  {
+   "char": "歡",
+   "segment_index": 72,
+   "t_start": 889.62,
+   "t_end": 889.68
+  },
+  {
+   "char": "喜",
+   "segment_index": 72,
+   "t_start": 889.86,
+   "t_end": 889.92
+  },
+  {
+   "char": "信",
+   "segment_index": 72,
+   "t_start": 890.28,
+   "t_end": 890.34
+  },
+  {
+   "char": "受",
+   "segment_index": 72,
+   "t_start": 890.64,
+   "t_end": 890.7
+  },
+  {
+   "char": "作",
+   "segment_index": 72,
+   "t_start": 890.94,
+   "t_end": 891.0
+  },
+  {
+   "char": "禮",
+   "segment_index": 72,
+   "t_start": 891.54,
+   "t_end": 891.6
+  },
+  {
+   "char": "而",
+   "segment_index": 72,
+   "t_start": 891.78,
+   "t_end": 891.84
+  },
+  {
+   "char": "去",
+   "segment_index": 72,
+   "t_start": 892.08,
+   "t_end": 892.14
+  }
+ ],
+ "offtext": [
+  [
+   26.94,
+   60.66,
+   "lotus_pool_invocation (corpus)"
+  ],
+  [
+   894.72,
+   899.46,
+   "拔一切業障根本得生淨土陀羅尼"
+  ],
+  [
+   899.82,
+   900,
+   "rebirth_mantra (corpus)"
+  ]
+ ]
+}

@@ -203,6 +203,11 @@ PYTHONPATH=. python tools/asr_run.py --engines sensevoice paraformer-streaming z
     whisper-large-v3 whisper-large-v3-prompt --recs all
 PYTHONPATH=. python tools/asr_eval.py                         # tables above
 PYTHONPATH=. python -m tools.eval_tracker data/asr_out/*.jsonl   # st1's tracker metrics
+# §9-§10: arrival-clock dumps, scoreboard, size ladder (GPU work on the RTX 3060 only)
+PYTHONPATH=. python tools/asr_ladder.py dumps --split dev test   # data/asr_out/arrival/, RAM/VRAM-budgeted
+PYTHONPATH=. python tools/asr_ladder.py bench                    # idle box only: RTF / lag / RSS / VRAM
+PYTHONPATH=. python tools/asr_ladder.py table --split dev test
+PYTHONPATH=. python tools/asr_score.py --split dev --out data/asr_out/arrival sensevoice@partial_every_s=None ...
 ```
 
 Live: `get_engine("default").stream(mic_source())`. Knobs (`SegmenterConfig`): `max_seg_s` (latency vs
@@ -231,3 +236,223 @@ and amitabha_sutra-tts.
 * TTS audio is speaking style, not monotone chant. Mantra pronunciations follow the corpus `readings`
   via homophone substitution.
 * RTFs were measured on a loaded machine (see §3).
+
+## 9. Round 2 (2026-12-06): bigger models and front-ends
+
+Question: can a larger GPU model, or a clean-up stage in front of SenseVoice, beat sherpa SenseVoice-small
+on chanting, especially group chanting with wooden fish and bells, and mantras? The round started with a
+budget of peak RSS ≤ 8 GB and peak VRAM ≤ 4 GB for the whole app process. The user then lifted the cap and
+asked for a **size ladder** instead ("test different size models so that I can decide how much I can
+downgrade the model"). The model comparison is therefore in §10. This section keeps the shared protocol,
+the candidate notes and the front-end results.
+
+### 9.1 Protocol
+
+* **DEV** = the recordings of §2 (used for all choices below). **TEST** = st2's held-out real Fo Guang Shan
+  recordings (`*-fgs*.wav`, GT by st2: SenseVoice CTC forced alignment of the corpus text, see
+  `tools/testset_fgs/README.md`). Nothing was tuned on TEST. TEST numbers are kept apart (§10).
+* Main metric: st1's tracker (`tools/eval_tracker.py`, whole 24-text corpus): **acc** = share of time the
+  displayed passage is the one being chanted, **wrong** = jumps to a non-adjacent passage, **lat_med** =
+  median display delay. Also SERf/lat50 (§3), out-of-corpus false display (`eval_tracker --ooc`), and
+  hallucinated chars/min on the no-voice files. One scoreboard: `tools/asr_score.py --split dev|test`.
+* **Clock.** `t_emit` normally includes measured wall-clock compute (§3). During this round the 12-thread
+  box ran st1's tracker sweeps, st2's test-set build and many of my engines at once (load 11–55). Even
+  SenseVoice then ran at RTF > 1, so its finals arrived seconds late and tracker accuracy collapsed for
+  reasons unrelated to the model. The tables therefore use **`asr_run.py --clock arrival`**: `t_emit` =
+  arrival time of the newest audio the engine had when it emitted, i.e. an infinitely fast machine. This
+  compares transcript content and segmentation latency fairly. Compute is measured separately on an idle
+  box (§10.1): RTF, and the extra lag compute adds to each final, which must stay well under the 3 s
+  segment length for live use. Arrival-clock dumps live in `data/asr_out/arrival/` (the single source for
+  all §9–§10 comparisons); `data/asr_out/` keeps wall-clock dumps made on an idle box.
+* Memory: `asr_run.py` logs process peak RSS (`ru_maxrss`) and peak per-process GPU memory (NVML, i.e.
+  what nvidia-smi shows, CUDA context included), one engine per process. GPU engines can cap the torch
+  allocator with `vram_gb` (minus 0.45 GB context; default: no cap). GPU work runs on the RTX 3060 only,
+  pinned by UUID; it is shared with the system ollama service, which loads 5.1 GB on demand. The machine's
+  GTX 1060 is never used.
+
+### 9.2 Candidates (all Apache-2.0 / MIT weights)
+
+| engine (`get_engine` name) | model | params | runtime | how it runs here |
+|---|---|---|---|---|
+| `sensevoice` (baseline) | SenseVoiceSmall int8 | 234 M | sherpa-onnx CPU | 3 s gate segments, CTC |
+| `sensevoice@left_context_s=N` | same | | | **new**: each final also decodes the N s of already-committed audio before the segment; those tokens are dropped (no extra latency, ~1.5–2× compute) |
+| `qwen3-asr-0.6b` | Qwen3-ASR-0.6B (Jan 2026) | 0.8 B | transformers, bf16 GPU | AuT encoder + Qwen3 LLM decoder, per segment, no timestamps |
+| `qwen3-asr-1.7b` | Qwen3-ASR-1.7B | 2.0 B | transformers bf16 GPU | under the 4 GB cap only `@quant=int4` (bitsandbytes nf4) fitted: 1.5 GB VRAM but 1.4–3 s per 3 s clip, so the ladder runs bf16 |
+| `fun-asr-nano` | Fun-ASR-Nano-2512 (Dec 2025) | 0.8 B | transformers, bf16 GPU | LLM decoder |
+| `firered-aed` / `firered-ctc` | FireRedASR2-AED (Mar 2026) | 1.18 B / 0.72 B | torch, bf16 GPU (repo cloned) | attention decoder beam 3 / greedy CTC head only (decoder not loaded). The upstream loader peaked at 10 GB RSS; `_load_lowmem` (mmap + empty-weight init) brings it to ~4–6 GB |
+| `paraformer-large` | SeACo-Paraformer-large | 247 M | FunASR torch GPU | non-autoregressive, char timestamps |
+| `whisper-large-v3-turbo` | Whisper large-v3-turbo | 809 M | faster-whisper fp16 | with the §5 hallucination filters |
+| `dolphin-small` | Dolphin small (DataoceanAI) | 372 M | torch GPU | CTC-attention, zh-CN, beam 5 |
+| `sensevoice@frontend=X` | X ∈ demucs (htdemucs vocals), hpss (librosa median-filter HPSS), gtcrn (sherpa-onnx denoiser) | | | segment audio cleaned before decoding (`sutra_trans/asr/frontend.py`) |
+
+All LLM/AED outputs pass the §5 rejection rules (zh caption blacklist, char-rate, repetition) and the
+filler filter. Context/hotword prompts for Qwen3-ASR were tried on clips and dropped: with
+"般若波罗蜜多心经" as context the model output the prompt verbatim on two of three temple-mix clips (the
+same parroting as whisper's prompt, §5.4).
+
+### 9.3 SenseVoice variants and front-ends (DEV, arrival clock, finals only)
+
+| engine | HS lay1 | HS lay2 | HS twread | HS lay1_temple | GCM tts | GCM tts_temple | AMI tts | **mean acc** | wrong | lat_med | SERf | lat50 | OOC false-disp | noise ch/min | nianfo-chilin_group right/any | shurangama-hsuanhua right/any |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| sensevoice | 0.89 | 0.90 | 0.91 | 0.87 | 0.89 | 0.37 | 0.95 | **0.825** | 2 | 0.2 | 0.30 | 1.7 | 0.00 | 0.5 | 0.57/0.57 | 0.52/0.52 |
+| sensevoice@left_context_s=1.5 | 0.89 | 0.90 | 0.91 | 0.88 | 0.94 | 0.36 | 0.95 | **0.831** | 0 | 0.2 | 0.24 | 1.8 | 0.00 | 0.0 | 0.73/0.73 | 0.67/0.67 |
+| sensevoice@left_context_s=3.0 | 0.89 | 0.90 | 0.91 | 0.88 | 0.96 | 0.39 | 0.95 | **0.838** | 8 | 0.2 | 0.23 | 1.8 | 0.01 | 0.0 | 0.71/0.71 | 0.21/0.21 |
+| sensevoice@max_seg_s=4.5 | 0.87 | 0.87 | 0.86 | 0.89 | 0.89 | 0.36 | 0.95 | **0.812** | 1 | 0.3 | 0.25 | 2.2 | 0.03 | 0.0 | 0.63/0.63 | 0.00/0.00 |
+| sensevoice@frontend=gtcrn | 0.87 | 0.90 | 0.91 | 0.53 | 0.88 | 0.04 | 0.95 | **0.726** | 13 | 0.3 | 0.35 | 1.7 | 0.00 | 0.5 | 0.00/0.00 | 0.00/0.00 |
+| sensevoice@frontend=demucs | 0.89 | 0.88 | 0.91 | 0.81 | 0.92 | 0.00 | 0.95 | **0.765** | 0 | 0.3 | 0.31 | 1.7 | 0.00 | 0.0 | 0.61/0.61 | 0.00/0.00 |
+| sensevoice@frontend=hpss | 0.39 | 0.35 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | **0.106** | 3 | 0.5 | 0.86 | 1.5 | 0.03 | 0.0 | 0.62/0.62 | 0.00/0.00 |
+
+* **Left context** (`left_context_s`: re-decode the last N s of committed audio with each segment and keep
+  only the new tokens) is the one change that helps. 1.5 s: acc 0.825 → 0.831, wrong jumps 2 → 0, SERf
+  0.30 → 0.24, and on the partly-in-corpus recordings 0.57 → 0.73 and 0.52 → 0.67. CPU cost is ×1.5 (RTF 0.04
+  → 0.06, §10.2), with no added latency. 3 s raises the mean a little more (0.838) but brings 8 wrong jumps
+  and loses hsuanhua (0.21), so 1.5 s is the setting.
+* **Longer segments** (`max_seg_s` 4.5): 0.812 and +0.5 s ASR latency (lat50 2.2 s). No gain.
+* **Front-ends hurt**:
+  * Demucs vocal separation (htdemucs on the GPU, +1.7 GB RAM) drops GCM temple from 0.37 to 0.00. A likely
+    cause, not checked: a music-trained separator puts sustained group chanting partly into the
+    "accompaniment".
+  * The GTCRN denoiser makes mantra-with-instruments (0.04) and lay1_temple (0.53) worse, with 13 wrong jumps.
+  * Median-filter HPSS (harmonic part, margin 2) collapses recognition (0.106). It keeps only the strongly
+    harmonic energy and so probably discards consonants and onsets along with the percussion.
+  The wooden fish and bells are less of a problem for SenseVoice than these clean-up stages are.
+
+## 10. Model size ladder (2026-12-06, no memory cap)
+
+The user's question: *how far can the ASR model be downgraded before following suffers?* Twenty rungs, from
+a 48 M-parameter CTC model to 2 B-parameter LLM-ASR, each run alone in its own process. The machine has a
+12-thread CPU, 31 GB RAM, and an RTX 3060 12 GB shared with the system ollama service (5.1 GB on demand).
+The GTX 1060 was not used. Code: `tools/asr_ladder.py` (`dumps`, `bench`, `table`).
+
+### 10.1 Method
+
+* **Tracker accuracy**: arrival-clock dumps (§9.1) in `data/asr_out/arrival/`. Every rung emits **finals only**
+  (the GPU engines have no partials; SenseVoice's 0.5 s partials are switched off to match). Scored with
+  `tools/asr_score.py`.
+  * DEV = the 7 GT recordings for acc / wrong / lat_med.
+  * Out-of-corpus false display (OOC fd) = mean over `lingyin-group`, `temple-jadebuddha_group`,
+    `names-mycompass_monk`, `congregation-bodawei_420s`.
+  * `nianfo-chilin_group` (group 南無阿彌陀佛, probably Cantonese) and `shurangama-hsuanhua` (a talk with
+    Shurangama chanting) are partly in the corpus. They are scored as the share of time the right text is shown.
+* **Speed and memory**: `tools/asr_ladder.py bench`, one process per rung and device, on the first 120 s of
+  `heart_sutra-lay1_temple` (temple mix), wall clock, on an idle box (load 2–6, logged per row in
+  `data/asr_out/ladder_bench.jsonl`).
+  * CPU = all GPUs hidden, 4 threads (onnxruntime `num_threads`, torch `set_num_threads`, CTranslate2
+    `cpu_threads`). Torch models run fp32 on CPU; faster-whisper runs int8.
+  * GPU = RTX 3060 in the precision given under runtime.
+  * **Final lag** = compute time between the arrival of the audio that closes a segment and the emission
+    of its final (p95). It adds to the segmentation latency in lat_med. RTF > 1 means the lag grows without
+    bound: such runs are marked "not live".
+  * Peak RSS is the process maximum (`ru_maxrss`); peak VRAM is the per-process NVML figure (as
+    nvidia-smi shows it, CUDA context included).
+* Params are counted from the weight files (int8 ONNX: initializer elements; Whisper: model card). Disk is
+  the size of the weight files as loaded. FireRed-CTC reads only the encoder and CTC head out of the 4.5 GB
+  checkpoint.
+
+### 10.2 DEV ladder
+
+| rung | params M | disk MB | runtime | dev acc | dev wrong | dev lat_med | dev OOC fd | RTF CPU (4 thr) | RTF RTX 3060 | final lag p95 GPU / CPU s | peak RSS GB GPU / CPU run | peak VRAM GB |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| zipformer-ctc-small | 48 | 60 | sherpa-onnx int8 CPU | **0.736** | 0 | 0.3 | 0.00 | 0.02 | – | – / 0.06 | 0.3 | 0 |
+| zipformer-multi | 67 | 73 | sherpa-onnx int8 CPU, streaming | **0.691** | 1 | 0.8 | 0.00 | 0.07 | – | – / 0.03 | 0.2 | 0 |
+| zipformer-streaming | 156 | 160 | sherpa-onnx int8 CPU, streaming | **0.692** | 3 | 0.9 | 0.00 | 0.10 | – | – / 0.04 | 0.3 | 0 |
+| paraformer-streaming | 216 | 226 | sherpa-onnx int8 CPU, streaming | **0.709** | 7 | 0.7 | 0.00 | 0.07 | – | – / 0.05 | 0.4 | 0 |
+| sensevoice | 234 | 228 | sherpa-onnx int8 CPU | **0.825** | 2 | 0.2 | 0.00 | 0.04 | – | – / 0.12 | 0.4 | 0 |
+| sensevoice@left_context_s=1.5 | 234 | 228 | sherpa-onnx int8 CPU | **0.831** | 0 | 0.2 | 0.00 | 0.06 | – | – / 0.17 | 0.4 | 0 |
+| funasr-sensevoice | 234 | 893 | FunASR torch fp32 | **0.820** | 0 | 0.2 | 0.00 | 0.07 | 0.03 | 0.08 / 0.23 | 3.2 / 3.0 | 1.1 |
+| whisper-tiny | 39 | 72 | faster-whisper fp32 | **0.617** | 10 | 0.2 | 0.00 | 0.14 | 0.02 | 0.05 / 0.33 | 1.2 / 1.2 | 0.4 |
+| whisper-base | 74 | 138 | faster-whisper fp32 | **0.612** | 2 | 0.2 | 0.00 | 0.23 | 0.04 | 0.07 / 0.63 | 1.4 / 1.2 | 0.6 |
+| whisper-small | 244 | 461 | faster-whisper fp32 | **0.629** | 2 | 0.3 | 0.00 | 0.61 | 0.07 | 0.18 / 1.77 | 2.1 / 1.8 | 1.4 |
+| paraformer-large | 247 | 944 | FunASR torch fp32 | **0.774** | 11 | 0.2 | 0.09 | 0.07 | 0.04 | 0.10 / 0.22 | 3.5 / 3.3 | 1.1 |
+| dolphin-small | 372 | 1421 | dolphin torch fp32 | **0.645** | 0 | 0.3 | 0.00 | 0.14 | 0.06 | 0.15 / 0.42 | 5.6 / 5.5 | 1.9 |
+| firered-ctc | 722 | 4512 | torch bf16 | **0.733** | 10 | 0.4 | 0.00 | 0.23 | 0.02 | 0.04 / 0.66 | 4.0 / 3.8 | 1.7 |
+| whisper-medium | 769 | 1457 | faster-whisper fp32 | **0.677** | 1 | 0.2 | 0.01 | 2.51 | 0.18 | 0.48 / 174.71 | 4.6 / 3.5 | 3.9 |
+| qwen3-asr-0.6b | 782 | 1492 | transformers bf16 | **0.778** | 11 | 0.2 | 0.00 | 0.31 | 0.08 | 0.33 / 1.23 | 2.8 / 5.6 | 1.6 |
+| whisper-large-v3-turbo | 809 | 1542 | faster-whisper fp16 | **0.678** | 8 | 0.3 | 0.06 | 3.00 | 0.12 | 0.29 / 237.27 | 2.5 / 3.0 | 2.2 |
+| fun-asr-nano | 830 | 1583 | transformers bf16 | **0.769** | 6 | 0.2 | 0.30 | 0.35 | 0.09 | 0.35 / 1.37 | 2.9 / 5.9 | 1.7 |
+| firered-aed | 1183 | 4512 | torch bf16, beam 3 | **0.806** | 0 | 0.2 | 0.03 | 0.97 | 0.11 | 0.22 / 30.12 | 5.6 / 5.5 | 2.6 |
+| whisper-large-v3 | 1550 | 2944 | faster-whisper fp16 | **0.724** | 0 | 0.3 | 0.00 | 4.90 | 0.18 | 0.55 / 462.41 | 3.9 / 4.9 | 4.0 |
+| qwen3-asr-1.7b | 2038 | 3887 | transformers bf16 | **0.838** | 7 | 0.2 | 0.27 | 1.33 | 0.09 | 0.35 / 49.51 | 5.1 / 12.6 | 4.0 |
+
+Notes:
+* Every rung on the 3060 stays under 4.1 GB VRAM.
+* The Whisper tiny/base/small/medium dumps and GPU bench ran fp32: they were started before the GTX 1060
+  was ruled out, and Pascal has no fast fp16. On the 3060, fp16 would roughly halve their VRAM and RTF;
+  their accuracy is unaffected.
+* CPU RTF > 1 (Whisper medium and larger, Qwen3-1.7B) is measured on the 2-minute clip only. Those rungs
+  are not live on CPU.
+
+Accuracy per DEV recording, ASR sentence error rate (SERf, §3), hallucination on the no-voice files, and
+the partly-in-corpus recordings (share of time the right text is shown; "any" = share of time any
+passage is shown, when it differs):
+
+| rung | HS lay1 | HS lay2 | HS twread | HS lay1_temple | GCM tts | GCM tts_temple | AMI tts | SERf | noise ch/min | chilin: nianfo shown | hsuanhua: shurangama shown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| zipformer-ctc-small | 0.86 | 0.87 | 0.90 | 0.66 | 0.88 | 0.00 | 0.98 | 0.41 | 0.0 | 0.00 | 0.00 |
+| zipformer-multi | 0.84 | 0.83 | 0.84 | 0.58 | 0.80 | 0.00 | 0.96 | 0.40 | 0.0 | 0.00 | 0.00 |
+| zipformer-streaming | 0.84 | 0.83 | 0.83 | 0.57 | 0.81 | 0.00 | 0.96 | 0.37 | 0.0 | 0.00 | 0.00 |
+| paraformer-streaming | 0.86 | 0.87 | 0.84 | 0.56 | 0.82 | 0.06 | 0.96 | 0.41 | 0.0 | 0.00 | 0.00 |
+| sensevoice | 0.89 | 0.90 | 0.91 | 0.87 | 0.89 | 0.37 | 0.95 | 0.30 | 0.5 | 0.57 | 0.52 |
+| sensevoice@left_context_s=1.5 | 0.89 | 0.90 | 0.91 | 0.88 | 0.94 | 0.36 | 0.95 | 0.24 | 0.0 | 0.73 | 0.67 |
+| funasr-sensevoice | 0.89 | 0.90 | 0.91 | 0.86 | 0.91 | 0.33 | 0.95 | 0.29 | 0.0 | 0.54 | 0.54 |
+| whisper-tiny | 0.82 | 0.80 | 0.91 | 0.00 | 0.82 | 0.00 | 0.97 | 0.58 | 37.6 | 0.00 | 0.00 |
+| whisper-base | 0.77 | 0.74 | 0.90 | 0.00 | 0.88 | 0.00 | 0.98 | 0.55 | 49.8 | 0.00 | 0.00 |
+| whisper-small | 0.81 | 0.84 | 0.90 | 0.00 | 0.90 | 0.00 | 0.95 | 0.45 | 5.9 | 0.00 | 0.00 |
+| paraformer-large | 0.88 | 0.90 | 0.91 | 0.69 | 0.91 | 0.16 | 0.98 | 0.34 | 36.6 | 0.34 | 0.00 |
+| dolphin-small | 0.78 | 0.86 | 0.91 | 0.19 | 0.85 | 0.00 | 0.94 | 0.45 | 0.0 | 0.00 | 0.00 |
+| firered-ctc | 0.85 | 0.87 | 0.90 | 0.42 | 0.94 | 0.19 | 0.95 | 0.43 | 0.0 | 0.00 | 0.00 |
+| whisper-medium | 0.88 | 0.89 | 0.91 | 0.16 | 0.93 | 0.00 | 0.98 | 0.41 | 5.9 | 0.00 | 0.00 |
+| qwen3-asr-0.6b | 0.85 | 0.86 | 0.91 | 0.77 | 0.90 | 0.19 | 0.98 | 0.29 | 0.0 | 0.00 | 0.00 |
+| whisper-large-v3-turbo | 0.74 | 0.86 | 0.89 | 0.35 | 0.92 | 0.00 | 0.98 | 0.41 | 39.5 | 0.00 | 0.00 |
+| fun-asr-nano | 0.88 | 0.88 | 0.91 | 0.64 | 0.92 | 0.18 | 0.98 | 0.35 | 0.0 | 0.73 | 0.00 (any 0.55) |
+| firered-aed | 0.86 | 0.89 | 0.91 | 0.77 | 0.93 | 0.34 | 0.95 | 0.30 | 0.0 | 0.00 | 0.00 |
+| whisper-large-v3 | 0.87 | 0.88 | 0.91 | 0.47 | 0.97 | 0.00 | 0.98 | 0.39 | 27.3 | 0.00 | 0.00 |
+| qwen3-asr-1.7b | 0.87 | 0.90 | 0.91 | 0.81 | 0.91 | 0.48 | 0.98 | 0.25 | 0.0 | 0.51 | 0.04 (any 0.44) |
+
+### 10.3 Findings (DEV)
+
+1. **Size does not buy tracker accuracy.** SenseVoice-small (234 M, int8, CPU, 0.4 GB RAM, RTF 0.04) is at
+   the top: 0.825, and **0.831 with no wrong jumps** with 1.5 s left context. Of the 11 larger rungs, only
+   Qwen3-ASR-1.7B has a higher mean (0.838).
+2. **Qwen3-ASR-1.7B is the only upgrade, and it has a catch.** It is the best on the hardest case, group
+   mantra with instruments (GCM tts_temple 0.48 vs SenseVoice 0.37), and on lay1_temple (0.81). But it
+   makes 7 wrong jumps and shows corpus text on out-of-corpus chanting 27% of the time (0.64 on one clip). It
+   needs a GPU: about 4 GB VRAM. On CPU it reaches only RTF 1.33 with 12.6 GB RAM. Its smaller sibling
+   Qwen3-ASR-0.6B (0.778, 11 wrong) does not have the benefit.
+3. **FireRed-AED (1.18 B) is the safe large model**: 0.806, 0 wrong, OOC fd 0.03, GCM temple 0.34. It is no
+   better than SenseVoice and is GPU-only in practice (CPU RTF 0.97).
+4. **The floor is the 48 M zipformer-CTC** (`zipformer-ctc-small`: 60 MB, 0.3 GB RAM, RTF 0.02). It scores
+   0.736 with 0 wrong jumps, 0 OOC display and no hallucination. It is as good as models 15–32× its size
+   (FireRed-CTC 0.733, Whisper large-v3 0.724). It loses on the temple mixes (lay1_temple 0.66, GCM temple
+   0.00) and on the partly-in-corpus recordings (0).
+5. **The streaming models are worse than the small offline CTC** despite being larger. zipformer
+   transducers (67 M, 156 M) and the streaming Paraformer (216 M) score 0.69–0.71. Their median display
+   latency is also higher (lat_med 0.7–0.9 s vs 0.2–0.3 s for the segment models), although they emit
+   characters as soon as they are decoded.
+6. **Whisper is not competitive at any size**:
+   * 0.61–0.72 from tiny to large-v3, and 0.00 on GCM temple at every size;
+   * 27–50 hallucinated chars/min on drums and bells (tiny, base, turbo, large-v3) despite the §5 filters;
+   * not live on CPU from medium up.
+7. **Quantisation is free**: SenseVoice int8 ONNX (228 MB, 0.4 GB RAM) scores 0.825, the fp32 torch model
+   (893 MB, 3 GB RAM) 0.820. A GPU barely helps a model this size (RTF 0.04 int8 CPU vs 0.03 fp32 GPU).
+8. **LLM decoders are the false-display risk.** Out-of-corpus display is ~0 for CTC and AED models, thanks
+   to st1's tracker gate. It is 0.30 for Fun-ASR-Nano and 0.27 for Qwen3-1.7B, and 0.06–0.09 for Whisper
+   turbo and Paraformer-large: these models produce fluent, corpus-like text from unrelated chanting.
+
+**Downgrade path (DEV; to be confirmed on TEST, §10.4):**
+
+| tier | engine | needs | DEV acc | loses |
+|---|---|---|---|---|
+| upgrade (GPU) | `qwen3-asr-1.7b` | GPU ≥ 4.5 GB, 5 GB RAM | 0.838 | +0.11 on mantra with instruments, but 7 wrong jumps and OOC display 0.27 |
+| default | `sensevoice@left_context_s=1.5` | CPU, 0.4 GB RAM | 0.831 | – |
+| default, cheaper | `sensevoice` | CPU, 0.4 GB RAM | 0.825 | 2 wrong jumps; SERf 0.30 vs 0.24 |
+| minimum | `zipformer-ctc-small` | CPU, 0.3 GB RAM, 60 MB | 0.736 | temple/instrument recordings and Cantonese/partly-in-corpus chanting |
+
+Nothing in between is worth it. The other rungs from 67 M to 1.5 B score 0.61–0.81: none beats SenseVoice,
+and the only cheaper ones (the streaming zipformers, 0.2–0.3 GB RAM) score 0.69.
+
+### 10.4 TEST ladder
+
+Pending: st2's held-out Fo Guang Shan test set (with `TEST_OOC.txt`) is being rebuilt. Rerun with
+`tools/asr_ladder.py dumps --split test` and `table --split dev test` once the clips are final. Nothing
+above was tuned on TEST.

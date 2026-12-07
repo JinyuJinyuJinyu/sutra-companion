@@ -22,8 +22,18 @@ from .base import SAMPLE_RATE, AsrEngine, AsrEvent, read_jsonl, write_jsonl
 _REGISTRY: dict[str, tuple[str, str, dict[str, Any]]] = {
     # sherpa-onnx (onnxruntime, CPU; no torch): the deployable family
     "sensevoice": ("sutra_trans.asr.sherpa_engines", "sensevoice", {}),
+    # same model, frame posteriors for the acoustic tracker (AsrEvent.post)
+    "sensevoice-post": ("sutra_trans.asr.sv_post", "SvPostEngine", {}),
+    # model-size ladder of CTC posterior front-ends (sutra_trans/asr/ctc_post.py), smallest first
+    "zipformer-ctc-small-post": ("sutra_trans.asr.ctc_post", "ctc_post_engine", {"model": "zipformer-ctc-small"}),
+    "dolphin-base-post": ("sutra_trans.asr.ctc_post", "ctc_post_engine", {"model": "dolphin-base"}),
+    "dolphin-small-post": ("sutra_trans.asr.ctc_post", "ctc_post_engine", {"model": "dolphin-small"}),
+    "zipformer-ctc-post": ("sutra_trans.asr.ctc_post", "ctc_post_engine", {"model": "zipformer-ctc"}),
+    "sensevoice-fp32-post": ("sutra_trans.asr.ctc_post", "ctc_post_engine", {"model": "sensevoice-fp32"}),
+    "firered-ctc-post": ("sutra_trans.asr.ctc_post", "ctc_post_engine", {"model": "firered-ctc"}),
     "paraformer-streaming": ("sutra_trans.asr.sherpa_engines", "paraformer_streaming", {}),
     "zipformer-streaming": ("sutra_trans.asr.sherpa_engines", "zipformer_streaming", {}),
+    "zipformer-ctc-small": ("sutra_trans.asr.sherpa_engines", "zipformer_ctc", {}),
     "zipformer-multi": ("sutra_trans.asr.sherpa_engines", "zipformer_streaming",
                         {"model_dir": "sherpa-onnx-streaming-zipformer-multi-zh-hans-int8-2023-12-13"}),
     "zipformer-multi-hw": ("sutra_trans.asr.sherpa_engines", "zipformer_streaming",
@@ -34,12 +44,26 @@ _REGISTRY: dict[str, tuple[str, str, dict[str, Any]]] = {
     "funasr-paraformer-streaming": ("sutra_trans.asr.funasr_engines", "paraformer_streaming", {}),
     # faster-whisper (CTranslate2; GPU if available)
     "whisper-large-v3": ("sutra_trans.asr.whisper_engine", "whisper", {"model": "large-v3"}),
+    "whisper-medium": ("sutra_trans.asr.whisper_engine", "whisper", {"model": "medium"}),
     "whisper-small": ("sutra_trans.asr.whisper_engine", "whisper", {"model": "small"}),
+    "whisper-base": ("sutra_trans.asr.whisper_engine", "whisper", {"model": "base"}),
     "whisper-tiny": ("sutra_trans.asr.whisper_engine", "whisper", {"model": "tiny"}),
     "whisper-large-v3-prompt": ("sutra_trans.asr.whisper_engine", "whisper",
                                 {"model": "large-v3", "prompt": "heart_sutra"}),
+    "whisper-large-v3-turbo": ("sutra_trans.asr.whisper_engine", "whisper", {"model": "large-v3-turbo"}),
+    # GPU candidates (torch; docs/ASR_EVAL.md section 9)
+    "paraformer-large": ("sutra_trans.asr.funasr_engines", "paraformer_large", {}),
+    "qwen3-asr-0.6b": ("sutra_trans.asr.hf_engines", "llm_asr", {"model": "qwen3-asr-0.6b"}),
+    "qwen3-asr-1.7b": ("sutra_trans.asr.hf_engines", "llm_asr", {"model": "qwen3-asr-1.7b"}),
+    "fun-asr-nano": ("sutra_trans.asr.hf_engines", "llm_asr", {"model": "fun-asr-nano"}),
+    "firered-aed": ("sutra_trans.asr.firered_engine", "firered_aed", {}),
+    "firered-ctc": ("sutra_trans.asr.firered_engine", "firered_aed", {"mode": "ctc"}),
+    "dolphin-small": ("sutra_trans.asr.hf_engines", "dolphin_asr", {"model": "small"}),
 }
-DEFAULT_ENGINE = "sensevoice"  # provisional; see docs/ASR_EVAL.md for the evaluated recommendation
+# SenseVoice frame posteriors -> the frame-synchronous tracker: best on the held-out FGS test set
+# (recitation acc 0.876 vs 0.810 for SenseVoice text, docs/TRACKER_EVAL.md); user's decision 2026-12-07.
+DEFAULT_ENGINE = "sensevoice-post"
+TEXT_ENGINE = "sensevoice"       # text path (syllable tracker): the low-power fallback
 
 
 def available_engines() -> list[str]:
@@ -60,4 +84,4 @@ def get_engine(name: str = "default", **kwargs: Any) -> AsrEngine:
 
 
 __all__ = ["SAMPLE_RATE", "AsrEngine", "AsrEvent", "read_jsonl", "write_jsonl",
-           "available_engines", "get_engine", "DEFAULT_ENGINE"]
+           "available_engines", "get_engine", "DEFAULT_ENGINE", "TEXT_ENGINE"]

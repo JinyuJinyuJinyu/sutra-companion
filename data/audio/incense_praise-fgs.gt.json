@@ -1,0 +1,378 @@
+{
+ "text_id": "incense_praise",
+ "segments": [
+  {
+   "segment_index": 0,
+   "t_start": 22.98,
+   "t_end": 185.52
+  },
+  {
+   "segment_index": 1,
+   "t_start": 191.76,
+   "t_end": 327.78
+  },
+  {
+   "segment_index": 2,
+   "t_start": 337.02,
+   "t_end": 585.06,
+   "repeats": 3
+  }
+ ],
+ "method": "CTC forced alignment of the reference text (FunASR SenseVoiceSmall, 60 ms frames), long-audio variant tools/testset_fgs (30 s chunks; repeat counts and optional lines chosen by the alignment). A segment appears once per chanted pass (e.g. a mantra chanted 3x), with `repeats` when one segment is chanted several times in a row. offtext: [t_start, t_end, label] of other chanting in the clip",
+ "chars": [
+  {
+   "char": "爐",
+   "segment_index": 0,
+   "t_start": 22.98,
+   "t_end": 23.04
+  },
+  {
+   "char": "香",
+   "segment_index": 0,
+   "t_start": 34.08,
+   "t_end": 34.14
+  },
+  {
+   "char": "乍",
+   "segment_index": 0,
+   "t_start": 41.22,
+   "t_end": 41.28
+  },
+  {
+   "char": "爇",
+   "segment_index": 0,
+   "t_start": 55.98,
+   "t_end": 56.04
+  },
+  {
+   "char": "法",
+   "segment_index": 0,
+   "t_start": 70.02,
+   "t_end": 70.08
+  },
+  {
+   "char": "界",
+   "segment_index": 0,
+   "t_start": 76.98,
+   "t_end": 77.04
+  },
+  {
+   "char": "蒙",
+   "segment_index": 0,
+   "t_start": 84.78,
+   "t_end": 84.84
+  },
+  {
+   "char": "熏",
+   "segment_index": 0,
+   "t_start": 98.46,
+   "t_end": 98.52
+  },
+  {
+   "char": "諸",
+   "segment_index": 0,
+   "t_start": 124.14,
+   "t_end": 124.2
+  },
+  {
+   "char": "佛",
+   "segment_index": 0,
+   "t_start": 130.68,
+   "t_end": 130.74
+  },
+  {
+   "char": "海",
+   "segment_index": 0,
+   "t_start": 143.82,
+   "t_end": 143.88
+  },
+  {
+   "char": "會",
+   "segment_index": 0,
+   "t_start": 144.96,
+   "t_end": 145.02
+  },
+  {
+   "char": "悉",
+   "segment_index": 0,
+   "t_start": 152.34,
+   "t_end": 152.4
+  },
+  {
+   "char": "遙",
+   "segment_index": 0,
+   "t_start": 159.36,
+   "t_end": 159.42
+  },
+  {
+   "char": "聞",
+   "segment_index": 0,
+   "t_start": 185.46,
+   "t_end": 185.52
+  },
+  {
+   "char": "隨",
+   "segment_index": 1,
+   "t_start": 191.76,
+   "t_end": 191.82
+  },
+  {
+   "char": "處",
+   "segment_index": 1,
+   "t_start": 199.08,
+   "t_end": 199.14
+  },
+  {
+   "char": "結",
+   "segment_index": 1,
+   "t_start": 206.34,
+   "t_end": 206.4
+  },
+  {
+   "char": "祥",
+   "segment_index": 1,
+   "t_start": 213.54,
+   "t_end": 213.6
+  },
+  {
+   "char": "雲",
+   "segment_index": 1,
+   "t_start": 219.78,
+   "t_end": 219.84
+  },
+  {
+   "char": "誠",
+   "segment_index": 1,
+   "t_start": 247.32,
+   "t_end": 247.38
+  },
+  {
+   "char": "意",
+   "segment_index": 1,
+   "t_start": 253.68,
+   "t_end": 253.74
+  },
+  {
+   "char": "方",
+   "segment_index": 1,
+   "t_start": 261.0,
+   "t_end": 261.06
+  },
+  {
+   "char": "殷",
+   "segment_index": 1,
+   "t_start": 278.04,
+   "t_end": 278.1
+  },
+  {
+   "char": "諸",
+   "segment_index": 1,
+   "t_start": 287.04,
+   "t_end": 287.1
+  },
+  {
+   "char": "佛",
+   "segment_index": 1,
+   "t_start": 300.66,
+   "t_end": 300.72
+  },
+  {
+   "char": "現",
+   "segment_index": 1,
+   "t_start": 314.46,
+   "t_end": 314.52
+  },
+  {
+   "char": "全",
+   "segment_index": 1,
+   "t_start": 321.3,
+   "t_end": 321.36
+  },
+  {
+   "char": "身",
+   "segment_index": 1,
+   "t_start": 327.72,
+   "t_end": 327.78
+  },
+  {
+   "char": "南",
+   "segment_index": 2,
+   "t_start": 337.02,
+   "t_end": 337.08
+  },
+  {
+   "char": "無",
+   "segment_index": 2,
+   "t_start": 338.04,
+   "t_end": 338.1
+  },
+  {
+   "char": "香",
+   "segment_index": 2,
+   "t_start": 342.06,
+   "t_end": 342.12
+  },
+  {
+   "char": "雲",
+   "segment_index": 2,
+   "t_start": 348.18,
+   "t_end": 348.24
+  },
+  {
+   "char": "蓋",
+   "segment_index": 2,
+   "t_start": 354.9,
+   "t_end": 354.96
+  },
+  {
+   "char": "菩",
+   "segment_index": 2,
+   "t_start": 368.28,
+   "t_end": 368.34
+  },
+  {
+   "char": "薩",
+   "segment_index": 2,
+   "t_start": 381.42,
+   "t_end": 381.48
+  },
+  {
+   "char": "摩",
+   "segment_index": 2,
+   "t_start": 395.16,
+   "t_end": 395.22
+  },
+  {
+   "char": "訶",
+   "segment_index": 2,
+   "t_start": 416.22,
+   "t_end": 416.28
+  },
+  {
+   "char": "薩",
+   "segment_index": 2,
+   "t_start": 423.36,
+   "t_end": 423.42
+  },
+  {
+   "char": "南",
+   "segment_index": 2,
+   "t_start": 429.78,
+   "t_end": 429.84
+  },
+  {
+   "char": "無",
+   "segment_index": 2,
+   "t_start": 432.9,
+   "t_end": 432.96
+  },
+  {
+   "char": "香",
+   "segment_index": 2,
+   "t_start": 436.62,
+   "t_end": 436.68
+  },
+  {
+   "char": "雲",
+   "segment_index": 2,
+   "t_start": 443.22,
+   "t_end": 443.28
+  },
+  {
+   "char": "蓋",
+   "segment_index": 2,
+   "t_start": 449.64,
+   "t_end": 449.7
+  },
+  {
+   "char": "菩",
+   "segment_index": 2,
+   "t_start": 462.54,
+   "t_end": 462.6
+  },
+  {
+   "char": "薩",
+   "segment_index": 2,
+   "t_start": 476.58,
+   "t_end": 476.64
+  },
+  {
+   "char": "摩",
+   "segment_index": 2,
+   "t_start": 489.78,
+   "t_end": 489.84
+  },
+  {
+   "char": "訶",
+   "segment_index": 2,
+   "t_start": 510.66,
+   "t_end": 510.72
+  },
+  {
+   "char": "薩",
+   "segment_index": 2,
+   "t_start": 517.98,
+   "t_end": 518.04
+  },
+  {
+   "char": "南",
+   "segment_index": 2,
+   "t_start": 524.04,
+   "t_end": 524.1
+  },
+  {
+   "char": "無",
+   "segment_index": 2,
+   "t_start": 527.4,
+   "t_end": 527.46
+  },
+  {
+   "char": "香",
+   "segment_index": 2,
+   "t_start": 531.54,
+   "t_end": 531.6
+  },
+  {
+   "char": "雲",
+   "segment_index": 2,
+   "t_start": 540.96,
+   "t_end": 541.02
+  },
+  {
+   "char": "蓋",
+   "segment_index": 2,
+   "t_start": 544.14,
+   "t_end": 544.2
+  },
+  {
+   "char": "菩",
+   "segment_index": 2,
+   "t_start": 557.16,
+   "t_end": 557.22
+  },
+  {
+   "char": "薩",
+   "segment_index": 2,
+   "t_start": 570.96,
+   "t_end": 571.02
+  },
+  {
+   "char": "摩",
+   "segment_index": 2,
+   "t_start": 584.46,
+   "t_end": 584.52
+  },
+  {
+   "char": "訶",
+   "segment_index": 2,
+   "t_start": 584.94,
+   "t_end": 585.0
+  },
+  {
+   "char": "薩",
+   "segment_index": 2,
+   "t_start": 585.0,
+   "t_end": 585.06
+  }
+ ]
+}

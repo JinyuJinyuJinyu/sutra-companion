@@ -18,6 +18,7 @@ SENSEVOICE_DIR = "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17"
 PARAFORMER_STREAMING_DIR = "sherpa-onnx-streaming-paraformer-bilingual-zh-en"
 ZIPFORMER_STREAMING_DIR = "sherpa-onnx-streaming-zipformer-zh-int8-2025-06-30"
 ZIPFORMER_MULTI_DIR = "sherpa-onnx-streaming-zipformer-multi-zh-hans-int8-2023-12-13"  # has bpe.model
+ZIPFORMER_CTC_SMALL_DIR = "sherpa-onnx-zipformer-ctc-small-zh-int8-2025-07-16"           # 60 MB, offline CTC
 
 
 def _m(*p: str) -> str:
@@ -42,6 +43,29 @@ class SherpaSenseVoiceDecoder:
         r = s.result
         ts = list(r.timestamps) if len(r.timestamps) == len(r.tokens) else [None] * len(r.tokens)
         return Decoded(list(zip(r.tokens, ts)), {"lang": r.lang, "event": r.event, "emotion": r.emotion})
+
+
+class SherpaZipformerCtcDecoder:
+    """Offline (non-streaming) zipformer CTC on gate segments: the smallest Chinese model here."""
+
+    def __init__(self, model_dir: str = ZIPFORMER_CTC_SMALL_DIR, num_threads: int = 2):
+        import sherpa_onnx
+
+        self.rec = sherpa_onnx.OfflineRecognizer.from_zipformer_ctc(
+            model=_m(model_dir, "model.int8.onnx"), tokens=_m(model_dir, "tokens.txt"), num_threads=num_threads)
+
+    def decode(self, x: np.ndarray) -> Decoded:
+        s = self.rec.create_stream()
+        s.accept_waveform(SAMPLE_RATE, x)
+        self.rec.decode_stream(s)
+        r = s.result
+        toks = list(r.tokens)
+        ts = list(r.timestamps) if len(r.timestamps) == len(toks) else [None] * len(toks)
+        chars = cjk_tokens(list(zip(toks, ts)))
+        text_chars = [c for c in r.text if is_cjk(c)]
+        if len(text_chars) != len(chars):  # byte-level BPE pieces: fall back to untimed chars
+            chars = [(c, None) for c in text_chars]
+        return Decoded(chars, {"raw": r.text})
 
 
 class SherpaOnlineDecoder:
@@ -85,6 +109,13 @@ def sensevoice(num_threads: int = 2, **seg_kw) -> VadSegmentEngine:
     """SenseVoiceSmall (int8) + silero VAD segmentation. seg_kw -> SegmenterConfig (e.g. max_seg_s=2.5)."""
     cfg = SegmenterConfig(**{"max_seg_s": 3.0, "partial_every_s": 0.5, "commit": "segment", **seg_kw})
     return VadSegmentEngine(SherpaSenseVoiceDecoder(num_threads=num_threads), cfg, name="sensevoice")
+
+
+def zipformer_ctc(num_threads: int = 2, model_dir: str = ZIPFORMER_CTC_SMALL_DIR, **seg_kw) -> VadSegmentEngine:
+    """Small offline zipformer CTC (int8, 48 M params, 60 MB) on the same gate segments as sensevoice
+    (finals only by default, like the GPU engines)."""
+    cfg = SegmenterConfig(**{"max_seg_s": 3.0, "partial_every_s": None, "commit": "segment", **seg_kw})
+    return VadSegmentEngine(SherpaZipformerCtcDecoder(model_dir, num_threads), cfg, name="zipformer-ctc-small")
 
 
 def paraformer_streaming(num_threads: int = 2, int8: bool = True, **seg_kw) -> VadGatedStreamingEngine:

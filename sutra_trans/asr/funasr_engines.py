@@ -84,6 +84,33 @@ class FunasrParaformerOnlineDecoder:
         return out
 
 
+class FunasrParaformerLargeDecoder:
+    """Offline Paraformer-large (SeACo, 220M, char timestamps, optional hotwords)."""
+
+    def __init__(self, device: str = "auto", hotwords: str | None = None,
+                 model: str = "iic/speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch"):
+        from .text import hotword_phrases
+
+        self.m = _automodel(model=model, device=_device(device))
+        self.hotword = " ".join(hotword_phrases(hotwords)[:200]) if hotwords else None
+
+    def decode(self, x: np.ndarray) -> Decoded:
+        kw = {"hotword": self.hotword} if self.hotword else {}
+        r = self.m.generate(input=x, cache={}, **kw)[0]
+        chars = [c for c in r.get("text", "").replace(" ", "")]
+        ts = r.get("timestamp") or []
+        if len(ts) == len(chars):
+            toks = [(c, (a + b) / 2000.0) for c, (a, b) in zip(chars, ts)]
+        else:
+            toks = [(c, None) for c in chars]
+        return Decoded(cjk_tokens(toks), {"raw": r.get("text", "")})
+
+
+def paraformer_large(device: str = "auto", hotwords: str | None = None, **seg_kw) -> VadSegmentEngine:
+    cfg = SegmenterConfig(**{"max_seg_s": 3.0, "partial_every_s": None, **seg_kw})
+    return VadSegmentEngine(FunasrParaformerLargeDecoder(device, hotwords), cfg, name="paraformer-large")
+
+
 def sensevoice(device: str = "auto", **seg_kw) -> VadSegmentEngine:
     cfg = SegmenterConfig(**{"max_seg_s": 3.0, "partial_every_s": None, **seg_kw})
     return VadSegmentEngine(FunasrSenseVoiceDecoder(device), cfg, name="funasr-sensevoice")

@@ -1,0 +1,318 @@
+{
+ "text_id": "three_refuges",
+ "segments": [
+  {
+   "segment_index": 0,
+   "t_start": 15.18,
+   "t_end": 67.56
+  },
+  {
+   "segment_index": 1,
+   "t_start": 92.88,
+   "t_end": 145.2
+  },
+  {
+   "segment_index": 2,
+   "t_start": 171.0,
+   "t_end": 223.26
+  }
+ ],
+ "method": "CTC forced alignment of the reference text (FunASR SenseVoiceSmall, 60 ms frames), long-audio variant tools/testset_fgs (30 s chunks; repeat counts and optional lines chosen by the alignment). A segment appears once per chanted pass (e.g. a mantra chanted 3x), with `repeats` when one segment is chanted several times in a row. offtext: [t_start, t_end, label] of other chanting in the clip",
+ "chars": [
+  {
+   "char": "自",
+   "segment_index": 0,
+   "t_start": 15.18,
+   "t_end": 15.24
+  },
+  {
+   "char": "皈",
+   "segment_index": 0,
+   "t_start": 28.8,
+   "t_end": 28.86
+  },
+  {
+   "char": "依",
+   "segment_index": 0,
+   "t_start": 30.9,
+   "t_end": 30.96
+  },
+  {
+   "char": "佛",
+   "segment_index": 0,
+   "t_start": 32.94,
+   "t_end": 33.0
+  },
+  {
+   "char": "當",
+   "segment_index": 0,
+   "t_start": 39.3,
+   "t_end": 39.36
+  },
+  {
+   "char": "願",
+   "segment_index": 0,
+   "t_start": 40.02,
+   "t_end": 40.08
+  },
+  {
+   "char": "眾",
+   "segment_index": 0,
+   "t_start": 42.66,
+   "t_end": 42.72
+  },
+  {
+   "char": "生",
+   "segment_index": 0,
+   "t_start": 44.28,
+   "t_end": 44.34
+  },
+  {
+   "char": "體",
+   "segment_index": 0,
+   "t_start": 50.1,
+   "t_end": 50.16
+  },
+  {
+   "char": "解",
+   "segment_index": 0,
+   "t_start": 51.42,
+   "t_end": 51.48
+  },
+  {
+   "char": "大",
+   "segment_index": 0,
+   "t_start": 54.6,
+   "t_end": 54.66
+  },
+  {
+   "char": "道",
+   "segment_index": 0,
+   "t_start": 56.16,
+   "t_end": 56.22
+  },
+  {
+   "char": "發",
+   "segment_index": 0,
+   "t_start": 61.98,
+   "t_end": 62.04
+  },
+  {
+   "char": "無",
+   "segment_index": 0,
+   "t_start": 63.18,
+   "t_end": 63.24
+  },
+  {
+   "char": "上",
+   "segment_index": 0,
+   "t_start": 66.78,
+   "t_end": 66.84
+  },
+  {
+   "char": "心",
+   "segment_index": 0,
+   "t_start": 67.5,
+   "t_end": 67.56
+  },
+  {
+   "char": "自",
+   "segment_index": 1,
+   "t_start": 92.88,
+   "t_end": 92.94
+  },
+  {
+   "char": "皈",
+   "segment_index": 1,
+   "t_start": 106.38,
+   "t_end": 106.44
+  },
+  {
+   "char": "依",
+   "segment_index": 1,
+   "t_start": 108.48,
+   "t_end": 108.54
+  },
+  {
+   "char": "法",
+   "segment_index": 1,
+   "t_start": 110.64,
+   "t_end": 110.7
+  },
+  {
+   "char": "當",
+   "segment_index": 1,
+   "t_start": 116.58,
+   "t_end": 116.64
+  },
+  {
+   "char": "願",
+   "segment_index": 1,
+   "t_start": 117.66,
+   "t_end": 117.72
+  },
+  {
+   "char": "眾",
+   "segment_index": 1,
+   "t_start": 120.24,
+   "t_end": 120.3
+  },
+  {
+   "char": "生",
+   "segment_index": 1,
+   "t_start": 121.86,
+   "t_end": 121.92
+  },
+  {
+   "char": "深",
+   "segment_index": 1,
+   "t_start": 127.98,
+   "t_end": 128.04
+  },
+  {
+   "char": "入",
+   "segment_index": 1,
+   "t_start": 129.12,
+   "t_end": 129.18
+  },
+  {
+   "char": "經",
+   "segment_index": 1,
+   "t_start": 133.26,
+   "t_end": 133.32
+  },
+  {
+   "char": "藏",
+   "segment_index": 1,
+   "t_start": 133.8,
+   "t_end": 133.86
+  },
+  {
+   "char": "智",
+   "segment_index": 1,
+   "t_start": 138.42,
+   "t_end": 138.48
+  },
+  {
+   "char": "慧",
+   "segment_index": 1,
+   "t_start": 140.46,
+   "t_end": 140.52
+  },
+  {
+   "char": "如",
+   "segment_index": 1,
+   "t_start": 143.22,
+   "t_end": 143.28
+  },
+  {
+   "char": "海",
+   "segment_index": 1,
+   "t_start": 145.14,
+   "t_end": 145.2
+  },
+  {
+   "char": "自",
+   "segment_index": 2,
+   "t_start": 171.0,
+   "t_end": 171.06
+  },
+  {
+   "char": "皈",
+   "segment_index": 2,
+   "t_start": 184.56,
+   "t_end": 184.62
+  },
+  {
+   "char": "依",
+   "segment_index": 2,
+   "t_start": 186.84,
+   "t_end": 186.9
+  },
+  {
+   "char": "僧",
+   "segment_index": 2,
+   "t_start": 188.82,
+   "t_end": 188.88
+  },
+  {
+   "char": "當",
+   "segment_index": 2,
+   "t_start": 195.3,
+   "t_end": 195.36
+  },
+  {
+   "char": "願",
+   "segment_index": 2,
+   "t_start": 195.84,
+   "t_end": 195.9
+  },
+  {
+   "char": "眾",
+   "segment_index": 2,
+   "t_start": 198.54,
+   "t_end": 198.6
+  },
+  {
+   "char": "生",
+   "segment_index": 2,
+   "t_start": 200.16,
+   "t_end": 200.22
+  },
+  {
+   "char": "統",
+   "segment_index": 2,
+   "t_start": 205.62,
+   "t_end": 205.68
+  },
+  {
+   "char": "理",
+   "segment_index": 2,
+   "t_start": 207.42,
+   "t_end": 207.48
+  },
+  {
+   "char": "大",
+   "segment_index": 2,
+   "t_start": 210.12,
+   "t_end": 210.18
+  },
+  {
+   "char": "眾",
+   "segment_index": 2,
+   "t_start": 211.98,
+   "t_end": 212.04
+  },
+  {
+   "char": "一",
+   "segment_index": 2,
+   "t_start": 217.86,
+   "t_end": 217.92
+  },
+  {
+   "char": "切",
+   "segment_index": 2,
+   "t_start": 218.76,
+   "t_end": 218.82
+  },
+  {
+   "char": "無",
+   "segment_index": 2,
+   "t_start": 221.64,
+   "t_end": 221.7
+  },
+  {
+   "char": "礙",
+   "segment_index": 2,
+   "t_start": 223.2,
+   "t_end": 223.26
+  }
+ ],
+ "offtext": [
+  [
+   247,
+   345.1,
+   "回向 (佛光山: 慈悲喜捨遍法界…, not in corpus)"
+  ]
+ ]
+}

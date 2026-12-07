@@ -1,0 +1,364 @@
+{
+ "text_id": "praise_amitabha",
+ "segments": [
+  {
+   "segment_index": 0,
+   "t_start": 13.04,
+   "t_end": 58.52
+  },
+  {
+   "segment_index": 1,
+   "t_start": 65.36,
+   "t_end": 110.18
+  },
+  {
+   "segment_index": 2,
+   "t_start": 117.68,
+   "t_end": 163.7
+  },
+  {
+   "segment_index": 3,
+   "t_start": 170.3,
+   "t_end": 216.98
+  }
+ ],
+ "method": "CTC forced alignment of the reference text (FunASR SenseVoiceSmall, 60 ms frames), long-audio variant tools/testset_fgs (30 s chunks; repeat counts and optional lines chosen by the alignment). A segment appears once per chanted pass (e.g. a mantra chanted 3x), with `repeats` when one segment is chanted several times in a row. offtext: [t_start, t_end, label] of other chanting in the clip",
+ "chars": [
+  {
+   "char": "阿",
+   "segment_index": 0,
+   "t_start": 13.04,
+   "t_end": 13.1
+  },
+  {
+   "char": "彌",
+   "segment_index": 0,
+   "t_start": 16.28,
+   "t_end": 16.34
+  },
+  {
+   "char": "陀",
+   "segment_index": 0,
+   "t_start": 19.4,
+   "t_end": 19.46
+  },
+  {
+   "char": "佛",
+   "segment_index": 0,
+   "t_start": 22.4,
+   "t_end": 22.46
+  },
+  {
+   "char": "身",
+   "segment_index": 0,
+   "t_start": 25.52,
+   "t_end": 25.58
+  },
+  {
+   "char": "金",
+   "segment_index": 0,
+   "t_start": 29.54,
+   "t_end": 29.6
+  },
+  {
+   "char": "色",
+   "segment_index": 0,
+   "t_start": 32.0,
+   "t_end": 32.06
+  },
+  {
+   "char": "相",
+   "segment_index": 0,
+   "t_start": 39.38,
+   "t_end": 39.44
+  },
+  {
+   "char": "好",
+   "segment_index": 0,
+   "t_start": 42.08,
+   "t_end": 42.14
+  },
+  {
+   "char": "光",
+   "segment_index": 0,
+   "t_start": 45.8,
+   "t_end": 45.86
+  },
+  {
+   "char": "明",
+   "segment_index": 0,
+   "t_start": 48.56,
+   "t_end": 48.62
+  },
+  {
+   "char": "無",
+   "segment_index": 0,
+   "t_start": 52.28,
+   "t_end": 52.34
+  },
+  {
+   "char": "等",
+   "segment_index": 0,
+   "t_start": 55.16,
+   "t_end": 55.22
+  },
+  {
+   "char": "倫",
+   "segment_index": 0,
+   "t_start": 58.46,
+   "t_end": 58.52
+  },
+  {
+   "char": "白",
+   "segment_index": 1,
+   "t_start": 65.36,
+   "t_end": 65.42
+  },
+  {
+   "char": "毫",
+   "segment_index": 1,
+   "t_start": 68.84,
+   "t_end": 68.9
+  },
+  {
+   "char": "宛",
+   "segment_index": 1,
+   "t_start": 72.2,
+   "t_end": 72.26
+  },
+  {
+   "char": "轉",
+   "segment_index": 1,
+   "t_start": 74.84,
+   "t_end": 74.9
+  },
+  {
+   "char": "五",
+   "segment_index": 1,
+   "t_start": 78.32,
+   "t_end": 78.38
+  },
+  {
+   "char": "須",
+   "segment_index": 1,
+   "t_start": 82.1,
+   "t_end": 82.16
+  },
+  {
+   "char": "彌",
+   "segment_index": 1,
+   "t_start": 84.86,
+   "t_end": 84.92
+  },
+  {
+   "char": "紺",
+   "segment_index": 1,
+   "t_start": 92.48,
+   "t_end": 92.54
+  },
+  {
+   "char": "目",
+   "segment_index": 1,
+   "t_start": 94.7,
+   "t_end": 94.76
+  },
+  {
+   "char": "澄",
+   "segment_index": 1,
+   "t_start": 98.42,
+   "t_end": 98.48
+  },
+  {
+   "char": "清",
+   "segment_index": 1,
+   "t_start": 101.12,
+   "t_end": 101.18
+  },
+  {
+   "char": "四",
+   "segment_index": 1,
+   "t_start": 104.72,
+   "t_end": 104.78
+  },
+  {
+   "char": "大",
+   "segment_index": 1,
+   "t_start": 107.9,
+   "t_end": 107.96
+  },
+  {
+   "char": "海",
+   "segment_index": 1,
+   "t_start": 110.12,
+   "t_end": 110.18
+  },
+  {
+   "char": "光",
+   "segment_index": 2,
+   "t_start": 117.68,
+   "t_end": 117.74
+  },
+  {
+   "char": "中",
+   "segment_index": 2,
+   "t_start": 121.04,
+   "t_end": 121.1
+  },
+  {
+   "char": "化",
+   "segment_index": 2,
+   "t_start": 124.7,
+   "t_end": 124.76
+  },
+  {
+   "char": "佛",
+   "segment_index": 2,
+   "t_start": 127.64,
+   "t_end": 127.7
+  },
+  {
+   "char": "無",
+   "segment_index": 2,
+   "t_start": 130.88,
+   "t_end": 130.94
+  },
+  {
+   "char": "數",
+   "segment_index": 2,
+   "t_start": 134.36,
+   "t_end": 134.42
+  },
+  {
+   "char": "億",
+   "segment_index": 2,
+   "t_start": 137.42,
+   "t_end": 137.48
+  },
+  {
+   "char": "化",
+   "segment_index": 2,
+   "t_start": 144.56,
+   "t_end": 144.62
+  },
+  {
+   "char": "菩",
+   "segment_index": 2,
+   "t_start": 147.44,
+   "t_end": 147.5
+  },
+  {
+   "char": "薩",
+   "segment_index": 2,
+   "t_start": 151.04,
+   "t_end": 151.1
+  },
+  {
+   "char": "眾",
+   "segment_index": 2,
+   "t_start": 153.98,
+   "t_end": 154.04
+  },
+  {
+   "char": "亦",
+   "segment_index": 2,
+   "t_start": 157.4,
+   "t_end": 157.46
+  },
+  {
+   "char": "無",
+   "segment_index": 2,
+   "t_start": 160.64,
+   "t_end": 160.7
+  },
+  {
+   "char": "邊",
+   "segment_index": 2,
+   "t_start": 163.64,
+   "t_end": 163.7
+  },
+  {
+   "char": "四",
+   "segment_index": 3,
+   "t_start": 170.3,
+   "t_end": 170.36
+  },
+  {
+   "char": "十",
+   "segment_index": 3,
+   "t_start": 173.48,
+   "t_end": 173.54
+  },
+  {
+   "char": "八",
+   "segment_index": 3,
+   "t_start": 177.5,
+   "t_end": 177.56
+  },
+  {
+   "char": "願",
+   "segment_index": 3,
+   "t_start": 180.38,
+   "t_end": 180.44
+  },
+  {
+   "char": "度",
+   "segment_index": 3,
+   "t_start": 183.68,
+   "t_end": 183.74
+  },
+  {
+   "char": "眾",
+   "segment_index": 3,
+   "t_start": 187.16,
+   "t_end": 187.22
+  },
+  {
+   "char": "生",
+   "segment_index": 3,
+   "t_start": 189.86,
+   "t_end": 189.92
+  },
+  {
+   "char": "九",
+   "segment_index": 3,
+   "t_start": 197.06,
+   "t_end": 197.12
+  },
+  {
+   "char": "品",
+   "segment_index": 3,
+   "t_start": 200.48,
+   "t_end": 200.54
+  },
+  {
+   "char": "咸",
+   "segment_index": 3,
+   "t_start": 203.3,
+   "t_end": 203.36
+  },
+  {
+   "char": "令",
+   "segment_index": 3,
+   "t_start": 206.9,
+   "t_end": 206.96
+  },
+  {
+   "char": "登",
+   "segment_index": 3,
+   "t_start": 210.02,
+   "t_end": 210.08
+  },
+  {
+   "char": "彼",
+   "segment_index": 3,
+   "t_start": 213.14,
+   "t_end": 213.2
+  },
+  {
+   "char": "岸",
+   "segment_index": 3,
+   "t_start": 216.92,
+   "t_end": 216.98
+  }
+ ]
+}

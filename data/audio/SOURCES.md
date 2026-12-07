@@ -20,6 +20,76 @@ Ground truth (`*.gt.json`) is committed.
 
 Also downloaded but not used in a test file: freesound [320270](https://freesound.org/people/xserra/sounds/320270/) (CC BY 4.0, xserra, Buddhist song), [546980](https://freesound.org/people/mmiron/sounds/546980/) (CC BY 4.0, mmiron, city-temple mantra singing), [197287](https://freesound.org/people/Adrian_Gomar/sounds/197287/) (CC BY 3.0, Adrian_Gomar).
 
+## FGS test set: held-out TEST split (originals in `orig/fgs/`)
+
+Studio recordings by 佛光山梵唄讚頌團 (Fo Guang Shan Buddhist Choir), from the choir's official YouTube
+channel 佛光山梵唄讚頌團-如是我聞 (one track via the label's auto-generated "Topic" channel).
+**Licence: ℗ 如是我聞文化股份有限公司, all rights reserved.** Use them for local evaluation only. Never commit,
+redistribute, ship or upload the audio. The `*.m4a` and `*.wav` files are git-ignored; the `*.gt.json` files
+(timings + corpus text) and `TEST_OOC.txt` are committed. Everything here is TEST. The recordings above
+are the dev set: tune nothing on these files.
+
+All 25 clips are unison group chanting (monastics) with ritual percussion (法器), clean studio sound and no
+crowd noise. The exceptions are the two `talk-` clips (one monastic speaking Mandarin). Mantras:
+大悲咒 ×2, 十小咒, 往生咒 ×3, 楞嚴咒. There are 19 corpus clips (167 min) and 6 out-of-corpus clips (28 min,
+listed in `TEST_OOC.txt`), 3.25 h in all.
+
+| original (`orig/fgs/`) | source | duration | contents |
+|---|---|---|---|
+| fgs-zwk_amitabha.m4a | [56ORxkfgi8U](https://www.youtube.com/watch?v=56ORxkfgi8U) 早晚課《佛說阿彌陀經》 (2020) | 1830 s | 蓮池讚 · 阿彌陀經 · 往生咒 ×3 · 讚佛偈 · 念佛 · 淨土發願文 · 回向 |
+| fgs-zwk_shurangama.m4a | [G_j8ShD7jgQ](https://www.youtube.com/watch?v=G_j8ShD7jgQ) 早晚課《大佛頂首楞嚴神咒》 (2020) | 1720 s | 本師 ×3 · 開經偈 · 妙湛總持 · 楞嚴咒 · 三皈依 · 回向 |
+| fgs-zwk_repentance88.m4a | [LDffkmSgUm8](https://www.youtube.com/watch?v=LDffkmSgUm8) 早晚課《八十八佛大懺悔文》 (2021) | 1645 s | 八十八佛 · 懺悔偈 · 四弘誓願 · 三皈依 · 回向 |
+| fgs-zwk_universal_gate.m4a | [tukLNS8vUYU](https://www.youtube.com/watch?v=tukLNS8vUYU) 早晚課《普門品》 (2020) | 1550 s | 南無大悲觀世音菩薩 · 開經偈 · 普門品 · 大悲咒 · 拜願 · 回向 |
+| fgs-zwk_samantabhadra.m4a | [yieC0zMVTQI](https://www.youtube.com/watch?v=yieC0zMVTQI) 早晚課《普賢十大願》 (2020) | 1590 s | 0–578 s is the **same recording** as fgs-dabei_tsm (waveform r = 0.98), so only an OOC clip comes from here: 觀文佛號 · 普賢十大願 · 四生九有 · 三皈依 · 回向 |
+| fgs-dabei_tsm.m4a | [KSnlKQmh3rs](https://www.youtube.com/watch?v=KSnlKQmh3rs) 〈大悲十小咒〉 (2022) | 583 s | 大悲咒 · 十小咒 · 心經 |
+| fgs-heart_sutra.m4a | [05afVkG-JmM](https://www.youtube.com/watch?v=05afVkG-JmM) 般若波羅蜜多心經, album 千佛禮讚 (2007) | 340 s | 本師 · 心經 · 摩訶般若波羅蜜多 |
+| fgs-incense_praise.m4a | [uyFkFDBmi6U](https://www.youtube.com/watch?v=uyFkFDBmi6U) 01 爐香讚, album 淨行品 (2021) | 638 s | 爐香讚, very slow and melismatic |
+| fgs-fyql05_diamond.m4a | [sqY7lltXF-Q](https://www.youtube.com/watch?v=sqY7lltXF-Q) 法音清流 05 金剛經 (2025) | 3746 s | 戒定真香讚 · preamble 真言s · 金剛經 · closing 真言s · 金剛讚 · 三皈依 · 回向 |
+| fgs-talk_shurangama.m4a | [x_wMSEijDFA](https://www.youtube.com/watch?v=x_wMSEijDFA) 開示 永本法師 (2021) | 185 s | talk about the 楞嚴咒 |
+| fgs-talk_amitabha.m4a | [CEZckQrUOZU](https://www.youtube.com/watch?v=CEZckQrUOZU) 開示 永餘法師 (2021) | 218 s | talk about the 阿彌陀經 |
+
+| test file | from (original, s) | duration | GT notes |
+|---|---|---|---|
+| amitabha_sutra-fgs | zwk_amitabha 0–900 | 900 s | all 73 segments. The 蓮池讚 opening is in `offtext` |
+| rebirth_mantra-fgs | zwk_amitabha 880–990 | 110 s | 往生咒 ×3: 33 segment entries (11 × 3 passes) |
+| praise_amitabha-fgs | zwk_amitabha 970–1192 | 222 s | 讚佛偈, melismatic (low posterior) |
+| nianfo-fgs | zwk_amitabha 1180–1600 | 420 s | FGS chants seg 0 in the short form 南無西方極樂世界大慈大悲阿彌陀佛 (chars = what is chanted), then cycles 南無阿彌陀佛 / 阿彌陀佛 (`repeats`). The 淨土發願文 at 359–420 s is `offtext` |
+| sutra_opening_verse-fgs | zwk_shurangama 15–95 | 80 s | 開經偈. 61–65 s is the cantor intoning 無上 solo and quietly before the group joins |
+| shurangama_invocation-fgs | zwk_shurangama 70.1–257.9 | 188 s | 15/16: seg 0 南無楞嚴會上佛菩薩 is not chanted |
+| shurangama_mantra-fgs | zwk_shurangama 223.7–1380 | 1156 s | 101/101, transliteration (median char posterior 0.10: lowest confidence of the long texts) |
+| three_refuges-fgs | zwk_shurangama 1375–1720.1 | 345 s | 3/4: 和南聖眾 is not chanted (near-silence + instrument hits). 回向 in `offtext` |
+| great_repentance-fgs | zwk_repentance88 2.4–958.1 | 956 s | 89/92: segs 2–4 (南無皈依金剛上師…, 我今發心…) are not chanted |
+| repentance_verse-fgs | zwk_repentance88 962.9–1140.8 | 178 s | 懺悔偈, very melismatic (low posterior) |
+| four_great_vows-fgs | zwk_repentance88 1114.8–1287.7 | 173 s | 四弘誓願 |
+| universal_gate-fgs | zwk_universal_gate 0–1080 | 1080 s | 86/86. The 南無大悲觀世音菩薩 opening and the 開經偈 are in `offtext` |
+| great_compassion_mantra-fgs_pumen | zwk_universal_gate 1040–1300 | 260 s | 84/85 (title not chanted). A faster performance (162 s) than the one below |
+| great_compassion_mantra-fgs | dabei_tsm 0.6–233 | 232 s | 84/85 (title not chanted) |
+| ten_small_mantras-fgs | dabei_tsm 198.6–479.4 | 281 s | 46/46, no titles chanted |
+| heart_sutra-fgs_tsm | dabei_tsm 444.7–574.5 | 130 s | 13/13 |
+| heart_sutra-fgs | heart_sutra 0–339.4 | 339 s | 13/13. 本師 and the closing 摩訶般若波羅蜜多 are in `offtext` |
+| incense_praise-fgs | incense_praise 0–638.2 | 638 s | 3 segments over 10 min, last one ×3 (`repeats`). The model barely follows this chant (median posterior 0.01): **lowest-confidence GT** |
+| diamond_sutra-fgs | fyql05_diamond 730–3080 | 2350 s | 230/230. In 1033–1078, 1727–1734 and 1996–2001 s the audio is loud and continuous but the model outputs nothing, so the GT timing there is interpolated |
+| other-fgs_jingtu_fayuan | zwk_amitabha 1539–1830.1 | 291 s | OOC: 淨土發願文 + 回向. Shares words with the Pure Land texts (a near-miss test) |
+| other-fgs_baiyuan | zwk_universal_gate 1250–1550.1 | 300 s | OOC: 拜願 (悉發菩提心文) + 回向 |
+| other-fgs_puxian_vows | zwk_samantabhadra 852–1236 | 384 s | OOC: 普賢十大願 + 四生九有 |
+| other-fgs_diamond_preamble | fyql05_diamond 513–790 | 277 s | OOC: 淨口業 / 淨三業 / 安土地 / 普供養真言 (not in the corpus), 奉請八金剛四菩薩, 發願文, 云何梵, 開經偈 |
+| talk-fgs_shurangama | talk_shurangama 0–185.1 | 185 s | OOC: speech |
+| talk-fgs_amitabha | talk_amitabha 0–217.5 | 218 s | OOC: speech |
+
+**FGS GT format.** It is the format below with three extensions. `segments` lists one entry per chanted pass
+(a mantra chanted 3× has every segment 3 times, in time order), and `repeats: n` marks one segment chanted
+n times in a row. `offtext: [[t_start, t_end, label]]` lists other chanting in the clip. A label ending in
+"(corpus)" is a different corpus text that is really chanted there, e.g. the neighbouring text at a clip
+edge. A tracker that shows that text at that time is right, not a false display. `chars` are in time order. The
+alignment is `tools/testset_fgs/` (the long-audio variant of `tools/asr_align.py`): 30 s chunks. Loop and
+skip arcs in the CTC graph pick the repeat counts and the optional lines. Every clip's bounds are pinned
+in `build_testset.py`, so a GT-only fix leaves the wavs byte-identical. Spot checks: QA report
+`data/asr_out/fgs_testset_qa.txt` (greedy hypothesis vs reference per segment). No segment contains ≥4 s of
+silence, and no segment of 6+ chars goes faster than 4.5 chars/s.
+
+Rebuild (≈2 min on a GPU, ≈30 min on CPU): `bash tools/testset_fgs/fetch_fgs.sh && PYTHONPATH=. conda run -n sutra python tools/testset_fgs/build_testset.py`
+(yt-dlp in the `sutra` env, node for its JS runtime).
+
 ## Sound effects used for augmentation
 
 | file | source | licence | author |

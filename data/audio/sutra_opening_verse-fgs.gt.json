@@ -1,0 +1,198 @@
+{
+ "text_id": "sutra_opening_verse",
+ "segments": [
+  {
+   "segment_index": 0,
+   "t_start": 46.4,
+   "t_end": 63.2
+  },
+  {
+   "segment_index": 1,
+   "t_start": 63.98,
+   "t_end": 73.7
+  }
+ ],
+ "method": "CTC forced alignment of the reference text (FunASR SenseVoiceSmall, 60 ms frames), long-audio variant tools/testset_fgs (30 s chunks; repeat counts and optional lines chosen by the alignment). A segment appears once per chanted pass (e.g. a mantra chanted 3x), with `repeats` when one segment is chanted several times in a row. offtext: [t_start, t_end, label] of other chanting in the clip",
+ "chars": [
+  {
+   "char": "無",
+   "segment_index": 0,
+   "t_start": 46.4,
+   "t_end": 46.46
+  },
+  {
+   "char": "上",
+   "segment_index": 0,
+   "t_start": 49.16,
+   "t_end": 49.22
+  },
+  {
+   "char": "甚",
+   "segment_index": 0,
+   "t_start": 53.36,
+   "t_end": 53.42
+  },
+  {
+   "char": "深",
+   "segment_index": 0,
+   "t_start": 54.08,
+   "t_end": 54.14
+  },
+  {
+   "char": "微",
+   "segment_index": 0,
+   "t_start": 55.28,
+   "t_end": 55.34
+  },
+  {
+   "char": "妙",
+   "segment_index": 0,
+   "t_start": 56.0,
+   "t_end": 56.06
+  },
+  {
+   "char": "法",
+   "segment_index": 0,
+   "t_start": 57.26,
+   "t_end": 57.32
+  },
+  {
+   "char": "百",
+   "segment_index": 0,
+   "t_start": 58.22,
+   "t_end": 58.28
+  },
+  {
+   "char": "千",
+   "segment_index": 0,
+   "t_start": 58.7,
+   "t_end": 58.76
+  },
+  {
+   "char": "萬",
+   "segment_index": 0,
+   "t_start": 60.02,
+   "t_end": 60.08
+  },
+  {
+   "char": "劫",
+   "segment_index": 0,
+   "t_start": 60.32,
+   "t_end": 60.38
+  },
+  {
+   "char": "難",
+   "segment_index": 0,
+   "t_start": 61.76,
+   "t_end": 61.82
+  },
+  {
+   "char": "遭",
+   "segment_index": 0,
+   "t_start": 62.06,
+   "t_end": 62.12
+  },
+  {
+   "char": "遇",
+   "segment_index": 0,
+   "t_start": 63.14,
+   "t_end": 63.2
+  },
+  {
+   "char": "我",
+   "segment_index": 1,
+   "t_start": 63.98,
+   "t_end": 64.04
+  },
+  {
+   "char": "今",
+   "segment_index": 1,
+   "t_start": 64.94,
+   "t_end": 65.0
+  },
+  {
+   "char": "見",
+   "segment_index": 1,
+   "t_start": 65.3,
+   "t_end": 65.36
+  },
+  {
+   "char": "聞",
+   "segment_index": 1,
+   "t_start": 66.44,
+   "t_end": 66.5
+  },
+  {
+   "char": "得",
+   "segment_index": 1,
+   "t_start": 67.04,
+   "t_end": 67.1
+  },
+  {
+   "char": "受",
+   "segment_index": 1,
+   "t_start": 67.88,
+   "t_end": 67.94
+  },
+  {
+   "char": "持",
+   "segment_index": 1,
+   "t_start": 68.48,
+   "t_end": 68.54
+  },
+  {
+   "char": "願",
+   "segment_index": 1,
+   "t_start": 69.86,
+   "t_end": 69.92
+  },
+  {
+   "char": "解",
+   "segment_index": 1,
+   "t_start": 70.16,
+   "t_end": 70.22
+  },
+  {
+   "char": "如",
+   "segment_index": 1,
+   "t_start": 71.42,
+   "t_end": 71.48
+  },
+  {
+   "char": "來",
+   "segment_index": 1,
+   "t_start": 72.26,
+   "t_end": 72.32
+  },
+  {
+   "char": "真",
+   "segment_index": 1,
+   "t_start": 72.68,
+   "t_end": 72.74
+  },
+  {
+   "char": "實",
+   "segment_index": 1,
+   "t_start": 73.16,
+   "t_end": 73.22
+  },
+  {
+   "char": "義",
+   "segment_index": 1,
+   "t_start": 73.64,
+   "t_end": 73.7
+  }
+ ],
+ "offtext": [
+  [
+   5.9,
+   39.8,
+   "南無本師釋迦牟尼佛"
+  ],
+  [
+   75.14,
+   80,
+   "shurangama_invocation (corpus)"
+  ]
+ ]
+}

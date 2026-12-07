@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14110d">
+<title>Debug · Chanting companion</title>
+<style>
+  :root {
+    --bg: #14110d; --panel: #1d1914; --well: #0f0c09; --line: #2a241c; --line2: #3a3226;
+    --ink: #f1e9dc; --muted: #9c8f7c; --faint: #5f5546;
+    --gold: #e0b45a; --ok: #7fb77e; --warn: #d9a441; --bad: #e0604a;
+    --blue: #6fa8dc; --violet: #a493cf; --orange: #e5884e;
+    --zh: "Noto Serif CJK TC", "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "Songti TC", serif;
+    --lat: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body { font-family: var(--ui); font-size: 15px; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  .num { font-variant-numeric: tabular-nums; }
+  [hidden] { display: none !important; }
+
+  /* header */
+  header { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1.2rem; padding: .5rem 1rem; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 1rem; margin: 0; color: var(--gold); font-weight: 600; white-space: nowrap; }
+  .hf { display: flex; align-items: baseline; gap: .4rem; min-width: 0; }
+  .hf .k { color: var(--faint); font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; }
+  .hf .v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 24rem; }
+  .hf .v.dim { color: var(--faint); }
+  .rec::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--bad); margin-right: .35rem; vertical-align: .05em; }
+  #hElapsed { font-size: 1.3rem; font-weight: 600; }
+  .conn { margin-left: auto; display: flex; align-items: center; gap: .45rem; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+  .conn .dot { width: .75rem; height: .75rem; border-radius: 50%; background: var(--faint); }
+  .conn.live .dot { background: var(--ok); }
+  .conn.connecting .dot { background: var(--warn); animation: blink 1s infinite; }
+  .conn.stale .dot { background: var(--warn); }
+  .conn.down .dot { background: var(--bad); }
+  .conn.down { color: #f0a090; }
+  @keyframes blink { 50% { opacity: .25; } }
+
+  .banner { padding: .45rem 1rem; font-weight: 600; font-size: 1.05rem; background: #4a3412; color: #ffd58a; border-bottom: 1px solid #6b4a17; }
+  .banner.err { background: #4a1d16; color: #ffb4a6; border-color: #7a2c20; }
+
+  /* layout */
+  main { flex: 1; min-height: 0; display: grid; gap: .7rem; padding: .7rem 1rem .9rem;
+         grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .col { display: flex; flex-direction: column; gap: .7rem; min-height: 0; }
+  .col.left { overflow: auto; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: .6rem .85rem .7rem; }
+  .panel h2 { margin: 0 0 .45rem; font-size: .7rem; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: .08em;
+              display: flex; align-items: baseline; gap: .6rem; }
+  .panel h2 .aside { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .8rem; color: var(--muted); }
+  .tlP { grid-column: 1 / -1; }
+
+  /* level meter */
+  .lvtop { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: .4rem; }
+  .zone { font-size: 1.3rem; font-weight: 700; letter-spacing: .03em; min-width: 12rem; color: var(--faint); }
+  .zone.quiet { color: var(--blue); } .zone.good { color: var(--ok); } .zone.hot { color: var(--warn); } .zone.loud { color: var(--bad); }
+  .lvnums { color: var(--muted); font-size: .9rem; }
+  .lvnums b { color: var(--ink); font-weight: 600; }
+  .lvnums .lagbad { color: var(--warn); font-weight: 700; }
+  .meter { position: relative; height: 1.5rem; background: var(--well); border-radius: .3rem; overflow: hidden; border: 1px solid var(--line2); }
+  .band { position: absolute; top: 0; bottom: 0; }
+  .b-quiet { left: 0; width: 25%; background: rgba(111,168,220,.07); }
+  .b-good { left: 25%; width: 58.333%; background: rgba(127,183,126,.08); }
+  .b-hot { left: 83.333%; width: 6.667%; background: rgba(217,164,65,.14); }
+  .b-loud { left: 90%; width: 10%; background: rgba(224,96,74,.2); }
+  .mpeak { position: absolute; left: 0; bottom: 0; height: 22%; width: 0; background: rgba(241,233,220,.35); transition: width .15s linear; }
+  .mrms { position: absolute; left: 0; top: 18%; height: 52%; width: 0; background: var(--faint); border-radius: 0 .2rem .2rem 0; transition: width .15s linear, background-color .2s; }
+  .mrms.quiet { background: var(--blue); } .mrms.good { background: var(--ok); } .mrms.hot { background: var(--warn); } .mrms.loud { background: var(--bad); }
+  .mhold { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--ink); left: 0; opacity: 0; }
+  .mscale { position: relative; height: 1rem; font-size: .7rem; color: var(--faint); margin-top: .1rem; }
+  .mscale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .mscale span:first-child { transform: none; } .mscale span:last-child { transform: translateX(-100%); }
+  #levelP.stale .meter, #levelP.stale #spark { opacity: .35; }
+  #levelP.stale .zone { color: var(--faint); }
+  #spark { display: block; width: 100%; height: 64px; margin-top: .35rem; background: var(--well); border-radius: .3rem; border: 1px solid var(--line2); }
+  .cap { font-size: .72rem; color: var(--faint); margin-top: .2rem; display: flex; justify-content: space-between; gap: 1rem; }
+  .cap .clipcount { color: var(--bad); }
+
+  /* viewers see */
+  .vhead { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .chip { font-size: .95rem; font-weight: 700; letter-spacing: .06em; padding: .15rem .65rem; border-radius: 1rem; border: 2px solid var(--faint); color: var(--faint); }
+  .chip.st-following { color: var(--ok); border-color: var(--ok); background: rgba(127,183,126,.12); }
+  .chip.st-listening { color: var(--blue); border-color: var(--blue); background: rgba(111,168,220,.12); }
+  .chip.st-lost { color: var(--orange); border-color: var(--orange); background: rgba(229,136,78,.14); }
+  .chip.st-ended { color: var(--violet); border-color: var(--violet); background: rgba(164,147,207,.12); }
+  .chip.st-manual { color: var(--gold); border-color: var(--gold); background: rgba(224,180,90,.12); }
+  .vtitle { font-weight: 600; color: var(--gold); }
+  .vseg { color: var(--muted); }
+  .vsince { color: var(--faint); font-size: .85rem; margin-left: auto; }
+  .vzh { font-family: var(--zh); font-size: 1.9rem; line-height: 1.5; letter-spacing: .03em; margin-top: .45rem; }
+  .vtr { font-family: var(--lat); font-size: 1.2rem; line-height: 1.45; color: var(--ink); margin-top: .3rem; opacity: .9; }
+  .vtr .lang { font-family: var(--ui); font-size: .7rem; color: var(--faint); border: 1px solid var(--line2); border-radius: .3rem; padding: 0 .3rem; margin-right: .4rem; vertical-align: .15em; }
+  .none { color: var(--faint); font-style: italic; font-size: 1.15rem; padding: .5rem 0 .2rem; }
+  #viewP.dimmed .vzh, #viewP.dimmed .vtr, #viewP.dimmed .vtitle, #viewP.dimmed .vseg { opacity: .35; transition: opacity .4s; }
+  .dimnote { font-size: .78rem; font-weight: 700; color: var(--orange); border: 1px solid var(--orange); border-radius: .3rem; padding: 0 .4rem; }
+
+  /* tracker */
+  #trkP.differs { border-color: var(--warn); box-shadow: inset 3px 0 0 var(--warn); }
+  .diff { background: var(--warn); color: #241a08; border-radius: .3rem; padding: 0 .4rem; text-transform: none; letter-spacing: 0; font-size: .8rem; font-weight: 700; }
+  .trow { display: flex; align-items: center; gap: .3rem 1rem; flex-wrap: wrap; margin-top: .15rem; }
+  .trow .k { color: var(--faint); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; margin-right: -.6rem; }
+  #tTitle { font-weight: 600; }
+  .qbar { display: inline-block; width: 9rem; height: .6rem; background: var(--well); border: 1px solid var(--line2); border-radius: .3rem; overflow: hidden; vertical-align: middle; }
+  .qbar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .2s; }
+  .qbar i.mid { background: var(--warn); } .qbar i.low { background: var(--bad); }
+  .flag { font-size: .8rem; font-weight: 700; padding: 0 .45rem; border-radius: .3rem; border: 1px solid var(--line2); color: var(--faint); }
+  .flag.on { background: var(--orange); border-color: var(--orange); color: #241208; }
+
+  /* mark */
+  #markForm { display: flex; gap: .5rem; }
+  #markIn { flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: var(--ink); background: var(--well); border: 1px solid var(--line2); border-radius: .45rem; padding: .45rem .6rem; }
+  #markIn:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+  button { font: inherit; font-weight: 600; color: var(--ink); background: #3a2f1c; border: 1px solid var(--gold); border-radius: .45rem; padding: .4rem 1rem; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  kbd { font-family: inherit; font-size: .75rem; border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: .25rem; padding: 0 .3rem; color: var(--ink); }
+  .markmsg { font-size: .8rem; color: var(--muted); min-height: 1.1rem; margin-top: .25rem; }
+  .markmsg.err { color: var(--bad); }
+  .marks { list-style: none; margin: .1rem 0 0; padding: 0; font-size: .9rem; }
+  .marks li { display: flex; gap: .6rem; padding: .1rem 0; border-top: 1px solid var(--line); }
+  .marks li .num { color: var(--gold); }
+  .marks .nonote { color: var(--faint); font-style: italic; }
+
+  /* asr */
+  .asrP { flex: 1; min-height: 12rem; display: flex; flex-direction: column; }
+  .asrlist { flex: 1; min-height: 0; overflow: auto; background: var(--well); border-radius: .4rem; border: 1px solid var(--line); }
+  .asr-row, .partial, .asr-mark { display: grid; grid-template-columns: 7.6rem 1fr auto; gap: .6rem; padding: .22rem .6rem; border-bottom: 1px solid #1c1813; align-items: baseline; }
+  .asr-row .tt, .partial .tt, .asr-mark .tt { color: var(--faint); font-size: .8rem; }
+  .asr-row .tx { font-family: var(--zh); font-size: 1.1rem; line-height: 1.4; word-break: break-all; }
+  .asr-row .lat { color: var(--faint); font-size: .72rem; }
+  .partial { color: var(--muted); font-style: italic; background: #17130f; }
+  .partial .tx { font-family: var(--zh); font-size: 1.1rem; word-break: break-all; }
+  .asr-mark { color: var(--gold); font-size: .9rem; background: rgba(224,180,90,.06); }
+
+  /* timeline */
+  .tl { position: relative; height: 2.9rem; background: var(--well); border: 1px solid var(--line2); border-radius: .3rem; overflow: hidden; }
+  .tlpre { position: absolute; top: 0; bottom: 0; left: 0; width: 0;
+           background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(95,85,70,.18) 6px 8px); }
+  .lane { position: absolute; left: 0; right: 0; }
+  #laneShown { top: 0; height: 2.1rem; }
+  #laneStatus { top: 2.25rem; height: .5rem; }
+  .blk { position: absolute; top: 0; bottom: 0; min-width: 1px; overflow: hidden; white-space: nowrap; text-align: center;
+         font-size: .78rem; font-weight: 600; line-height: 2.1rem; color: rgba(255,255,255,.92); text-shadow: 0 1px 1px rgba(0,0,0,.6);
+         border-right: 1px solid rgba(0,0,0,.55); }
+  #laneStatus .blk { border-right: 0; }
+  .tlmarks { position: absolute; inset: 0; pointer-events: none; }
+  .mk { position: absolute; top: 0; bottom: 0; width: 11px; margin-left: -5px; pointer-events: auto; cursor: help; }
+  .mk::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 3px; background: var(--gold); box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+  .mk::after { content: ""; position: absolute; left: 0; top: 0; border: 5.5px solid transparent; border-top: 7px solid var(--gold); }
+  .axis { position: relative; height: 1.1rem; font-size: .72rem; color: var(--faint); }
+  .axis span { position: absolute; top: .1rem; transform: translateX(-50%); }
+  .axis span::before { content: ""; position: absolute; left: 50%; top: -.25rem; height: .25rem; border-left: 1px solid var(--faint); }
+  .legend { display: inline-flex; gap: .2rem .9rem; flex-wrap: wrap; justify-content: flex-end; }
+  .legend .sw { display: inline-block; width: .75rem; height: .75rem; border-radius: .15rem; margin-right: .3rem; vertical-align: -.1em; }
+
+  @media (max-width: 900px) {
+    body { height: auto; min-height: 100vh; overflow: auto; }
+    main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .col.left { overflow: visible; }
+    .asrlist { max-height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Debug</h1>
+  <div class="hf"><span class="k">engine</span><span class="v" id="hEngine">—</span></div>
+  <div class="hf"><span class="k">source</span><span class="v" id="hSource">—</span></div>
+  <div class="hf"><span class="k">recording</span><span class="v dim" id="hRec">—</span></div>
+  <div class="hf"><span class="k">texts</span><span class="v num" id="hTexts">—</span></div>
+  <div class="hf"><span class="k">elapsed</span><span class="v num" id="hElapsed">--:--</span></div>
+  <div class="conn connecting" id="conn" role="status" aria-live="polite"><span class="dot"></span><span id="connText">connecting</span></div>
+</header>
+<div class="banner err" id="keyBanner" hidden></div>
+<div class="banner" id="lagBanner" hidden></div>
+
+<main>
+  <div class="col left">
+    <section class="panel" id="levelP">
+      <h2>Mic level <span class="aside num" id="lvAside"></span></h2>
+      <div class="lvtop">
+        <div class="zone" id="zone">NO DATA</div>
+        <div class="lvnums num" id="lvNums"></div>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div class="band b-quiet"></div><div class="band b-good"></div><div class="band b-hot"></div><div class="band b-loud"></div>
+        <div class="mpeak" id="mPeak"></div>
+        <div class="mrms" id="mRms"></div>
+        <div class="mhold" id="mHold"></div>
+      </div>
+      <div class="mscale num" id="mScale"></div>
+      <canvas id="spark" aria-label="RMS level over the last 30 seconds"></canvas>
+      <div class="cap"><span>last 30 s · green: RMS · grey: peak · red ticks: clipping</span><span class="clipcount num" id="clipCount"></span></div>
+    </section>
+
+    <section class="panel" id="viewP">
+      <h2>Viewers see <span class="aside num" id="vSince"></span></h2>
+      <div class="vhead">
+        <span class="chip" id="chip">—</span>
+        <span class="vtitle" id="vTitle"></span>
+        <span class="vseg num" id="vSeg"></span>
+        <span class="dimnote" id="vDim" hidden title="shown.lost is true: viewers see this passage dimmed">DIMMED (lost)</span>
+      </div>
+      <div class="vzh" id="vZh" lang="zh-Hant" hidden></div>
+      <div class="vtr" id="vTr" hidden></div>
+      <div class="none" id="vNone">nothing shown</div>
+    </section>
+
+    <section class="panel" id="trkP">
+      <h2>Tracker raw estimate <span class="diff" id="tDiff" hidden>≠ shown</span><span class="aside" id="tDiffText"></span></h2>
+      <div id="tBody" hidden>
+        <div class="trow"><span id="tTitle"></span><span class="num" id="tSeg"></span><span class="num" id="tChar"></span></div>
+        <div class="trow">
+          <span class="k">quality</span><span class="qbar"><i id="tQ"></i></span><span class="num" id="tQn">—</span>
+          <span class="k">confidence</span><span class="num" id="tConf">—</span>
+          <span class="flag" id="tLost">lost: no</span>
+        </div>
+      </div>
+      <div class="none" id="tNone">no estimate</div>
+    </section>
+  </div>
+
+  <div class="col right">
+    <section class="panel" id="markP">
+      <h2>Mark <span class="aside">press <kbd>m</kbd>, type a note, <kbd>Enter</kbd></span></h2>
+      <form id="markForm" autocomplete="off">
+        <input id="markIn" type="text" maxlength="300" placeholder="e.g. start heart sutra · playing YouTube chant" aria-label="Mark note">
+        <button id="markBtn" type="submit">Mark</button>
+      </form>
+      <div class="markmsg" id="markMsg"></div>
+      <ol class="marks" id="marks"></ol>
+    </section>
+
+    <section class="panel asrP">
+      <h2>ASR stream <span class="aside num" id="asrAside"></span></h2>
+      <div class="asrlist" id="asrList">
+        <div class="partial" id="partial" hidden><span class="tt num" id="pT"></span><span class="tx" id="pTx" lang="zh"></span><span></span></div>
+        <div id="finals"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel tlP">
+    <h2>Timeline · last 3 min <span class="aside legend" id="tlLegend"></span></h2>
+    <div class="tl" id="tl">
+      <div class="tlpre" id="tlPre"></div>
+      <div class="lane" id="laneShown"></div>
+      <div class="lane" id="laneStatus"></div>
+      <div class="tlmarks" id="tlMarks"></div>
+    </div>
+    <div class="axis num" id="tlAxis"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const KEY = new URLSearchParams(location.search).get("key") || "";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const str = (v) => (typeof v === "string" ? v : v == null ? "" : String(v));
+const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const has = (o, k) => o[k] !== undefined;          // absent field = keep what we had; explicit null = clear
+
+function fmtT(s) {
+  s = num(s);
+  if (s === null) return "--:--";
+  const neg = s < 0;
+  s = Math.floor(Math.abs(s));
+  return (neg ? "−" : "") + String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+const fmtDb = (v) => (num(v) === null ? "—" : v.toFixed(1).replace("-", "−"));
+const fmtF = (v, d = 2) => (num(v) === null ? "—" : v.toFixed(d));
+
+// title is a {zh, en, ...} object, shown as "en (zh)"; a plain string is tolerated
+function titleStr(t) {
+  if (typeof t === "string") return t;
+  if (!isObj(t)) return "";
+  const zh = str(t.zh), en = str(t.en);
+  if (zh && en) return `${en} (${zh})`;
+  return en || zh || str(Object.values(t).find((v) => typeof v === "string" && v));
+}
+// tr: {lang: "text" | {text: "..."}}; prefer English, else the first language that has text
+function trPick(tr) {
+  if (typeof tr === "string") return tr ? { lang: "", text: tr } : null;
+  if (!isObj(tr)) return null;
+  const textOf = (v) => (typeof v === "string" ? v : isObj(v) ? str(v.text) : "");
+  const langs = Object.keys(tr);
+  const order = langs.includes("en") ? ["en", ...langs.filter((l) => l !== "en")] : langs;
+  for (const lang of order) { const text = textOf(tr[lang]); if (text) return { lang, text }; }
+  return null;
+}
+function segLabel(o) {
+  const i = num(o?.segment_index), n = num(o?.n_segments);
+  if (i === null) return "";
+  return `segment ${i + 1}` + (n === null ? "" : ` / ${n}`);
+}
+function hueOf(id) {        // FNV-1a -> hue
+  let h = 2166136261;
+  for (const c of str(id)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); }
+  return (h >>> 0) % 360;
+}
+const textColor = (id, seg = 0) => `hsl(${hueOf(id)} 48% ${(num(seg) ?? 0) % 2 ? 34 : 42}%)`;
+const ST_COLOR = { following: "var(--ok)", listening: "var(--blue)", lost: "var(--orange)", ended: "var(--violet)", manual: "var(--gold)" };
+
+// ------------------------------------------------------------------ state
+const LEVEL_SPAN = 30, TL_SPAN = 180, ASR_KEEP = 200;
+const S = {
+  started: null, nowT: null, lastMsgWall: 0, lastLevelWall: 0,
+  texts: new Map(),
+  levels: [], lv: { rms: null, peak: null, clip: 0, behind: null },
+  hold: { db: null, wall: 0 }, clipWall: -1e9, lastClip: 0,
+  status: null, tracker: null, shown: null, lastTrackT: -Infinity,
+  shownIv: [], stIv: [], ivSeq: 0,
+  marks: [], markKeys: new Set(),
+  asrKeys: new Set(), nFinals: 0, nEmpty: 0, lastAsrWall: 0,
+};
+const blockEls = new Map(), stEls = new Map(), markEls = new Map();
+
+function titleOf(o) {
+  return titleStr(o?.title) || titleStr(S.texts.get(str(o?.text_id))) || str(o?.text_id);
+}
+
+// never moves back: on connect the server replays its backlog (older t) after recent levels;
+// a restarted server is detected by a new hello.started instead
+function setNow(t) {
+  t = num(t);
+  if (t !== null && (S.nowT === null || t > S.nowT)) S.nowT = t;
+}
+
+function resetSession() {
+  S.nowT = null;
+  S.levels = []; S.lv = { rms: null, peak: null, clip: 0, behind: null };
+  S.hold = { db: null, wall: 0 }; S.clipWall = -1e9; S.lastClip = 0;
+  S.status = null; S.tracker = null; S.shown = null; S.lastTrackT = -Infinity;
+  S.shownIv = []; S.stIv = [];
+  S.marks = []; S.markKeys.clear();
+  S.asrKeys.clear(); S.nFinals = 0; S.nEmpty = 0;
+  for (const m of [blockEls, stEls, markEls]) { for (const el of m.values()) el.remove(); m.clear(); }
+  $("finals").textContent = ""; $("partial").hidden = true;
+  renderLevel(); drawSpark(); renderTrack(); renderMarks(); renderAsrAside(); renderTimeline();
+}
+
+// ------------------------------------------------------------------ messages
+function handle(m) {
+  if (!isObj(m)) return;
+  switch (m.type) {
+    case "hello": return onHello(m);
+    case "level": return onLevel(m);
+    case "asr": return onAsr(m);
+    case "track": return onTrack(m);
+    case "mark": return onMark(m);
+    default: return;           // unknown types are ignored
+  }
+}
+
+function onHello(m) {
+  const started = num(m.started);
+  if (S.started !== null && started !== null && started !== S.started) resetSession();   // new server session
+  if (started !== null) {
+    S.started = started;
+    $("hElapsed").title = "session started " + new Date(started * 1000).toLocaleString();
+  }
+  if (has(m, "engine")) $("hEngine").textContent = str(m.engine) || "—";
+  if (has(m, "source")) { $("hSource").textContent = str(m.source) || "—"; $("hSource").title = str(m.source); }
+  if (has(m, "recording")) {
+    const rec = str(m.recording), el = $("hRec");
+    el.textContent = rec || "not recording";
+    el.title = rec;
+    el.className = "v " + (rec ? "rec" : "dim");
+  }
+  if (Array.isArray(m.texts)) {
+    S.texts.clear();
+    for (const t of m.texts) if (isObj(t) && t.id != null) S.texts.set(str(t.id), t.title);
+    $("hTexts").textContent = String(S.texts.size);
+    $("hTexts").title = [...S.texts].map(([id, t]) => titleStr(t) || id).join("\n");
+  }
+}
+
+function onLevel(m) {
+  const t = num(m.t);
+  setNow(t);
+  const now = performance.now();
+  const rms = num(m.rms_db), peak = num(m.peak_db), clip = num(m.clip) ?? 0, behind = num(m.behind_s);
+  S.lastLevelWall = now;
+  S.lv = { rms, peak, clip, behind };
+  if (clip > 0) { S.clipWall = now; S.lastClip = clip; }
+  if (t !== null) {
+    const lastT = S.levels.length ? S.levels[S.levels.length - 1].t : null;
+    if (lastT !== null && t < lastT - 1) S.levels = [];
+    S.levels.push({ t, rms, peak, clip });
+    while (S.levels.length && S.levels[0].t < t - LEVEL_SPAN - 1) S.levels.shift();
+  }
+  const p = peak ?? rms;               // peak hold: 2 s, then follow the signal again
+  if (p !== null && (S.hold.db === null || p >= S.hold.db || now - S.hold.wall > 2000)) S.hold = { db: p, wall: now };
+  renderLevel();
+  drawSpark();
+}
+
+function onAsr(m) {
+  setNow(m.t);
+  S.lastAsrWall = performance.now();
+  const text = str(m.text);
+  if (m.final === true) {
+    $("partial").hidden = true;
+    if (!text.trim()) { S.nEmpty++; renderAsrAside(); return; }
+    const k = `${m.t0}|${m.t1}|${text}`;
+    if (S.asrKeys.has(k)) return;                 // e.g. history replayed after a reconnect
+    S.asrKeys.add(k);
+    if (S.asrKeys.size > 3 * ASR_KEEP) S.asrKeys.delete(S.asrKeys.values().next().value);
+    const lat = num(m.t) !== null && num(m.t1) !== null ? m.t - m.t1 : null;
+    const row = document.createElement("div");
+    row.className = "asr-row";
+    row.innerHTML = `<span class="tt num">${fmtT(m.t0)}–${fmtT(m.t1)}</span><span class="tx" lang="zh">${esc(text)}</span>` +
+      (lat === null ? "<span></span>" : `<span class="lat num" title="arrived ${lat.toFixed(1)} s after the end of its audio">+${lat.toFixed(1)}s</span>`);
+    pushAsrRow(row);
+    S.nFinals++;
+    renderAsrAside();
+  } else {
+    if (!text) { $("partial").hidden = true; return; }
+    $("pT").textContent = num(m.t0) === null ? "…" : fmtT(m.t0) + "– …";
+    $("pTx").textContent = text;
+    $("partial").hidden = false;
+  }
+}
+function pushAsrRow(row) {
+  const f = $("finals");
+  f.prepend(row);
+  while (f.children.length > ASR_KEEP) f.lastElementChild.remove();
+}
+function renderAsrAside() {
+  $("asrAside").textContent = `${S.nFinals} finals` + (S.nEmpty ? ` · ${S.nEmpty} empty` : "");
+}
+
+function onTrack(m) {
+  setNow(m.t);
+  const t = num(m.t) ?? S.nowT ?? 0;
+  if (t < S.lastTrackT) return;        // already seen: backlog replayed after a reconnect
+  S.lastTrackT = t;
+  if (has(m, "status")) S.status = m.status == null ? null : str(m.status);
+  if (has(m, "tracker")) S.tracker = isObj(m.tracker) ? m.tracker : null;
+  if (has(m, "shown")) S.shown = isObj(m.shown) ? m.shown : null;
+  const sh = S.shown;
+  const shKey = sh && sh.text_id != null ? `${sh.text_id}#${sh.segment_index}${sh.lost === true ? "~" : ""}` : null;
+  extendIv(S.shownIv, shKey, t, () => ({ text_id: str(sh.text_id), seg: num(sh.segment_index), n: num(sh.n_segments),
+                                         title: titleOf(sh), dim: sh.lost === true }));
+  extendIv(S.stIv, S.status || null, t, () => ({ status: S.status }));
+  renderTrack();
+  renderTimeline();
+}
+// intervals: the last one is open (t1 === null) while its key is current
+function extendIv(list, key, t, make) {
+  const open = list.length && list[list.length - 1].t1 === null ? list[list.length - 1] : null;
+  if ((open ? open.key : null) === key) return;
+  if (open) open.t1 = Math.max(open.t0, t);
+  if (key !== null) list.push({ id: ++S.ivSeq, key, t0: t, t1: null, ...make() });
+}
+
+function onMark(m) {
+  setNow(m.t);
+  addMark(num(m.t) ?? S.nowT ?? 0, str(m.note));
+}
+function addMark(t, note) {
+  const k = Math.round(t * 100) + "|" + note;
+  if (S.markKeys.has(k)) return;       // our own POST reply and the server's echo
+  S.markKeys.add(k);
+  S.marks.push({ t, note });
+  if (S.marks.length > 500) S.marks.shift();
+  const row = document.createElement("div");
+  row.className = "asr-mark";
+  row.innerHTML = `<span class="tt num">${fmtT(t)}</span><span>◆ mark: ${note ? esc(note) : "<i>(no note)</i>"}</span><span></span>`;
+  pushAsrRow(row);
+  renderMarks();
+  renderTimeline();
+}
+
+// ------------------------------------------------------------------ rendering
+const pctDb = (db) => ((clamp(db, -60, 0) + 60) / 60) * 100;
+$("mScale").innerHTML = [-60, -45, -30, -20, -10, -6, 0]
+  .map((d) => `<span style="left:${pctDb(d)}%">${d === 0 ? "0 dBFS" : String(d).replace("-", "−")}</span>`).join("");
+
+function levelZone() {
+  const { rms, clip } = S.lv;
+  if (rms === null) return ["none", "NO DATA"];
+  if (clip > 0 || performance.now() - S.clipWall < 2000) return ["loud", `CLIPPING ${(S.lastClip * 100).toFixed(S.lastClip < 0.01 ? 2 : 1)}%`];
+  if (rms > -6) return ["loud", "TOO LOUD"];
+  if (rms > -10) return ["hot", "HOT"];
+  if (rms >= -45) return ["good", "GOOD"];
+  return ["quiet", "TOO QUIET / SILENCE"];
+}
+
+function renderLevel() {
+  const { rms, peak, clip, behind } = S.lv;
+  const [zone, label] = levelZone();
+  $("zone").className = "zone " + zone;
+  $("zone").textContent = label;
+  // the bar shows the level now; only the label keeps a recent clip latched for 2 s
+  const barZone = rms === null ? "none" : clip > 0 || rms > -6 ? "loud" : rms > -10 ? "hot" : rms >= -45 ? "good" : "quiet";
+  $("mRms").className = "mrms " + barZone;
+  $("mRms").style.width = (rms === null ? 0 : pctDb(rms)) + "%";
+  $("mPeak").style.width = (peak === null ? 0 : pctDb(peak)) + "%";
+  const hold = S.hold.db;
+  $("mHold").style.left = (hold === null ? 0 : pctDb(hold)) + "%";
+  $("mHold").style.opacity = hold === null ? 0 : 1;
+  const lagCls = behind !== null && behind > 2 ? "lagbad" : "";
+  $("lvNums").innerHTML =
+    `RMS <b>${fmtDb(rms)}</b> · peak <b>${fmtDb(peak)}</b> · hold <b>${fmtDb(hold)}</b> dBFS · ` +
+    `clip <b>${(clip * 100).toFixed(2)}%</b> · ASR lag <span class="${lagCls}"><b>${fmtF(behind, 1)}</b>${behind === null ? "" : " s"}</span>`;
+  // clipping episodes in the last 30 s
+  let runs = 0, prev = false;
+  const t0 = (S.nowT ?? 0) - LEVEL_SPAN;
+  for (const p of S.levels) { const c = p.t >= t0 && p.clip > 0; if (c && !prev) runs++; prev = c; }
+  $("clipCount").textContent = runs ? `clipped ${runs}× in 30 s` : "";
+  renderLagBanner();
+}
+
+function renderLagBanner() {
+  const b = S.lv.behind, fresh = performance.now() - S.lastLevelWall < 3000;
+  const show = fresh && b !== null && b > 2;
+  $("lagBanner").hidden = !show;
+  if (show) $("lagBanner").textContent = `ASR is ${b.toFixed(1)} s behind live`;
+}
+
+function drawSpark() {
+  const c = $("spark"), dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  if (!w || !h) return;
+  const W = Math.round(w * dpr), H = Math.round(h * dpr);
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  const g = c.getContext("2d");
+  if (!g) return;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const y = (db) => (1 - (clamp(db, -60, 0) + 60) / 60) * (h - 4) + 2;
+  g.fillStyle = "rgba(224,96,74,.16)"; g.fillRect(0, 0, w, y(-6));
+  g.fillStyle = "rgba(217,164,65,.10)"; g.fillRect(0, y(-6), w, y(-10) - y(-6));
+  g.fillStyle = "rgba(111,168,220,.06)"; g.fillRect(0, y(-45), w, h - y(-45));
+  g.strokeStyle = "rgba(156,143,124,.35)"; g.lineWidth = 1; g.setLineDash([3, 3]);
+  for (const db of [-45, -10, -6]) { const yy = Math.round(y(db)) + 0.5; g.beginPath(); g.moveTo(0, yy); g.lineTo(w, yy); g.stroke(); }
+  g.setLineDash([]);
+  g.fillStyle = "#6f6453"; g.font = "10px system-ui, sans-serif";
+  g.fillText("−6", 3, y(-6) - 2); g.fillText("−45", 3, y(-45) - 2);
+  const end = S.nowT;
+  if (end === null || !S.levels.length) return;
+  const x = (t) => w - ((end - t) / LEVEL_SPAN) * w;
+  const line = (get, color, lw) => {
+    g.beginPath();
+    let pen = false, prevT = null;
+    for (const p of S.levels) {
+      const v = get(p);
+      if (prevT !== null && p.t - prevT > 1.5) pen = false;      // gap in data: break the line
+      prevT = p.t;
+      if (v === null) { pen = false; continue; }
+      const X = x(p.t), Y = y(v);
+      if (pen) g.lineTo(X, Y); else g.moveTo(X, Y);
+      pen = true;
+    }
+    g.strokeStyle = color; g.lineWidth = lw; g.lineJoin = "round"; g.stroke();
+  };
+  line((p) => p.peak, "rgba(241,233,220,.3)", 1);
+  line((p) => p.rms, "#7fb77e", 1.6);
+  g.fillStyle = "#e0604a";
+  for (const p of S.levels) if (p.clip > 0) g.fillRect(x(p.t) - 1.5, 0, 3, h);
+}
+
+function renderTrack() {
+  const st = S.status;
+  const chip = $("chip");
+  chip.className = "chip" + (st && ST_COLOR[st] ? " st-" + st : "");
+  chip.textContent = st ? st.toUpperCase() : "—";
+
+  const sh = S.shown;
+  const dimmed = !!sh && sh.lost === true;
+  $("viewP").classList.toggle("dimmed", dimmed);
+  $("vDim").hidden = !dimmed;
+  $("vNone").hidden = !!sh;
+  $("vTitle").textContent = sh ? titleOf(sh) : "";
+  $("vSeg").textContent = sh ? segLabel(sh) : "";
+  const zh = sh ? str(sh.zh) : "";
+  $("vZh").textContent = zh;
+  $("vZh").hidden = !zh;
+  const tr = sh ? trPick(sh.tr) : null;
+  $("vTr").hidden = !tr;
+  if (tr) {
+    $("vTr").lang = tr.lang || "";
+    $("vTr").innerHTML = (tr.lang && tr.lang !== "en" ? `<span class="lang">${esc(tr.lang)}</span>` : "") + esc(tr.text);
+  } else $("vTr").textContent = "";
+  renderSince();
+
+  const tk = S.tracker;
+  $("tBody").hidden = !tk;
+  $("tNone").hidden = !!tk;
+  let differs = false;
+  if (tk) {
+    $("tTitle").textContent = titleOf(tk) || "(no text)";
+    $("tSeg").textContent = segLabel(tk);
+    const co = num(tk.char_offset);
+    $("tChar").textContent = co === null ? "" : `char ${co}`;
+    const q = num(tk.quality);
+    const qi = $("tQ");
+    qi.style.width = (q === null ? 0 : clamp(q, 0, 1) * 100) + "%";
+    qi.className = q === null ? "" : q < 0.3 ? "low" : q < 0.6 ? "mid" : "";
+    $("tQn").textContent = fmtF(q);
+    $("tConf").textContent = fmtF(num(tk.confidence));
+    const lost = !!tk.lost;
+    $("tLost").className = "flag" + (lost ? " on" : "");
+    $("tLost").textContent = lost ? "LOST" : "lost: no";
+    differs = !sh || str(tk.text_id) !== str(sh.text_id) || num(tk.segment_index) !== num(sh.segment_index);
+  }
+  $("trkP").classList.toggle("differs", differs);
+  $("tDiff").hidden = !differs;
+  $("tDiffText").textContent = !differs ? "" :
+    sh ? `viewers: ${titleOf(sh)} ${segLabel(sh)}` : "viewers: nothing shown";
+}
+
+function renderSince() {
+  const open = S.shownIv.length ? S.shownIv[S.shownIv.length - 1] : null;
+  $("vSince").textContent = S.shown && open && open.t1 === null && S.nowT !== null
+    ? `on screen for ${Math.max(0, Math.round(S.nowT - open.t0))} s` : "";
+}
+
+function renderMarks() {
+  const last = S.marks.slice(-6).reverse();
+  $("marks").innerHTML = last.map((m) =>
+    `<li><span class="num">${fmtT(m.t)}</span><span>${m.note ? esc(m.note) : '<span class="nonote">(no note)</span>'}</span></li>`).join("");
+}
+
+function placeIvs(container, list, els, start, end, wpx, decorate) {
+  const seen = new Set();
+  for (const iv of list) {
+    const a = Math.max(iv.t0, start), b = Math.min(iv.t1 ?? end, end);
+    if (b <= a) continue;
+    let el = els.get(iv.id);
+    if (!el) { el = document.createElement("div"); el.className = "blk"; container.appendChild(el); els.set(iv.id, el); }
+    el.style.left = ((a - start) / TL_SPAN) * 100 + "%";
+    el.style.width = ((b - a) / TL_SPAN) * 100 + "%";
+    decorate(iv, el, ((b - a) / TL_SPAN) * wpx, end);
+    seen.add(iv.id);
+  }
+  for (const [id, el] of els) if (!seen.has(id)) { el.remove(); els.delete(id); }
+}
+const ivTime = (iv, end) => {
+  const t1 = iv.t1 ?? end;
+  return `${fmtT(iv.t0)}–${iv.t1 === null ? "now" : fmtT(t1)} (${Math.round(t1 - iv.t0)} s)`;
+};
+
+function renderTimeline() {
+  const wpx = $("laneShown").clientWidth || 1;
+  const end = S.nowT ?? 0, start = end - TL_SPAN;
+  const keepAfter = start - 30;
+  S.shownIv = S.shownIv.filter((iv) => iv.t1 === null || iv.t1 > keepAfter);
+  S.stIv = S.stIv.filter((iv) => iv.t1 === null || iv.t1 > keepAfter);
+
+  $("tlPre").style.width = start < 0 ? Math.min(100, (-start / TL_SPAN) * 100) + "%" : "0";
+  const legend = new Map();
+  placeIvs($("laneShown"), S.shownIv, blockEls, start, end, wpx, (iv, el, w, e) => {
+    el.style.background = textColor(iv.text_id, iv.seg);
+    el.style.opacity = iv.dim ? 0.4 : 1;
+    const segN = iv.seg === null ? "?" : String(iv.seg + 1);
+    el.textContent = w >= 26 ? segN : "";
+    el.title = `${iv.title} · segment ${segN}${iv.n === null ? "" : " / " + iv.n}${iv.dim ? " · dimmed (lost)" : ""}\n${ivTime(iv, e)}`;
+    if (!legend.has(iv.text_id)) legend.set(iv.text_id, iv.title);
+  });
+  placeIvs($("laneStatus"), S.stIv, stEls, start, end, wpx, (iv, el, w, e) => {
+    el.style.background = ST_COLOR[iv.status] || "var(--faint)";
+    el.title = `${iv.status}\n${ivTime(iv, e)}`;
+  });
+
+  const seen = new Set();
+  for (const m of S.marks) {
+    if (m.t < start || m.t > end + 1) continue;
+    const k = Math.round(m.t * 100) + "|" + m.note;
+    let el = markEls.get(k);
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "mk";
+      el.title = `${fmtT(m.t)}  ${m.note || "(no note)"}`;
+      $("tlMarks").appendChild(el);
+      markEls.set(k, el);
+    }
+    el.style.left = (clamp(m.t, start, end) - start) / TL_SPAN * 100 + "%";
+    seen.add(k);
+  }
+  for (const [k, el] of markEls) if (!seen.has(k)) { el.remove(); markEls.delete(k); }
+
+  let ax = "";
+  for (let t = Math.ceil(Math.max(0, start) / 30) * 30; t <= end; t += 30) {
+    const p = ((t - start) / TL_SPAN) * 100;
+    if (p > 2 && p < 98) ax += `<span style="left:${p}%">${fmtT(t)}</span>`;
+  }
+  $("tlAxis").innerHTML = ax;
+
+  $("tlLegend").innerHTML =
+    [...legend].map(([id, t]) => `<span><span class="sw" style="background:${textColor(id)}"></span>${esc(t)}</span>`).join("") +
+    `<span>status: ${Object.keys(ST_COLOR).map((s) => `<span class="sw" style="background:${ST_COLOR[s]};margin-left:.4rem"></span>${s}`).join(" ")}</span>`;
+}
+
+// ------------------------------------------------------------------ mark control
+function setMarkMsg(text, err = false) {
+  $("markMsg").textContent = text;
+  $("markMsg").className = "markmsg" + (err ? " err" : "");
+}
+$("markForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = $("markIn"), btn = $("markBtn");
+  const note = input.value.trim();
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/mark", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: KEY, note }) });
+    let j = null;
+    try { j = await r.json(); } catch { /* not JSON */ }
+    if (!r.ok || !isObj(j) || j.ok === false) {
+      setMarkMsg(r.status === 403 ? "Mark rejected: wrong key in the URL" : `Mark failed: HTTP ${r.status}`, true);
+      return;                                // keep the note so it isn't lost
+    }
+    input.value = "";
+    input.blur();
+    const t = num(j.t);
+    setMarkMsg(`Marked at ${fmtT(t)}` + (note ? `: ${note}` : ""));
+    if (t !== null) addMark(t, note);
+  } catch (err) {
+    setMarkMsg("Mark failed: " + (err?.message || "network error"), true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+$("markIn").addEventListener("keydown", (e) => { if (e.key === "Escape") e.target.blur(); });
+document.addEventListener("keydown", (e) => {
+  if ((e.key !== "m" && e.key !== "M") || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  const a = document.activeElement;
+  if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT" || a.isContentEditable)) return;
+  e.preventDefault();
+  $("markIn").focus();
+});
+
+// ------------------------------------------------------------------ connection
+const WS_URL = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws/debug?key=" + encodeURIComponent(KEY);
+let ws = null, delay = 500, retryAt = 0, fails = 0, everOpen = false;
+
+function setConn(cls, text) {
+  const c = $("conn");
+  if (c.className !== "conn " + cls) c.className = "conn " + cls;
+  if ($("connText").textContent !== text) $("connText").textContent = text;
+}
+function keyBanner(text) {
+  $("keyBanner").hidden = !text;
+  $("keyBanner").textContent = text || "";
+}
+if (!KEY) keyBanner("No ?key= in the URL: the server will refuse the debug feed and marks. Open /debug?key=KEY.");
+
+function connect() {
+  retryAt = 0;
+  setConn("connecting", "connecting");
+  let sock;
+  try { sock = new WebSocket(WS_URL); } catch { return scheduleRetry(); }
+  ws = sock;
+  sock.onopen = () => {
+    delay = 500; fails = 0; everOpen = true;
+    S.lastMsgWall = performance.now();
+    if (KEY) keyBanner("");
+    setConn("live", "live");
+  };
+  sock.onmessage = (e) => {
+    S.lastMsgWall = performance.now();
+    let m;
+    try { m = JSON.parse(e.data); } catch { return; }
+    try { handle(m); } catch (err) { console.warn("debug page: message not handled", err, m); }
+  };
+  sock.onerror = () => {};   // onclose follows
+  sock.onclose = (e) => {
+    if (ws !== sock) return;
+    ws = null;
+    fails++;
+    if (e.code === 1008 || e.code === 4001 || e.code === 4003 || e.code === 4401 || e.code === 4403) keyBanner("The server refused the debug feed: check ?key= in the URL.");
+    else if (!everOpen && fails >= 3) keyBanner(KEY ? "Cannot connect to the debug feed. Is the server running, and is ?key= right?" : $("keyBanner").textContent);
+    scheduleRetry();
+  };
+}
+function scheduleRetry() {
+  const d = delay;
+  delay = Math.min(delay * 2, 8000);
+  retryAt = performance.now() + d;
+  setTimeout(connect, d);
+  tick();
+}
+
+function tick() {
+  const now = performance.now();
+  if (ws && ws.readyState === 1) {
+    const age = (now - S.lastMsgWall) / 1000;
+    if (age > 3) setConn("stale", `connected · last message ${Math.floor(age)} s ago`);
+    else setConn("live", "live");
+  } else if (retryAt) {
+    setConn("down", `offline · retry in ${Math.max(0, Math.ceil((retryAt - now) / 1000))} s`);
+  }
+  $("hElapsed").textContent = fmtT(S.nowT);
+  const lvAge = (now - S.lastLevelWall) / 1000;
+  const stale = S.lastLevelWall > 0 && lvAge > 2;
+  $("levelP").classList.toggle("stale", stale);
+  $("lvAside").textContent = stale ? `no level data for ${Math.floor(lvAge)} s` : "";
+  if (stale && S.lv.rms !== null) { S.lv = { rms: null, peak: null, clip: 0, behind: S.lv.behind }; S.hold = { db: null, wall: 0 }; renderLevel(); }
+  else if (!stale) renderLevel();          // clipping latch and peak hold expire on time, not on messages
+  renderLagBanner();
+  renderSince();
+  renderTimeline();
+}
+
+setInterval(tick, 500);
+window.addEventListener("resize", () => { drawSpark(); renderTimeline(); });
+renderLevel(); drawSpark(); renderTrack(); renderAsrAside(); renderTimeline();
+connect();
+</script>
+</body>
+</html>

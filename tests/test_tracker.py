@@ -173,3 +173,63 @@ def test_early_exit_from_last_repeated_line_into_next_program_text():
     ds.update(tr.feed_text("南無觀世音菩薩"))
     ds.update(tr.feed_text("願以此功德"))
     assert ds.shown.text_id == "b"
+
+
+# ---------------------------------------------------------------- acoustic (frame-posterior) mode
+def _frames(syls, rng, blanks=4, noise=0.0, vocab=("shi", "de", "you", "zhong", "guo", "ren", "min", "da")):
+    """Synthetic CTC posteriors: each syllable = one spike frame (+ a confusable alternative)
+    followed by `blanks` blank frames. With prob `noise` a spike is replaced by an unrelated one."""
+    f = []
+    for s in syls:
+        if rng.random() < noise:
+            s = rng.choice(vocab)
+        f.append([0.02, [[s, 0.7], [rng.choice(vocab), 0.2]]])
+        f.extend([[0.99, []]] * blanks)
+    return f
+
+
+def _post_events(frames, per=17, t0=0.0, dt=0.06):
+    from sutra_trans.asr.base import AsrEvent
+    evs = []
+    for i in range(0, len(frames), per):
+        chunk = frames[i:i + per]
+        a = t0 + i * dt
+        evs.append(AsrEvent("", a, a + len(chunk) * dt, True, post={"t0": a, "dt": dt, "f": chunk}))
+    return evs
+
+
+def test_frame_mode_locks_on_and_follows(texts, index):
+    rng = random.Random(0)
+    hs = texts["heart_sutra"]
+    syls = [s for seg in hs.segments[:4] for s in chant_reading(seg.zh, hs.readings)]
+    tr = Tracker(index)
+    pos = None
+    for ev in _post_events(_frames(syls, rng, noise=0.15)):
+        pos = tr.feed(ev) or pos
+    assert pos.text_id == "heart_sutra" and pos.segment_index == 3 and not pos.lost
+    assert pos.quality > 0.5          # frame mode reports sequential progress as quality
+
+
+def test_frame_mode_silence_holds_and_garbage_is_lost(texts, index):
+    rng = random.Random(1)
+    hs = texts["heart_sutra"]
+    syls = [s for seg in hs.segments[:2] for s in chant_reading(seg.zh, hs.readings)]
+    tr = Tracker(index)
+    for ev in _post_events(_frames(syls, rng)):
+        tr.feed(ev)
+    before = tr.last
+    silent = _post_events([[1.0, []]] * 170, t0=60.0)
+    assert all(tr.feed(ev) is None for ev in silent)          # no evidence, no report
+    assert (tr.last.text_id, tr.last.segment_index) == (before.text_id, before.segment_index)
+    # unrelated speech: syllables that resemble nothing in the chanted text
+    from sutra_trans.phonetics import valid_syllables
+    ref = {r for seg in hs.segments for r in chant_reading(seg.zh, hs.readings)}
+    junk = sorted(v for v in valid_syllables() if max(syllable_similarity(v, r) for r in ref) < 0.5)[:12] * 4
+    pos = None
+    shown = set()
+    for ev in _post_events(_frames(junk, rng, noise=0.0, vocab=junk), t0=80.0):
+        pos = tr.feed(ev) or pos
+        if not pos.lost:
+            shown.add((pos.text_id, pos.segment_index))
+    assert pos.lost
+    assert len(shown) <= 2      # no wandering through the text while it isn't being chanted

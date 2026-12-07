@@ -78,8 +78,10 @@ class WhisperDecoder:
 
 
 def whisper(model: str = "large-v3", device: str = "auto", prompt: str | None = None, beam_size: int = 1,
-            reject: bool = True, **seg_kw) -> VadSegmentEngine:
+            reject: bool = True, compute_type: str | None = None, device_index: int = 0, cpu_threads: int = 4,
+            **seg_kw) -> VadSegmentEngine:
     """faster-whisper + gate segmentation. prompt: corpus text id (e.g. "heart_sutra") or raw text."""
     cfg = SegmenterConfig(**{"max_seg_s": 3.0, "partial_every_s": None, **seg_kw})
-    dec = WhisperDecoder(model=model, device=device, prompt=prompt, beam_size=beam_size, reject=reject)
+    dec = WhisperDecoder(model=model, device=device, prompt=prompt, beam_size=beam_size, reject=reject,
+                         compute_type=compute_type, device_index=device_index, cpu_threads=cpu_threads)
     return VadSegmentEngine(dec, cfg, name=f"whisper-{model}" + ("-prompt" if prompt else ""))

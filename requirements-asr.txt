@@ -12,3 +12,9 @@ soundfile                  # test-audio tools
 # faster-whisper           # whisper-* engines (GPU: nvidia-cublas-cu12, nvidia-cudnn-cu12==9.*)
 # funasr modelscope torch torchaudio   # funasr-* engines and tools/asr_align.py (forced alignment)
 # scipy sentencepiece      # tools/asr_make_audio.py; zipformer hotwords
+# --- round 2 GPU candidates (docs/ASR_EVAL.md §9), evaluation only --------------------------
+# transformers>=5.2 accelerate bitsandbytes   # qwen3-asr-*, fun-asr-nano (bitsandbytes: 1.7B int8/int4)
+# kaldiio kaldi-native-fbank                  # firered-* (+ git clone FireRedTeam/FireRedASR2S, see firered_engine.py)
+# dataoceanai-dolphin                         # dolphin-small
+# demucs librosa                              # frontend=demucs / hpss
+# nvidia-ml-py                                # tools/asr_run.py peak VRAM logging

@@ -22,6 +22,66 @@ Metrics (eval_tracker):
 * **false-display** (`--ooc`): for audio that is *not* in the corpus (other chants, conversation, drums,
   silence), the share of time any passage is shown as being followed. The target is 0.
 
+## Held-out test set: FGS monastic chanting (default tracker chosen on this, 2026-12-07)
+
+19 recordings of Fo Guang Shan monastic group chanting with ritual instruments (2.8 h, studio sound) plus 6
+out-of-corpus clips (other chants, two talks), prepared by st2 (`tools/testset_fgs/`, ground truth by CTC
+forced alignment). The audio is all-rights-reserved and stays local. Nothing was tuned on it: the tracker
+parameters were frozen on the development recordings below before it was run. Arrival clock (results do
+not depend on machine load), whole-corpus index, finals only.
+
+```bash
+PYTHONPATH=. python tools/asr_run.py --clock arrival --out data/asr_out/arrival --engines sensevoice-post --recs <test recs>
+PYTHONPATH=. python tools/asr_score.py sensevoice-post "sensevoice@partial_every_s=None" --split test --out data/asr_out/arrival
+```
+
+| tracker | recitation acc (13) | wrong | slow hymns acc (6) | wrong | all 19 | lat_med | OOC false display |
+|---|---|---|---|---|---|---|---|
+| **frame-synchronous** (`sensevoice-post`, default) | **0.876** | 14 | 0.084 | 4 | **0.626** | 0.3 s | 0.063 |
+| text (`sensevoice`, low-power fallback) | 0.810 | 16 | 0.105 | 1 | 0.588 | 0.4 s | 0.050 |
+
+Slow = at most 40 chanted characters per minute (st3's split in `tools/asr_score.py`); there are none
+between 27 and 63 characters/min, and the development set has none below 135/min.
+
+| recording | chars/min | default acc | wrong | text acc | wrong |
+|---|---|---|---|---|---|
+| amitabha_sutra-fgs | 141 | **0.97** | 1 | 0.93 | 0 |
+| diamond_sutra-fgs | 155 | **0.98** | 1 | 0.94 | 2 |
+| great_compassion_mantra-fgs | 155 | **0.77** | 1 | 0.71 | 1 |
+| great_compassion_mantra-fgs_pumen | 188 | **0.83** | 1 | 0.64 | 5 |
+| great_repentance-fgs | 109 | **0.97** | 2 | 0.92 | 2 |
+| heart_sutra-fgs | 86 | **0.89** | 0 | 0.82 | 0 |
+| heart_sutra-fgs_tsm | 177 | **0.96** | 1 | 0.92 | 1 |
+| rebirth_mantra-fgs | 188 | **0.76** | 2 | 0.55 | 2 |
+| shurangama_invocation-fgs | 109 | **0.95** | 1 | 0.87 | 0 |
+| shurangama_mantra-fgs | 146 | **0.98** | 0 | 0.95 | 0 |
+| sutra_opening_verse-fgs | 63 | 0.39 | 0 | **0.44** | 0 |
+| ten_small_mantras-fgs | 172 | **0.96** | 4 | 0.90 | 3 |
+| universal_gate-fgs | 134 | **0.97** | 0 | 0.93 | 0 |
+| four_great_vows-fgs (slow) | 15 | 0.00 | 0 | 0.00 | 0 |
+| incense_praise-fgs (slow) | 6 | 0.00 | 0 | 0.00 | 0 |
+| nianfo-fgs (slow) | 27 | 0.50 | 4 | **0.63** | 1 |
+| praise_amitabha-fgs (slow) | 18 | 0.00 | 0 | 0.00 | 0 |
+| repentance_verse-fgs (slow) | 13 | 0.00 | 0 | 0.00 | 0 |
+| three_refuges-fgs (slow) | 18 | 0.00 | 0 | 0.00 | 0 |
+
+* The frame-synchronous tracker wins 12 of 13 recited recordings; the gain is largest on mantras
+  (往生咒 0.76 vs 0.55, 大悲咒 普門 0.83 vs 0.64), where the ASR text is weakest.
+* Slow sung hymns are not followed by either tracker: at 6–18 characters/min the ASR output is unrelated
+  characters, so nothing locks on (README "Next steps" 6). 念佛 (27/min) is worse with the default tracker.
+* All false display comes from two out-of-corpus clips (a Diamond Sutra preface 0.20, a talk on the
+  Amitābha Sutra 0.17), which may partly quote corpus text; the other four score 0.
+* Development recordings, same clock (st3's re-run): the default scores 0.869 with 0 wrong jumps and no false
+  display. But on the two partly chanted development clips without ground truth it shows the right text far
+  less than the text tracker (with 1.5 s left context): group 念佛 (nianfo-chilin_group) 0.00 vs 0.73, and a talk with
+  楞嚴咒 chanting (shurangama-hsuanhua) 0.15 vs 0.67. Together with nianfo-fgs this is the default tracker's
+  known weak spot: repetitive name recitation and chanting mixed with speech.
+* Speed: about 7× the compute of the text tracker (it re-decodes a 4 s window every second). RTF 0.29–0.35 on
+  2 threads was measured on a loaded machine; until an idle bench says otherwise, machines with ≤ 2 CPUs use
+  the text tracker (`--low-power auto`).
+* The scorer covers the span from the first to the last ground-truth segment. Neighbouring corpus texts
+  chanted at a clip's edges (`offtext` labels ending in "(corpus)") are not scored.
+
 ## Real recordings, Heart Sutra (ground truth from CTC forced alignment, by st3)
 
 | recording | SenseVoice (default) | paraformer-stream | zipformer-stream | whisper-large-v3 | whisper + prompt |

@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from sutra_trans.asr.base import AsrEvent
 from sutra_trans.corpus import RefIndex, load_texts
-from sutra_trans.server import Session, make_app
+from sutra_trans.server import parse_engine_spec, Session, asr_options, make_app
 
 FIX = Path(__file__).parent / "fixtures" / "corpus"
 
@@ -69,3 +69,26 @@ def test_operator_next_skips_all_repetitions():
     s.control("next")
     snap = s.snapshot()
     assert snap["text_id"] != "nianfo" or snap["cur"]["index"] != 0
+
+
+def test_low_power_asr_options():
+    assert asr_options("default", "auto", ncpu=8) == ("default", {}, "")     # -> sensevoice-post
+    eng, kw, note = asr_options("default", "auto", ncpu=2)                   # low power: text path
+    assert eng == "sensevoice" and kw == {"num_threads": 1, "partial_every_s": None} and note
+    assert asr_options("sensevoice", "on", ncpu=16)[:2] == ("sensevoice", kw)
+    assert asr_options("default", "off", ncpu=1) == ("default", {}, "")
+    assert asr_options("sensevoice-post", "on", ncpu=1) == ("sensevoice-post", {}, "")
+    assert asr_options("paraformer-streaming", "on", ncpu=1) == ("paraformer-streaming", {}, "")
+
+
+def test_default_engine_is_acoustic_tracker():
+    from sutra_trans.asr import DEFAULT_ENGINE, TEXT_ENGINE
+    assert (DEFAULT_ENGINE, TEXT_ENGINE) == ("sensevoice-post", "sensevoice")
+
+
+def test_parse_engine_spec():
+    assert parse_engine_spec("sensevoice") == ("sensevoice", {})
+    assert parse_engine_spec("sensevoice@left_context_s=1.5,partial_every_s=None") == \
+        ("sensevoice", {"left_context_s": 1.5, "partial_every_s": None})
+    assert parse_engine_spec("whisper-medium@compute_type=float32,beam=5")[1] == {"compute_type": "float32", "beam": 5}
+    assert asr_options("sensevoice@left_context_s=1.5", "on")[1]["num_threads"] == 1

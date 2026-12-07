@@ -6,3 +6,4 @@ fastapi
 uvicorn[standard]
 qrcode          # optional: prints a QR code of the viewer URL
 pytest
+httpx2          # tests only: needed by FastAPI/Starlette TestClient

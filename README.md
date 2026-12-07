@@ -6,14 +6,16 @@ passage** in their own language, plus pinyin so they can chant along.
 
 It does **not** machine-translate. Sutras are too subtle for that. Instead:
 
-1. ASR turns the chanting into rough Chinese text (errors are expected).
-2. The **tracker** aligns that text to the known sutra. It works on toneless pinyin with fuzzy
-   accent-tolerant matching and a left-to-right HMM, so homophone errors, traditional/simplified
-   script and regional accents don't matter much.
+1. ASR (SenseVoice) listens to the chanting. It does not need to get the words right.
+2. The **tracker** aligns what it hears to the known sutra with a left-to-right HMM over toneless pinyin
+   syllables. The default tracker reads the ASR model's per-frame syllable probabilities directly
+   (frame-synchronous); a text tracker that aligns the recognised text with fuzzy, accent-tolerant
+   matching is the low-power fallback. Homophone errors, traditional/simplified script and regional
+   accents don't matter much.
 3. The aligned passage's stored translation is pushed to every viewer.
 
 ```
-mic ─► ASR (zh) ─► pinyin ─► HMM tracker over known texts ─► passage id ─► WebSocket ─► phones
+mic ─► ASR (zh) ─► syllables ─► HMM tracker over known texts ─► passage id ─► WebSocket ─► phones
                                      ▲
                 corpus/*.json: liturgical Chinese, split into meaning units, + translations
 ```
@@ -43,6 +45,24 @@ The server prints a viewer URL (with a QR code if `qrcode` is installed) and an 
   Draft translations are labelled as such.
 * **Operator** (`/operator?key=…`): prev/next/jump to any passage, or turn auto-follow off. A manual
   jump also re-anchors the tracker, so auto-follow continues from there.
+* **Debug** (`/debug?key=…`, same key): mic level, what the ASR hears, the tracker's estimate next to
+  what viewers see, a timeline, and a note box whose notes are saved with a recorded session.
+
+### Testing on a laptop microphone
+
+```bash
+python tools/mic_test.py check          # 10 s level check: says if the input clips or is too quiet
+python tools/mic_test.py live           # the app on the mic + debug page; records to data/live/<time>/
+python tools/mic_test.py timeline       # afterwards: what viewers saw, with your notes
+python tools/mic_test.py compare        # the same audio through the other tracker, side by side
+python tools/mic_test.py align <session> heart_sutra   # optional: ground truth -> compare also scores
+```
+
+`live --device monitor` listens to what the computer's speakers play (e.g. a chant video) instead of
+the mic. Without PortAudio the mic is read through ffmpeg from PipeWire/PulseAudio (or ALSA).
+Laptop mics often ship with the input volume at 100%, which clips badly: `check` tells you, and
+`check --set-volume 0.5` lowers it (PipeWire). Recorded sessions contain your voice and stay local
+(`data/live/` is git-ignored).
 
 ## How the tracker copes with real conditions
 
@@ -59,6 +79,17 @@ The server prints a viewer URL (with a QR code if `qrcode` is installed) and an 
 
 ### Measured results (details in docs/TRACKER_EVAL.md)
 
+Held-out test set: 19 recordings of Fo Guang Shan monastic group chanting (2.8 h), never used for
+tuning. Share of time the right passage is on screen:
+
+| | default (frame-synchronous) | text tracker (low-power) |
+|---|---|---|
+| Recited sutras and mantras (13 recordings) | **87.6%**, 14 wrong jumps | 81.0%, 16 wrong jumps |
+| Slow sung hymns (6 recordings, 6–27 characters/min) | 8% (not followed: see Next steps) | 11% |
+| Out-of-corpus chanting and talks (6 recordings) | 6% false display | 5% |
+
+Earlier development recordings (used while building the tracker, text tracker):
+
 | | correct passage on screen | display delay |
 |---|---|---|
 | Real solo Heart Sutra recitations (3 recordings) | 87–90% of the time | ~0.4 s |
@@ -69,7 +100,8 @@ The server prints a viewer URL (with a QR code if `qrcode` is installed) and an 
 
 The remaining misses are mostly the first few seconds (lock-on) and passage boundaries. The weak spot is
 **mantras in noisy group chanting**: the Mandarin ASR turns transliterated Sanskrit into unrelated words.
-ASR engine comparison: docs/ASR_EVAL.md (SenseVoice-Small via sherpa-onnx is the default: CPU-only, about 0.3× real time).
+ASR engine comparison: docs/ASR_EVAL.md. SenseVoice-Small via sherpa-onnx is the ASR: CPU-only, under 1 GB RAM.
+Larger models (Qwen3-ASR 1.7B, FireRed-AED, Whisper) did worse on the test set.
 
 ## Layout
 
@@ -106,3 +138,8 @@ then set `status: accredited`. Adding a language means adding `tr.<lang>` to eve
    readings. The phonetic layer is the only part that needs to change.
 5. **Phone app**: sherpa-onnx runs SenseVoice on-device, and the tracker is a few hundred lines of numpy that
    can be ported to Kotlin/Swift. Then no laptop is needed.
+6. **Slow sung hymns** (爐香讚, 三皈依, 四弘誓願, 懺悔偈, 讚佛偈; 念佛 partly): neither tracker follows them
+   (0% on the test set). At a few seconds per syllable the ASR output is unrelated characters. Collect a
+   separate tuning set (other temples' recordings of these hymns, *not* the FGS test clips), then try a
+   slow-chant mode (tempo/melody, syllable-onset detection); until then the operator page picks the passage.
+   念佛 is also weaker with the default tracker than with the text tracker (50% vs 63%).
