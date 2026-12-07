@@ -249,9 +249,9 @@ def bench_one(spec: str, device: str, clip: str, threads: int) -> dict:
     import asr_run
     from asr_run import MemWatch, parse_variant, run_one
 
-    from sutra_trans.asr import get_engine
-    from sutra_trans.asr.base import SAMPLE_RATE
-    from sutra_trans.asr.sources import load_audio
+    from sutra_companion.asr import get_engine
+    from sutra_companion.asr.base import SAMPLE_RATE
+    from sutra_companion.asr.sources import load_audio
 
     rec, start, dur = clip.split(":")
     x = load_audio(str(ROOT / "data" / "audio" / f"{rec}.wav"))

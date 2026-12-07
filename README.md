@@ -29,15 +29,15 @@ bash tools/asr_fetch_models.sh  # SenseVoice etc. (see docs/ASR_EVAL.md)
 export PYTHONPATH=$PWD
 
 # UI demo with simulated noisy ASR (no audio, no models)
-python -m sutra_trans.server --sim heart_sutra --level medium
+python -m sutra_companion.server --sim heart_sutra --level medium
 # live from the microphone
-python -m sutra_trans.server --mic --engine default
+python -m sutra_companion.server --mic --engine default
 # a recording, played in real time
-python -m sutra_trans.server --file data/audio/heart_sutra-lay1_temple.wav
+python -m sutra_companion.server --file data/audio/heart_sutra-lay1_temple.wav
 # replay a dumped ASR stream (no models needed)
-python -m sutra_trans.server --replay data/asr_out/heart_sutra-lay1.sensevoice.jsonl
+python -m sutra_companion.server --replay data/asr_out/heart_sutra-lay1.sensevoice.jsonl
 # a whole service, in order (sequential program)
-python -m sutra_trans.server --mic --program morning_service
+python -m sutra_companion.server --mic --program morning_service
 ```
 
 The server prints a viewer URL (with a QR code if `qrcode` is installed) and an operator URL.
@@ -109,11 +109,11 @@ Larger models (Qwen3-ASR 1.7B, FireRed-AED, Whisper) did worse on the test set.
 |---|---|
 | `corpus/*.json`, `corpus/programs/` | texts, one JSON per text (schema in docs/DESIGN.md §1); service orders |
 | `docs/TRANSLATION_SOURCES.md` | translation licensing status and candidates to license |
-| `sutra_trans/phonetics.py` | hanzi → toneless pinyin, liturgical readings, syllable similarity |
-| `sutra_trans/corpus.py` | loads texts, flattens them into a syllable index |
-| `sutra_trans/tracker.py` | HMM tracker + display hysteresis |
-| `sutra_trans/asr/` | ASR engines (`get_engine`), mic/file sources |
-| `sutra_trans/server.py`, `web/` | FastAPI + WebSocket server, viewer and operator pages |
+| `sutra_companion/phonetics.py` | hanzi → toneless pinyin, liturgical readings, syllable similarity |
+| `sutra_companion/corpus.py` | loads texts, flattens them into a syllable index |
+| `sutra_companion/tracker.py` | HMM tracker + display hysteresis |
+| `sutra_companion/asr/` | ASR engines (`get_engine`), mic/file sources |
+| `sutra_companion/server.py`, `web/` | FastAPI + WebSocket server, viewer and operator pages |
 | `tools/simulate.py` | noisy-ASR simulator and accuracy benchmark |
 | `tools/eval_tracker.py`, `tools/replay_timeline.py` | score the tracker on real ASR dumps; print what viewers would see |
 | `tools/check_corpus.py` | corpus validator (`--show` prints chanting readings) |

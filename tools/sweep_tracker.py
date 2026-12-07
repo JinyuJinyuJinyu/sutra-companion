@@ -14,8 +14,8 @@ import random
 from dataclasses import replace
 from pathlib import Path
 
-from sutra_trans.corpus import RefIndex, load_texts
-from sutra_trans.tracker import TrackerParams
+from sutra_companion.corpus import RefIndex, load_texts
+from sutra_companion.tracker import TrackerParams
 from tools.eval_tracker import evaluate, false_display, gt_for, load_events
 
 ROOT = Path(__file__).resolve().parent.parent

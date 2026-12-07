@@ -1,4 +1,4 @@
-"""Live-session tap (sutra_trans/live.py) and the server's debug endpoints."""
+"""Live-session tap (sutra_companion/live.py) and the server's debug endpoints."""
 from __future__ import annotations
 
 import json
@@ -8,10 +8,10 @@ import numpy as np
 import soundfile as sf
 from fastapi.testclient import TestClient
 
-from sutra_trans.asr.base import AsrEvent
-from sutra_trans.corpus import RefIndex, load_texts
-from sutra_trans.live import LiveTap
-from sutra_trans.server import Session, make_app
+from sutra_companion.asr.base import AsrEvent
+from sutra_companion.corpus import RefIndex, load_texts
+from sutra_companion.live import LiveTap
+from sutra_companion.server import Session, make_app
 from tools.eval_tracker import load_events
 
 

@@ -5,7 +5,7 @@ START/END are CJK strings that delimit the reference span; SKIP_SEGMENTS skips l
 """
 import json, sys, re, difflib
 import lib  # noqa: F401  (puts the repo root on sys.path)
-from sutra_trans.phonetics import is_cjk
+from sutra_companion.phonetics import is_cjk
 def cjk(s): return ''.join(c for c in s if is_cjk(c))
 corpus, ref, start, end = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 skip = int(sys.argv[5]) if len(sys.argv) > 5 else 0   # segments to skip at start

@@ -1,5 +1,5 @@
 """SenseVoice-small CTC posteriors (onnxruntime, no torch): per-frame token probabilities instead of
-just the best text. The acoustic tracker (sutra_trans/acoustic.py) uses these to follow the
+just the best text. The acoustic tracker (sutra_companion/acoustic.py) uses these to follow the
 chant even when the 1-best transcript is wrong (mantras, noisy group chanting).
 
 Frames are 60 ms (10 ms fbank, low-frame-rate stacking 7/6). Feature pipeline = FunASR WavFrontend:

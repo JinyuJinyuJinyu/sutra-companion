@@ -56,7 +56,7 @@ ENGINES = {
 
 # ---------------------------------------------------------------------------------------- devices
 def cmd_devices(a) -> None:
-    from sutra_trans.asr.sources import list_mic_devices, mic_backend
+    from sutra_companion.asr.sources import list_mic_devices, mic_backend
     backend = mic_backend(a.backend)
     print(f"backend: {backend}\n")
     for d in list_mic_devices(backend):
@@ -89,7 +89,7 @@ def _bar(rms: float, peak: float, width: int = 50) -> str:
 
 
 def level_check(seconds: float, device=None, backend="auto", channel=None, quiet=False) -> dict:
-    from sutra_trans.asr.sources import mic_source
+    from sutra_companion.asr.sources import mic_source
     blocks = []
     t_end = None
     for x in mic_source(device=device, backend=backend, channel=channel, block_s=0.1):
@@ -192,7 +192,7 @@ def cmd_live(a) -> None:
     if not a.no_open:
         argv.append("--open")
     print(f"  Engine {engine}. Loading the model takes a few seconds; Ctrl-C ends and saves the session.")
-    from sutra_trans import server
+    from sutra_companion import server
     server.main(argv)
     print("  Next:  tools/mic_test.py timeline   |   tools/mic_test.py compare   (latest session)")
     sys.stdout.flush()
@@ -229,7 +229,7 @@ def cmd_sessions(a) -> None:
 
 
 def _index():
-    from sutra_trans.corpus import RefIndex, load_texts
+    from sutra_companion.corpus import RefIndex, load_texts
     return RefIndex(list(load_texts().values()))
 
 
@@ -245,7 +245,7 @@ def _label(index, key) -> str:
 
 def _timeline(events, index, end: float, step: float = 0.25) -> list[tuple[float, tuple | None, bool]]:
     """What viewers would see, sampled like the live UI: [(t, (text_id, seg) | None, lost)]."""
-    from sutra_trans.tracker import Follower
+    from sutra_companion.tracker import Follower
     fol = Follower(index)
     out, ei = [], 0
     for now in np.arange(0.0, end + step, step):
@@ -304,8 +304,8 @@ def cmd_timeline(a) -> None:
 def _run_engine(spec: str, wav: Path, out: Path) -> None:
     """One engine over the session audio, arrival clock (tools/asr_run), in its own process."""
     env, _ = _gpu_env()
-    code = ("import sys; sys.path.insert(0, 'tools'); import asr_run as r; from sutra_trans.asr import get_engine;"
-            "from sutra_trans.asr.sources import load_audio; import numpy as np;"
+    code = ("import sys; sys.path.insert(0, 'tools'); import asr_run as r; from sutra_companion.asr import get_engine;"
+            "from sutra_companion.asr.sources import load_audio; import numpy as np;"
             f"name, kw = r.parse_variant({spec!r}); x = load_audio({str(wav)!r});"
             "x = np.concatenate([x, np.zeros(int(1.5 * 16000), np.float32)]); r.MEM = r.MemWatch();"
             f"print(r.run_one(get_engine(name, **kw), x, {str(out)!r}, clock_mode='arrival'))")

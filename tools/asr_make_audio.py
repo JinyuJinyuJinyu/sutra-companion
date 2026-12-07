@@ -20,7 +20,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from sutra_trans.asr.sources import load_audio  # noqa: E402
+from sutra_companion.asr.sources import load_audio  # noqa: E402
 
 SR = 16000
 D = os.path.join(os.path.dirname(__file__), "..", "data", "audio")

@@ -18,7 +18,7 @@ emit("rebirth_mantra", {"zh": "往生咒", "en": "Rebirth Mantra (Pure Land Dhā
      ["往生咒", "往生淨土神咒", "拔一切業障根本得生淨土陀羅尼", "Amitabha Pure Land Rebirth Dharani"], "mantra",
      {"canon": "T0368", "translator_zh": "求那跋陀羅",
       "text_basis": "Modern liturgical text (佛門必備課誦本 / 禪門日誦 tradition), one segment per printed phrase. This 阿彌利都婆毗 spelling is the one in CBETA Pure Land commentaries (e.g. X0424 阿彌陀經疏鈔). The Ming J19nB044 and T0368 spellings differ (曩謨, 跢, 阿彌唎都婆毘, …) but are read nearly the same way. Usually chanted three times as a whole after the Amitābha Sūtra."},
-     {"en": {"translator": "AI draft (Claude) for sutra-trans: Sanskrit (IAST) restoration following the standard reconstruction (namo amitābhāya tathāgatāya tadyathā amṛtodbhave …); glosses are interpretive; unreviewed",
-             "source": "original draft for sutra-trans; tr.en is a phonetic Sanskrit restoration (not a translation), note.en is an interpretive gloss",
+     {"en": {"translator": "AI draft (Claude) for sutra-companion: Sanskrit (IAST) restoration following the standard reconstruction (namo amitābhāya tathāgatāya tadyathā amṛtodbhave …); glosses are interpretive; unreviewed",
+             "source": "original draft for sutra-companion; tr.en is a phonetic Sanskrit restoration (not a translation), note.en is an interpretive gloss",
              "license": "draft", "status": "draft"}},
      [S(z, i, g) for z, _, i, g in L], readings=readings)

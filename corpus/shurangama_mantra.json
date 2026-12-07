@@ -20,7 +20,7 @@
  "translations": {
   "en": {
    "translator": "none: structural captions only (assembly / part), plus a few glosses and the heart-mantra restoration in note.en (AI draft, Claude)",
-   "source": "sutra-trans; this dhāraṇī is chanted untranslated, and a reliable line-by-line Sanskrit restoration was not attempted",
+   "source": "sutra-companion; this dhāraṇī is chanted untranslated, and a reliable line-by-line Sanskrit restoration was not attempted",
    "license": "draft",
    "status": "draft"
   }

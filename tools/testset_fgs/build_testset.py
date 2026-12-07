@@ -24,7 +24,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 from align_long import FRAME_S, Part as P, align_window, cut_wav, load_audio, load_model, runs  # noqa: E402
 from ctc_long import collapse  # noqa: E402
-from sutra_trans.asr.text import load_text  # noqa: E402
+from sutra_companion.asr.text import load_text  # noqa: E402
 
 ORIG = os.path.join(ROOT, "data", "audio", "orig", "fgs")
 AUDIO = os.path.join(ROOT, "data", "audio")

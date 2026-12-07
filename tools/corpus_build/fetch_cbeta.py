@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for w in works:
         url = f"https://raw.githubusercontent.com/cbeta-org/xml-p5/master/{w[0]}/{w[:3]}/{w}.xml"
         xml = Path(tmp) / f"{w}.xml"
-        req = urllib.request.Request(url, headers={"User-Agent": "sutra-trans corpus build"})
+        req = urllib.request.Request(url, headers={"User-Agent": "sutra-companion corpus build"})
         with urllib.request.urlopen(req, timeout=120) as r:
             xml.write_bytes(r.read())
         txt = subprocess.run([sys.executable, str(HERE / "cbeta_text.py"), str(xml)],

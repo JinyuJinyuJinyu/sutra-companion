@@ -19,8 +19,8 @@
  "script": "traditional",
  "translations": {
   "en": {
-   "translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
-   "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+   "translator": "AI draft (Claude) for sutra-companion; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-companion, translated directly from the Chinese text in this file",
    "license": "draft",
    "status": "draft"
   }

@@ -1,6 +1,6 @@
 import re, sys, json
 from lib import emit, S, SRC
-from sutra_trans.phonetics import chant_reading, is_cjk
+from sutra_companion.phonetics import chant_reading, is_cjk
 
 w = (SRC / 'web' / 'zhws_lengyan_shenzhou.wiki').read_text(encoding='utf-8')
 w = re.sub(r'\{\{\*\|.*?\}\}\n', '\n', w, flags=re.S)
@@ -60,6 +60,6 @@ emit("shurangama_mantra", {"zh": "楞嚴咒", "en": "Śūraṅgama Mantra (Sitā
      {"canon": "T0945 (卷7), Ming-edition (明本) wording as used in the liturgy", "translator_zh": "般剌蜜帝 (attrib.)",
       "text_basis": "Modern liturgical text (禪門日誦 / 佛門必備課誦本 tradition, five assemblies 五會, about 2620 characters), taken from zh.wikisource 楞嚴經/楞嚴神咒 (liturgical transcription; 2622 CJK chars). Corrections to the Wikisource text: 屍→尸 and 義→乂 (simplified/traditional conversion artifacts; T0945 has 尸, 乂), 喝囉剎婆→喝囉剎娑 (T0945 and X0285), 歛→斂 and 嗔→瞋 (variant normalisation; the same text elsewhere uses 瞋). Cross-checked against the Ming-edition text in CBETA X13n0285 (蕅益智旭 楞嚴經文句). That copy has many gaiji gaps (跋, 鞞, 𤙖, 赧 are unrecoverable in the extraction); otherwise the differences are glyph variants (耽/躭, 蜜/密, 劍/劒, 喃/南, 嗔/瞋, 隸/隷) plus a few syllable variants (e.g. 毗陀夜闍 vs 毗陀耶闍, 伐/佛 in 什伐囉). Those are not adjudicated against a printed 課誦本. Readings: 若闍 is left as ruo she (some temples chant re she); 𠼐 = li, 㘕 = lan, 𤙖 = hong. NOT yet checked against the 427-line numbered 課誦本: segments are groups of the ．-separated phrases (about 26 syllables each), not numbered lines. The preceding verse and preface are in shurangama_invocation.json."},
      {"en": {"translator": "none: structural captions only (assembly / part), plus a few glosses and the heart-mantra restoration in note.en (AI draft, Claude)",
-             "source": "sutra-trans; this dhāraṇī is chanted untranslated, and a reliable line-by-line Sanskrit restoration was not attempted",
+             "source": "sutra-companion; this dhāraṇī is chanted untranslated, and a reliable line-by-line Sanskrit restoration was not attempted",
              "license": "draft", "status": "draft"}},
      segs, readings=READ)

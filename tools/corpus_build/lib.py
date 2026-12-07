@@ -1,7 +1,7 @@
 """Tiny helper to emit corpus JSON in the DESIGN.md §1 schema.
 
 Output goes to <repo>/corpus, or to $SUTRA_CORPUS_OUT if set (used to check that a rebuild is identical).
-Importing this module also puts the repo root on sys.path, so `sutra_trans` can be imported.
+Importing this module also puts the repo root on sys.path, so `sutra_companion` can be imported.
 """
 import json
 import os
@@ -40,6 +40,6 @@ def emit(tid, title, aliases, category, source, translations, segments, readings
 def S(zh, en, note=None, repeat=1):
     return {"zh": zh, "en": en, "note": note, "repeat": repeat}
 
-DRAFT_EN = {"translator": "AI draft (Claude) for sutra-trans; unreviewed, must be checked by a qualified translator",
-            "source": "original draft for sutra-trans, translated directly from the Chinese text in this file",
+DRAFT_EN = {"translator": "AI draft (Claude) for sutra-companion; unreviewed, must be checked by a qualified translator",
+            "source": "original draft for sutra-companion, translated directly from the Chinese text in this file",
             "license": "draft", "status": "draft"}

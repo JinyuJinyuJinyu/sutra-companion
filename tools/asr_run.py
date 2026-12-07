@@ -29,9 +29,9 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from sutra_trans.asr import available_engines, get_engine  # noqa: E402
-from sutra_trans.asr.base import SAMPLE_RATE  # noqa: E402
-from sutra_trans.asr.sources import array_source, load_audio  # noqa: E402
+from sutra_companion.asr import available_engines, get_engine  # noqa: E402
+from sutra_companion.asr.base import SAMPLE_RATE  # noqa: E402
+from sutra_companion.asr.sources import array_source, load_audio  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 AUDIO = os.path.join(ROOT, "data", "audio")

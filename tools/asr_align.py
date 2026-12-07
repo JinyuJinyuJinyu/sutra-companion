@@ -20,9 +20,9 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from sutra_trans.asr.sources import load_audio  # noqa: E402
-from sutra_trans.asr.streaming import is_cjk  # noqa: E402
-from sutra_trans.asr.text import load_text, to_simplified  # noqa: E402
+from sutra_companion.asr.sources import load_audio  # noqa: E402
+from sutra_companion.asr.streaming import is_cjk  # noqa: E402
+from sutra_companion.asr.text import load_text, to_simplified  # noqa: E402
 
 FRAME_S = 0.06
 

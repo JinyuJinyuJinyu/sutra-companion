@@ -20,9 +20,9 @@ from pathlib import Path
 
 import numpy as np
 
-from sutra_trans.asr.base import AsrEvent
-from sutra_trans.corpus import RefIndex, load_texts
-from sutra_trans.tracker import Follower, TrackerParams
+from sutra_companion.asr.base import AsrEvent
+from sutra_companion.corpus import RefIndex, load_texts
+from sutra_companion.tracker import Follower, TrackerParams
 
 ROOT = Path(__file__).resolve().parent.parent
 

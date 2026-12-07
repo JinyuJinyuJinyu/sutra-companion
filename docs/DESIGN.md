@@ -51,8 +51,8 @@ CJK character counts as one chanted syllable. If a liturgy repeats a line (for e
 3 times, or set `"repeat": 3` on the segment. `corpus/programs/*.json` lists ordered service programs
 (`{"id":"morning_service","title":{...},"texts":["shurangama_mantra","great_compassion_mantra",...]}`).
 
-### 2. ASR (`sutra_trans/asr/`): owned by st3
-Interface (in `sutra_trans/asr/base.py`):
+### 2. ASR (`sutra_companion/asr/`): owned by st3
+Interface (in `sutra_companion/asr/base.py`):
 ```python
 @dataclass
 class AsrEvent:
@@ -68,11 +68,11 @@ class AsrEngine(Protocol):
 Plus audio sources: `mic_source(device=None, block_s=0.1)` and `file_source(path, realtime=True)`, which yields 16 kHz mono float32.
 Targets: latency from end of syllable to final event ≤ about 2 s, running on a laptop (CPU OK, GPU optional).
 
-### 3. Tracker (`sutra_trans/tracker.py`, `phonetics.py`, `corpus.py`): owned by st1
+### 3. Tracker (`sutra_companion/tracker.py`, `phonetics.py`, `corpus.py`): owned by st1
 `Tracker(corpus_index).feed(event: AsrEvent) -> Position | None`, where
 `Position(text_id, segment_index, char_offset, confidence)`.
 
-### 4. Server and UI (`sutra_trans/server.py`, `sutra_trans/web/`): st1
+### 4. Server and UI (`sutra_companion/server.py`, `sutra_companion/web/`): st1
 FastAPI + WebSocket. One listening laptop serves many viewers on the LAN. Each viewer picks a language.
 There is a manual next/prev override for an operator.
 

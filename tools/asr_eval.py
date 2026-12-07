@@ -27,8 +27,8 @@ from collections import defaultdict
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from sutra_trans.asr.streaming import is_cjk  # noqa: E402
-from sutra_trans.asr.text import to_simplified  # noqa: E402
+from sutra_companion.asr.streaming import is_cjk  # noqa: E402
+from sutra_companion.asr.text import to_simplified  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 AUDIO = os.path.join(ROOT, "data", "audio")

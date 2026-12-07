@@ -1,6 +1,6 @@
 """sherpa-onnx engines (onnxruntime, CPU, no torch): the deployable family (also on Android/iOS/WASM).
 
-Models are looked up in $SUTRA_ASR_MODELS (default ~/.cache/sutra-trans/models); see
+Models are looked up in $SUTRA_ASR_MODELS (default ~/.cache/sutra-companion/models); see
 tools/asr_fetch_models.sh for the download commands.
 """
 from __future__ import annotations

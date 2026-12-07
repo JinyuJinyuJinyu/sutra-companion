@@ -2,9 +2,9 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from sutra_trans.asr.base import AsrEvent
-from sutra_trans.corpus import RefIndex, load_texts
-from sutra_trans.server import parse_engine_spec, Session, asr_options, make_app
+from sutra_companion.asr.base import AsrEvent
+from sutra_companion.corpus import RefIndex, load_texts
+from sutra_companion.server import parse_engine_spec, Session, asr_options, make_app
 
 FIX = Path(__file__).parent / "fixtures" / "corpus"
 
@@ -53,7 +53,7 @@ def test_empty_final_does_not_undo_operator_jump():
 
 
 def test_next_preview_with_repeated_program_text():
-    from sutra_trans.corpus import RefIndex, load_texts
+    from sutra_companion.corpus import RefIndex, load_texts
     t = load_texts(FIX)
     idx = RefIndex([t["sutra_opening_verse"], t["sutra_opening_verse"], t["dedication_verse"]], sequential=True)
     s = Session(idx)
@@ -82,7 +82,7 @@ def test_low_power_asr_options():
 
 
 def test_default_engine_is_acoustic_tracker():
-    from sutra_trans.asr import DEFAULT_ENGINE, TEXT_ENGINE
+    from sutra_companion.asr import DEFAULT_ENGINE, TEXT_ENGINE
     assert (DEFAULT_ENGINE, TEXT_ENGINE) == ("sensevoice-post", "sensevoice")
 
 

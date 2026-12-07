@@ -21,7 +21,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from asr_align import FRAME_S, ctc_logprobs  # noqa: E402
-from sutra_trans.asr.sources import load_audio  # noqa: E402
+from sutra_companion.asr.sources import load_audio  # noqa: E402
 
 SR = 16000
 HOP = int(round(FRAME_S * SR))  # 960 samples per output frame

@@ -2,7 +2,7 @@
 CTC head (used for char timestamps), run on gate segments.
 
 The model code is not on PyPI. Clone it once (outside this repo):
-    git clone --depth 1 https://github.com/FireRedTeam/FireRedASR2S ~/.cache/sutra-trans/src/FireRedASR2S
+    git clone --depth 1 https://github.com/FireRedTeam/FireRedASR2S ~/.cache/sutra-companion/src/FireRedASR2S
     pip install kaldiio kaldi-native-fbank sentencepiece
 Weights: Hugging Face FireRedTeam/FireRedASR2-AED (downloaded on first use).
 """
@@ -17,7 +17,7 @@ from .base import SAMPLE_RATE
 from .streaming import Decoded, SegmenterConfig, VadSegmentEngine, is_cjk
 
 FIRERED_SRC = os.environ.get("SUTRA_FIRERED_SRC",
-                             os.path.expanduser("~/.cache/sutra-trans/src/FireRedASR2S/fireredasr2s"))
+                             os.path.expanduser("~/.cache/sutra-companion/src/FireRedASR2S/fireredasr2s"))
 
 
 class FireRedAedDecoder:
@@ -40,7 +40,7 @@ class FireRedAedDecoder:
         from .hf_engines import cap_vram, reject_reason
 
         if not os.path.isdir(FIRERED_SRC):
-            raise FileNotFoundError(f"{FIRERED_SRC} missing: see sutra_trans/asr/firered_engine.py")
+            raise FileNotFoundError(f"{FIRERED_SRC} missing: see sutra_companion/asr/firered_engine.py")
         if FIRERED_SRC not in sys.path:
             sys.path.insert(0, FIRERED_SRC)
         import fireredasr2.asr as fa

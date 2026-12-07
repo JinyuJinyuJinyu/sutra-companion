@@ -3,12 +3,12 @@
 One listening machine (laptop near the master or the PA) serves any number of viewers on the LAN.
 Each viewer opens http://<ip>:8000/ on a phone and picks a language.
 
-  python -m sutra_trans.server --mic [--engine default]          live
-  python -m sutra_trans.server --mic --record --open             live, recorded to data/live/<time>/,
+  python -m sutra_companion.server --mic [--engine default]          live
+  python -m sutra_companion.server --mic --record --open             live, recorded to data/live/<time>/,
                                                                  debug page opened in the browser
-  python -m sutra_trans.server --file chant.wav [--engine ...]   file, played in real time
-  python -m sutra_trans.server --replay data/asr_out/x.jsonl     replay dumped ASR events (no ASR deps)
-  python -m sutra_trans.server --sim heart_sutra --level medium  simulated ASR (UI demo, no audio)
+  python -m sutra_companion.server --file chant.wav [--engine ...]   file, played in real time
+  python -m sutra_companion.server --replay data/asr_out/x.jsonl     replay dumped ASR events (no ASR deps)
+  python -m sutra_companion.server --sim heart_sutra --level medium  simulated ASR (UI demo, no audio)
 Options: --program morning_service (sequential service) | --texts a,b,c | --corpus DIR
 The operator page /operator?key=<printed key> gives manual prev/next/goto, which re-anchors the tracker.
 The debug page /debug?key=<same key> shows the mic level, what the ASR hears, the tracker's estimate and

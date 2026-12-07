@@ -16,8 +16,8 @@
  "script": "traditional",
  "translations": {
   "en": {
-   "translator": "AI draft (Claude) for sutra-trans: Sanskrit (IAST) restorations following commonly circulated reconstructions; glosses are interpretive and several restorations (功德寶山, 觀音靈感, 七佛滅罪, 吉祥天女) are uncertain; unreviewed. The two Chinese verse lines of the 準提 preface are translated rather than restored.",
-   "source": "original draft for sutra-trans; tr.en is a phonetic Sanskrit restoration (not a translation), except where noted; note.en is an interpretive gloss",
+   "translator": "AI draft (Claude) for sutra-companion: Sanskrit (IAST) restorations following commonly circulated reconstructions; glosses are interpretive and several restorations (功德寶山, 觀音靈感, 七佛滅罪, 吉祥天女) are uncertain; unreviewed. The two Chinese verse lines of the 準提 preface are translated rather than restored.",
+   "source": "original draft for sutra-companion; tr.en is a phonetic Sanskrit restoration (not a translation), except where noted; note.en is an interpretive gloss",
    "license": "draft",
    "status": "draft"
   }

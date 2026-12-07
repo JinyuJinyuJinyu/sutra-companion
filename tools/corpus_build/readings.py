@@ -1,6 +1,6 @@
 """Derive minimal per-text `readings`: only lines/words whose default chant_reading differs."""
 import lib  # noqa: F401  (puts the repo root on sys.path)
-from sutra_trans.phonetics import chant_reading, is_cjk
+from sutra_companion.phonetics import chant_reading, is_cjk
 
 def cjk(s): return ''.join(c for c in s if is_cjk(c))
 

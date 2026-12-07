@@ -1,7 +1,7 @@
 import sys
 from lib import emit, S, DRAFT_EN
 from readings import derive
-from sutra_trans.phonetics import is_cjk
+from sutra_companion.phonetics import is_cjk
 
 B53 = [("普光", "Universal Light"), ("普明", "Universal Brightness"), ("普淨", "Universal Purity"),
  ("多摩羅跋栴檀香", "Tamāla-Leaf Sandalwood Fragrance"), ("栴檀光", "Sandalwood Light"), ("摩尼幢", "Maṇi-Jewel Banner"),

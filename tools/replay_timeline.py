@@ -7,8 +7,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from sutra_trans.corpus import RefIndex, load_texts
-from sutra_trans.tracker import Follower
+from sutra_companion.corpus import RefIndex, load_texts
+from sutra_companion.tracker import Follower
 from tools.eval_tracker import load_events
 
 

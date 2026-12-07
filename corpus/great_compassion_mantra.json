@@ -20,8 +20,8 @@
  "script": "traditional",
  "translations": {
   "en": {
-   "translator": "AI draft (Claude) for sutra-trans: line-by-line Sanskrit (IAST) restoration from the Chinese transcription, following commonly circulated restorations, with glosses informed by Lokesh Chandra's reconstruction (The Thousand-Armed Avalokiteśvara, 1988). Interpretive; unreviewed",
-   "source": "original draft for sutra-trans; tr.en is a phonetic Sanskrit restoration (not a translation), note.en is an interpretive gloss",
+   "translator": "AI draft (Claude) for sutra-companion: line-by-line Sanskrit (IAST) restoration from the Chinese transcription, following commonly circulated restorations, with glosses informed by Lokesh Chandra's reconstruction (The Thousand-Armed Avalokiteśvara, 1988). Interpretive; unreviewed",
+   "source": "original draft for sutra-companion; tr.en is a phonetic Sanskrit restoration (not a translation), note.en is an interpretive gloss",
    "license": "draft",
    "status": "draft"
   }

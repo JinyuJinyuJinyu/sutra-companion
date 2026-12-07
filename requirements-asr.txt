@@ -1,6 +1,6 @@
-# ASR front-end (sutra_trans/asr). Default engine "sensevoice" = sherpa-onnx SenseVoiceSmall int8 on CPU.
+# ASR front-end (sutra_companion/asr). Default engine "sensevoice" = sherpa-onnx SenseVoiceSmall int8 on CPU.
 #   pip install -r requirements.txt -r requirements-asr.txt
-#   bash tools/asr_fetch_models.sh          # ~165 MB into ~/.cache/sutra-trans/models
+#   bash tools/asr_fetch_models.sh          # ~165 MB into ~/.cache/sutra-companion/models
 numpy
 sherpa-onnx>=1.12          # SenseVoice / streaming paraformer / zipformer (onnxruntime, CPU; also Android/iOS)
 onnxruntime                # silero VAD (only for gate="silero")

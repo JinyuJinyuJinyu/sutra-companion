@@ -9,7 +9,7 @@ import re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib import SRC
-from sutra_trans.phonetics import is_cjk
+from sutra_companion.phonetics import is_cjk
 W, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
 def cjk(s): return ''.join(c for c in s if is_cjk(c))

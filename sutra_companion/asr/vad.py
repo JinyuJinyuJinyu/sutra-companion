@@ -7,7 +7,7 @@ import numpy as np
 
 from .base import SAMPLE_RATE
 
-MODELS_DIR = os.environ.get("SUTRA_ASR_MODELS", os.path.expanduser("~/.cache/sutra-trans/models"))
+MODELS_DIR = os.environ.get("SUTRA_ASR_MODELS", os.path.expanduser("~/.cache/sutra-companion/models"))
 FRAME = 512                       # samples per VAD frame (32 ms at 16 kHz)
 FRAME_S = FRAME / SAMPLE_RATE
 _CONTEXT = 64                     # silero v5 expects the last 64 samples of the previous frame prepended

@@ -10,9 +10,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from sutra_trans.corpus import RefIndex, load_texts
-from sutra_trans.phonetics import chant_reading, syllable_similarity
-from sutra_trans.tracker import DisplayState, Tracker, TrackerParams
+from sutra_companion.corpus import RefIndex, load_texts
+from sutra_companion.phonetics import chant_reading, syllable_similarity
+from sutra_companion.tracker import DisplayState, Tracker, TrackerParams
 
 COMMON = ("a ai an ang ao ba bai ban bang bao bei ben bi bian bo bu ca cai can cao ce cha chan chang "
           "chao che chen cheng chi chu chuan chun ci cong cun da dai dan dang dao de deng di dian die "

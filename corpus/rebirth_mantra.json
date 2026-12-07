@@ -19,8 +19,8 @@
  "script": "traditional",
  "translations": {
   "en": {
-   "translator": "AI draft (Claude) for sutra-trans: Sanskrit (IAST) restoration following the standard reconstruction (namo amitābhāya tathāgatāya tadyathā amṛtodbhave …); glosses are interpretive; unreviewed",
-   "source": "original draft for sutra-trans; tr.en is a phonetic Sanskrit restoration (not a translation), note.en is an interpretive gloss",
+   "translator": "AI draft (Claude) for sutra-companion: Sanskrit (IAST) restoration following the standard reconstruction (namo amitābhāya tathāgatāya tadyathā amṛtodbhave …); glosses are interpretive; unreviewed",
+   "source": "original draft for sutra-companion; tr.en is a phonetic Sanskrit restoration (not a translation), note.en is an interpretive gloss",
    "license": "draft",
    "status": "draft"
   }

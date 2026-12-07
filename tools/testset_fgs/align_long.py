@@ -34,9 +34,9 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, HERE)
 from asr_align import FRAME_S, _char_id, _homophone_id  # noqa: E402
 from ctc_long import greedy, load_model, long_logprobs  # noqa: E402
-from sutra_trans.asr.sources import load_audio  # noqa: E402
-from sutra_trans.asr.streaming import is_cjk  # noqa: E402
-from sutra_trans.asr.text import load_text  # noqa: E402
+from sutra_companion.asr.sources import load_audio  # noqa: E402
+from sutra_companion.asr.streaming import is_cjk  # noqa: E402
+from sutra_companion.asr.text import load_text  # noqa: E402
 
 SR = 16000
 

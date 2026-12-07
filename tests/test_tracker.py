@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from sutra_trans.corpus import RefIndex, load_texts
-from sutra_trans.phonetics import char_readings, chant_reading, hyp_syllables, syllable_similarity
-from sutra_trans.tracker import DisplayState, Tracker
+from sutra_companion.corpus import RefIndex, load_texts
+from sutra_companion.phonetics import char_readings, chant_reading, hyp_syllables, syllable_similarity
+from sutra_companion.tracker import DisplayState, Tracker
 from tools.simulate import corrupt, run, truth_stream
 
 FIX = Path(__file__).parent / "fixtures" / "corpus"
@@ -94,8 +94,8 @@ def test_peek_does_not_commit(index):
 
 
 def test_predictor_extrapolates_within_text(index):
-    from sutra_trans.tracker import Follower
-    from sutra_trans.asr.base import AsrEvent
+    from sutra_companion.tracker import Follower
+    from sutra_companion.asr.base import AsrEvent
     fol = Follower(index)
     fol.on_final(AsrEvent("觀自在菩薩行深般若", 0.0, 4.0, True))
     fol.on_final(AsrEvent("波羅蜜多時照見五蘊", 4.0, 8.0, True))
@@ -112,7 +112,7 @@ def test_hyp_filters_tags_and_english():
 
 
 def _nianfo_index():
-    from sutra_trans.corpus import Segment, Text
+    from sutra_companion.corpus import Segment, Text
     t = Text("nf", {}, [Segment("nf.0", "南無阿彌陀佛", {}, repeat=10),
                         Segment("nf.1", "阿彌陀佛", {}, repeat=10),
                         Segment("nf.2", "南無觀世音菩薩", {}, repeat=3)], {}, {})
@@ -164,7 +164,7 @@ def test_repeat_transitions_conserve_mass():
 
 
 def test_early_exit_from_last_repeated_line_into_next_program_text():
-    from sutra_trans.corpus import Segment, Text
+    from sutra_companion.corpus import Segment, Text
     a = Text("a", {}, [Segment("a.0", "南無觀世音菩薩", {}, repeat=3)], {}, {})
     b = Text("b", {}, [Segment("b.0", "願以此功德普及於一切", {})], {}, {})
     idx = RefIndex([a, b], sequential=True)
@@ -189,7 +189,7 @@ def _frames(syls, rng, blanks=4, noise=0.0, vocab=("shi", "de", "you", "zhong", 
 
 
 def _post_events(frames, per=17, t0=0.0, dt=0.06):
-    from sutra_trans.asr.base import AsrEvent
+    from sutra_companion.asr.base import AsrEvent
     evs = []
     for i in range(0, len(frames), per):
         chunk = frames[i:i + per]
@@ -222,7 +222,7 @@ def test_frame_mode_silence_holds_and_garbage_is_lost(texts, index):
     assert all(tr.feed(ev) is None for ev in silent)          # no evidence, no report
     assert (tr.last.text_id, tr.last.segment_index) == (before.text_id, before.segment_index)
     # unrelated speech: syllables that resemble nothing in the chanted text
-    from sutra_trans.phonetics import valid_syllables
+    from sutra_companion.phonetics import valid_syllables
     ref = {r for seg in hs.segments for r in chant_reading(seg.zh, hs.readings)}
     junk = sorted(v for v in valid_syllables() if max(syllable_similarity(v, r) for r in ref) < 0.5)[:12] * 4
     pos = None

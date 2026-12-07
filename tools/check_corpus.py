@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-from sutra_trans.phonetics import chant_reading, char_readings, is_cjk
+from sutra_companion.phonetics import chant_reading, char_readings, is_cjk
 
 ROOT = Path(__file__).resolve().parent.parent
 PUNCT_OK = set("，。、；：？！「」『』（）《》〈〉…—·．,.;:?! 　\n\t-'\"“”‘’()[]")

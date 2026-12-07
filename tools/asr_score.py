@@ -111,7 +111,7 @@ def main() -> None:
     import asr_eval
     from eval_tracker import evaluate, false_display, load_events, ooc_mask_for
 
-    from sutra_trans.corpus import RefIndex, load_texts
+    from sutra_companion.corpus import RefIndex, load_texts
 
     index = RefIndex(list(load_texts().values()))
     gt_recs, neg_recs = split_recs(a.split)

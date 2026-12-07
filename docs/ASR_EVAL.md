@@ -10,7 +10,7 @@ display lag of 0.3–0.5 s and 0.86–0.89 time-accuracy on the four Heart Sutra
 
 Full numbers: section 4. Reproduce with section 6.
 
-## 1. What was built (`sutra_trans/asr/`)
+## 1. What was built (`sutra_companion/asr/`)
 
 | module | content |
 |---|---|
@@ -219,7 +219,7 @@ for spoken recitation in a quiet room), `filler_filter`.
 ## 7. Event dumps (`data/asr_out/<rec>.<engine>[@variant].jsonl`, git-ignored)
 
 One `AsrEvent` per line, plus `t_emit` (simulated live emit time) and `wall`. The last line is
-`{"_summary": {audio_s, compute_s, rtf, finals, partials}}`. Reader: `sutra_trans.asr.base.read_jsonl`.
+`{"_summary": {audio_s, compute_s, rtf, finals, partials}}`. Reader: `sutra_companion.asr.base.read_jsonl`.
 
 * All 15 recordings: `sensevoice` (the default, with partials), `paraformer-streaming`, `zipformer-streaming`.
 * 9 recordings (Heart Sutra ×4, noise ×2, Chi Lin, Lingyin, Jade Buddha): `whisper-large-v3`, `whisper-large-v3-prompt`.
@@ -285,7 +285,7 @@ the candidate notes and the front-end results.
 | `paraformer-large` | SeACo-Paraformer-large | 247 M | FunASR torch GPU | non-autoregressive, char timestamps |
 | `whisper-large-v3-turbo` | Whisper large-v3-turbo | 809 M | faster-whisper fp16 | with the §5 hallucination filters |
 | `dolphin-small` | Dolphin small (DataoceanAI) | 372 M | torch GPU | CTC-attention, zh-CN, beam 5 |
-| `sensevoice@frontend=X` | X ∈ demucs (htdemucs vocals), hpss (librosa median-filter HPSS), gtcrn (sherpa-onnx denoiser) | | | segment audio cleaned before decoding (`sutra_trans/asr/frontend.py`) |
+| `sensevoice@frontend=X` | X ∈ demucs (htdemucs vocals), hpss (librosa median-filter HPSS), gtcrn (sherpa-onnx denoiser) | | | segment audio cleaned before decoding (`sutra_companion/asr/frontend.py`) |
 
 All LLM/AED outputs pass the §5 rejection rules (zh caption blacklist, char-rate, repetition) and the
 filler filter. Context/hotword prompts for Qwen3-ASR were tried on clips and dropped: with
@@ -383,7 +383,7 @@ The GTX 1060 was not used. Code: `tools/asr_ladder.py` (`dumps`, `bench`, `table
 
 Notes:
 * `sensevoice-post` is not a size rung: the same SenseVoice-small model, but st1's tracker follows its frame
-  posteriors (`sutra_trans/asr/sv_post.py`, `sutra_trans/acoustic.py`) instead of the 1-best text. No VAD:
+  posteriors (`sutra_companion/asr/sv_post.py`, `sutra_companion/acoustic.py`) instead of the 1-best text. No VAD:
   it decodes a 4 s window every 1 s, which is why it costs ~4× the CPU of `sensevoice`. CPU RTF at 2 / 1
   threads: 0.20 / 0.34, final lag p95 0.22 / 0.40 s (`sensevoice`: 0.052 / 0.089, 0.16 / 0.26 s). DEV dumps
   re-run on the arrival clock (st1's wall-clock DEV figure was 0.860).

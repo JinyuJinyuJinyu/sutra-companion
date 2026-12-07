@@ -10,7 +10,7 @@
     <dir>/marks.jsonl     notes typed on the /debug page ("start heart sutra", ...)
     <dir>/meta.json       engine, source, start time, git commit; a summary is added on close
 
-- feeds the /debug page (messages documented in sutra_trans/web/debug.html).
+- feeds the /debug page (messages documented in sutra_companion/web/debug.html).
 """
 from __future__ import annotations
 
