@@ -125,9 +125,24 @@ def evaluate(events, gt: dict, index: RefIndex, params: TrackerParams | None = N
             "missed": missed, "n_segs": len(segs), "wrong": wrong, "n_events": len(events)}
 
 
+def ooc_mask_for(path) -> list[tuple[float, float]]:
+    """Corpus spans inside an out-of-corpus clip: data/audio/<rec>.ooc.json
+    {"corpus_spans": [[t0, t1, text_id], ...]}. A corpus text really is chanted there, so showing it is
+    not a false display."""
+    rec = Path(path).name.split(".")[0]
+    p = ROOT / "data" / "audio" / f"{rec}.ooc.json"
+    if not p.exists():
+        return []
+    return [(float(s[0]), float(s[1])) for s in json.loads(p.read_text(encoding="utf-8"))["corpus_spans"]]
+
+
+MASK_GRACE_S = 5.0   # after a masked corpus span ends, the display may lag behind for this long
+
+
 def false_display(events, index: RefIndex, predict: bool = True, params: TrackerParams | None = None,
-                  display: dict | None = None) -> float:
-    """Out-of-corpus audio: share of time a passage is shown as if being followed (not lost)."""
+                  display: dict | None = None, mask=()) -> float:
+    """Out-of-corpus audio: share of time a passage is shown as if being followed (not lost).
+    `mask` = [(t0, t1), ...] corpus spans (ooc_mask_for): [t0, t1 + MASK_GRACE_S) is not scored."""
     fol = _follower(index, params, display)
     end = events[-1][0] if events else 0.0
     shown = total = 0
@@ -138,6 +153,8 @@ def false_display(events, index: RefIndex, predict: bool = True, params: Tracker
                 fol.on_final(events[ei][1])
             ei += 1
         v = fol.view(now, predict=predict)
+        if any(t0 <= now < t1 + MASK_GRACE_S for t0, t1 in mask):
+            continue
         total += 1
         shown += bool(v and not v.lost)
     return shown / max(total, 1)
@@ -159,7 +176,8 @@ def main() -> None:
     if a.ooc:
         print(f"{'out-of-corpus stream':55s} false-display")
         for f in a.jsonl:
-            print(f"{Path(f).name:55s} {false_display(load_events(Path(f)), full):.2f}")
+            fd = false_display(load_events(Path(f)), full, mask=ooc_mask_for(f))
+            print(f"{Path(f).name:55s} {fd:.2f}")
         return
     print(f"{'stream':55s} {'acc':>5s} {'lat_med':>7s} {'missed':>7s} {'wrong':>5s}")
     for f in a.jsonl:

@@ -68,13 +68,13 @@ listed in `TEST_OOC.txt`), 3.25 h in all.
 | heart_sutra-fgs_tsm | dabei_tsm 444.7–574.5 | 130 s | 13/13 |
 | heart_sutra-fgs | heart_sutra 0–339.4 | 339 s | 13/13. 本師 and the closing 摩訶般若波羅蜜多 are in `offtext` |
 | incense_praise-fgs | incense_praise 0–638.2 | 638 s | 3 segments over 10 min, last one ×3 (`repeats`). The model barely follows this chant (median posterior 0.01): **lowest-confidence GT** |
-| diamond_sutra-fgs | fyql05_diamond 730–3080 | 2350 s | 230/230. In 1033–1078, 1727–1734 and 1996–2001 s the audio is loud and continuous but the model outputs nothing, so the GT timing there is interpolated |
+| diamond_sutra-fgs | fyql05_diamond 730–3080 | 2350 s | 230/230. In 1033–1078, 1727–1734 and 1996–2001 s the audio is loud and continuous but the model outputs nothing, so the GT timing there is interpolated. The first 60 s are the end of the preamble. 0–18 s is `dedication_verse` (the 2nd half of seg 0 and all of seg 1, chanted word for word inside the 金剛經 發願文), 19–43 s is 云何梵, and 44–60 s is the 開經偈 (`sutra_opening_verse`). They are all in `offtext`, the corpus ones marked "(corpus)" |
 | other-fgs_jingtu_fayuan | zwk_amitabha 1539–1830.1 | 291 s | OOC: 淨土發願文 + 回向. Shares words with the Pure Land texts (a near-miss test) |
 | other-fgs_baiyuan | zwk_universal_gate 1250–1550.1 | 300 s | OOC: 拜願 (悉發菩提心文) + 回向 |
 | other-fgs_puxian_vows | zwk_samantabhadra 852–1236 | 384 s | OOC: 普賢十大願 + 四生九有 |
-| other-fgs_diamond_preamble | fyql05_diamond 513–790 | 277 s | OOC: 淨口業 / 淨三業 / 安土地 / 普供養真言 (not in the corpus), 奉請八金剛四菩薩, 發願文, 云何梵, 開經偈 |
+| other-fgs_diamond_preamble | fyql05_diamond 513–790 | 277 s | OOC: 淨口業 / 淨三業 / 安土地 / 普供養真言 (not in the corpus), 奉請八金剛四菩薩, 發願文, 云何梵, 開經偈. **Not purely OOC (audit of 2026-12-07):** 216.6–235.0 s chants `dedication_verse` (the 2nd half of seg 0, all of seg 1) word for word inside the 發願文, and 260.5–276.8 s is the 開經偈 = `sutra_opening_verse`. A display of those texts there is correct. The spans are in `other-fgs_diamond_preamble.ooc.json` (`corpus_spans`); `eval_tracker` masks them, plus 5 s grace |
 | talk-fgs_shurangama | talk_shurangama 0–185.1 | 185 s | OOC: speech |
-| talk-fgs_amitabha | talk_amitabha 0–217.5 | 218 s | OOC: speech |
+| talk-fgs_amitabha | talk_amitabha 0–217.5 | 218 s | OOC: speech. It quotes and paraphrases short phrases of the 阿彌陀經 in ordinary speech (≈30–55 s segs 62/37–38, 65–75 s seg 10, 120–145 s segs 23/18). It is not chanted, so a display there is still false |
 
 **FGS GT format.** It is the format below with three extensions. `segments` lists one entry per chanted pass
 (a mantra chanted 3× has every segment 3 times, in time order), and `repeats: n` marks one segment chanted
@@ -83,7 +83,7 @@ n times in a row. `offtext: [[t_start, t_end, label]]` lists other chanting in t
 edge. A tracker that shows that text at that time is right, not a false display. `chars` are in time order. The
 alignment is `tools/testset_fgs/` (the long-audio variant of `tools/asr_align.py`): 30 s chunks. Loop and
 skip arcs in the CTC graph pick the repeat counts and the optional lines. Every clip's bounds are pinned
-in `build_testset.py`, so a GT-only fix leaves the wavs byte-identical. Spot checks: QA report
+in `build_testset.py`, so a GT-only fix leaves the wavs byte-identical. GT char times are not bit-reproducible on a shared GPU: a rerun can move a few chars by one 60 ms frame (segments and repeats stay the same). Spot checks: QA report
 `data/asr_out/fgs_testset_qa.txt` (greedy hypothesis vs reference per segment). No segment contains ≥4 s of
 silence, and no segment of 6+ chars goes faster than 4.5 chars/s.
 

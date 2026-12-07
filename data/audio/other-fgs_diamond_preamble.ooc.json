@@ -1,0 +1,7 @@
+{
+  "note": "Corpus text really chanted inside this out-of-corpus clip (st2's audit, 2026-12-07): showing these texts here is correct, so eval_tracker.false_display does not score these spans (plus 5 s grace).",
+  "corpus_spans": [
+    [216.6, 235.0, "dedication_verse"],
+    [260.5, 276.8, "sutra_opening_verse"]
+  ]
+}

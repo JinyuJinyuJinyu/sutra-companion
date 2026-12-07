@@ -37,7 +37,17 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 LIVE = ROOT / "data" / "live"
-RTX3060 = "GPU-1f6ddea3-6e2f-d8d8-264a-30912fbbbabc"   # never the GTX 1060 (slow, hot)
+
+
+def _gpu_env() -> tuple[dict, str]:
+    """(env, torch device) for compare/align subprocesses. The GPU is the one named by its NVML UUID in
+    $SUTRA_ASR_GPU (as in tools/asr_ladder.py); unset, every GPU is hidden and the work runs on the CPU.
+    Never the default CUDA device: on the user's machine that could be the GTX 1060, which is not used."""
+    u = os.environ.get("SUTRA_ASR_GPU", "").strip()
+    gpu = u if u.startswith(("GPU-", "MIG-")) else ""
+    env = dict(os.environ, PYTHONPATH=str(ROOT), CUDA_VISIBLE_DEVICES=gpu)
+    env.pop("CUDA_DEVICE_ORDER", None)
+    return env, ("cuda:0" if gpu else "cpu")
 ENGINES = {
     "acoustic": "sensevoice-post",    # SenseVoice posteriors -> frame-synchronous tracker (the app default)
     "text": "sensevoice",             # SenseVoice text -> syllable tracker (low-power fallback)
@@ -293,8 +303,7 @@ def cmd_timeline(a) -> None:
 # ---------------------------------------------------------------------------------------- compare
 def _run_engine(spec: str, wav: Path, out: Path) -> None:
     """One engine over the session audio, arrival clock (tools/asr_run), in its own process."""
-    env = dict(os.environ, PYTHONPATH=str(ROOT), CUDA_VISIBLE_DEVICES=RTX3060)
-    env.pop("CUDA_DEVICE_ORDER", None)
+    env, _ = _gpu_env()
     code = ("import sys; sys.path.insert(0, 'tools'); import asr_run as r; from sutra_trans.asr import get_engine;"
             "from sutra_trans.asr.sources import load_audio; import numpy as np;"
             f"name, kw = r.parse_variant({spec!r}); x = load_audio({str(wav)!r});"
@@ -349,10 +358,9 @@ def cmd_compare(a) -> None:
 # ---------------------------------------------------------------------------------------- align
 def cmd_align(a) -> None:
     p = _session(a.session)
-    env = dict(os.environ, PYTHONPATH=str(ROOT), CUDA_VISIBLE_DEVICES=RTX3060)
-    env.pop("CUDA_DEVICE_ORDER", None)
+    env, device = _gpu_env()
     cmd = [sys.executable, "tools/asr_align.py", str(p / "mic.wav"), a.text_id, "--out", str(p / "gt.json"),
-           "--device", "cuda:0", "--start", str(a.start)]
+           "--device", device, "--start", str(a.start)]
     if a.end is not None:
         cmd += ["--end", str(a.end)]
     if a.segments:
@@ -414,7 +422,7 @@ def main() -> None:
     s.add_argument("--rerun", action="store_true")
     s.set_defaults(fn=cmd_compare)
 
-    s = sub.add_parser("align", help="forced alignment of the chanted text -> gt.json (uses the RTX 3060)")
+    s = sub.add_parser("align", help="forced alignment of the chanted text -> gt.json (GPU named by $SUTRA_ASR_GPU, else CPU)")
     s.add_argument("session")
     s.add_argument("text_id")
     s.add_argument("--start", type=float, default=0.0)

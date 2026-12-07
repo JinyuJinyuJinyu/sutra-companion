@@ -109,7 +109,7 @@ def main() -> None:
     a = ap.parse_args()
     out_dir = Path(a.out)
     import asr_eval
-    from eval_tracker import evaluate, false_display, load_events
+    from eval_tracker import evaluate, false_display, load_events, ooc_mask_for
 
     from sutra_trans.corpus import RefIndex, load_texts
 
@@ -152,7 +152,7 @@ def main() -> None:
                     n = sum(len(e.text) for _, e in ev if e.is_final)
                     row["noise_cpm"].append(60 * n / max(sm.get("audio_s", 1), 1))
                 else:
-                    row["fd"].append(false_display(ev, index))
+                    row["fd"].append(false_display(ev, index, mask=ooc_mask_for(rec)))
                     row["fd_by"][rec] = row["fd"][-1]
         for rec, ok in partial_recs(a.split).items():
             p = out_dir / f"{rec}.{eng}.jsonl"

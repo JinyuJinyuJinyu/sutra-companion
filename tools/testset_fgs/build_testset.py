@@ -105,6 +105,13 @@ TRACKS: dict[str, dict] = {
     },
     "fgs-fyql05_diamond": {  # 法音清流 05 金剛經
         "windows": [
+            # preamble end: 發願文 (its 2nd half = dedication_verse, verbatim), 云何梵, 開經偈 (= sutra_opening_verse)
+            ((708, 790), [P(text="奉請虛空藏菩薩", optional=True),
+                          P(text="稽首三界尊皈命十方佛我今發宏願持此金剛經"),
+                          P(text="上報四重恩下濟三途苦", text_id="dedication_verse", segs=(0, 0)),
+                          P(text_id="dedication_verse", segs=(1, 1)),
+                          P(text="云何得長壽金剛不壞身復以何因緣得大堅固力云何於此經究竟到彼岸願佛開微密廣為眾生說"),
+                          P(text_id="sutra_opening_verse")]),
             ((790, 3012), [P(text="南無般若會上佛菩薩", loop=True, optional=True),
                            P(text_id="diamond_sutra", segs=(0, 0)),
                            P(text="姚秦三藏法師鳩摩羅什譯", optional=True),
@@ -112,7 +119,7 @@ TRACKS: dict[str, dict] = {
                            P(text="金剛般若波羅蜜經", optional=True)]),
         ],
         "offtext": [(0, 471, "戒定真香讚 (not in corpus)"), (471, 513, f"{BENSHI} ×3"),
-                    (513, 790, "淨口業/淨三業/安土地/普供養真言, 奉請八金剛四菩薩, 發願文, 云何梵, 開經偈 (not in corpus)"),
+                    (513, 716.9, "淨口業/淨三業/安土地/普供養真言, 奉請八金剛四菩薩 (not in corpus)"),
                     (3012, 3154, "般若無盡藏真言, 補闕真言, 摩訶般若波羅蜜 (not in corpus)"),
                     (3154, 3398, "金剛讚 (not in corpus)"), (3398, 3632, "三皈依 (not aligned)"),
                     (3632, 3746.2, FGS_HUIXIANG)],
@@ -151,7 +158,8 @@ OTHER: list[tuple[str, str, float, float, str]] = [
     ("other-fgs_baiyuan", "fgs-zwk_universal_gate", 1250, 1550.1, "拜願 悉發菩提心文 + 佛光山 回向"),
     ("other-fgs_puxian_vows", "fgs-zwk_samantabhadra", 852, 1236, "普賢十大願 + 四生九有"),
     ("other-fgs_diamond_preamble", "fgs-fyql05_diamond", 513, 790,
-     "淨口業/淨三業/安土地/普供養真言 (mantras not in the corpus), 奉請八金剛四菩薩, 發願文, 云何梵, 開經偈"),
+     "淨口業/淨三業/安土地/普供養真言 (mantras not in the corpus), 奉請八金剛四菩薩, 發願文, 云何梵, 開經偈. "
+     "NOT purely OOC: 216.6-235.0 s = dedication_verse (verbatim in the 發願文), 260.5-276.8 s = sutra_opening_verse"),
     ("talk-fgs_shurangama", "fgs-talk_shurangama", 0, 185.1, "monastic's 3 min talk about the 楞嚴咒 (speech)"),
     ("talk-fgs_amitabha", "fgs-talk_amitabha", 0, 217.5, "monastic's 3.5 min talk about the 阿彌陀經 (speech)"),
 ]

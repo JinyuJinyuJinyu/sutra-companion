@@ -37,8 +37,8 @@ PYTHONPATH=. python tools/asr_score.py sensevoice-post "sensevoice@partial_every
 
 | tracker | recitation acc (13) | wrong | slow hymns acc (6) | wrong | all 19 | lat_med | OOC false display |
 |---|---|---|---|---|---|---|---|
-| **frame-synchronous** (`sensevoice-post`, default) | **0.876** | 14 | 0.084 | 4 | **0.626** | 0.3 s | 0.063 |
-| text (`sensevoice`, low-power fallback) | 0.810 | 16 | 0.105 | 1 | 0.588 | 0.4 s | 0.050 |
+| **frame-synchronous** (`sensevoice-post`, default) | **0.876** | 14 | 0.084 | 4 | **0.626** | 0.3 s | 0.047 |
+| text (`sensevoice`, low-power fallback) | 0.810 | 16 | 0.105 | 1 | 0.588 | 0.4 s | 0.034 |
 
 Slow = at most 40 chanted characters per minute (st3's split in `tools/asr_score.py`); there are none
 between 27 and 63 characters/min, and the development set has none below 135/min.
@@ -69,16 +69,23 @@ between 27 and 63 characters/min, and the development set has none below 135/min
   (往生咒 0.76 vs 0.55, 大悲咒 普門 0.83 vs 0.64), where the ASR text is weakest.
 * Slow sung hymns are not followed by either tracker: at 6–18 characters/min the ASR output is unrelated
   characters, so nothing locks on (README "Next steps" 6). 念佛 (27/min) is worse with the default tracker.
-* All false display comes from two out-of-corpus clips (a Diamond Sutra preface 0.20, a talk on the
-  Amitābha Sutra 0.17), which may partly quote corpus text; the other four score 0.
+* All false display comes from two out-of-corpus clips. st2's audit (2026-12-07): the Diamond Sutra preface
+  really chants two corpus texts (回向偈 216.6–235.0 s, 開經偈 260.5–276.8 s), listed in
+  `data/audio/other-fgs_diamond_preamble.ooc.json` and not scored (`eval_tracker.ooc_mask_for`, plus 5 s grace).
+  What remains there (0.11 / 0.10) is real: 安土地 / 普供養真言 shown as 楞嚴咒, 奉請…菩薩 as 念佛, 云何梵
+  (which contains 金剛) as the Diamond Sutra title. The talk on the Amitābha Sutra (0.17 / 0.11) quotes sutra
+  phrases in ordinary speech; the tracker follows each quote, jumping 62→63→38→10→23→18. Speech is not chanting,
+  so these count as false display.
 * Development recordings, same clock (st3's re-run): the default scores 0.869 with 0 wrong jumps and no false
   display. But on the two partly chanted development clips without ground truth it shows the right text far
   less than the text tracker (with 1.5 s left context): group 念佛 (nianfo-chilin_group) 0.00 vs 0.73, and a talk with
   楞嚴咒 chanting (shurangama-hsuanhua) 0.15 vs 0.67. Together with nianfo-fgs this is the default tracker's
   known weak spot: repetitive name recitation and chanting mixed with speech.
-* Speed: about 7× the compute of the text tracker (it re-decodes a 4 s window every second). RTF 0.29–0.35 on
-  2 threads was measured on a loaded machine; until an idle bench says otherwise, machines with ≤ 2 CPUs use
-  the text tracker (`--low-power auto`).
+* Speed (st3's bench, idle machine, CPU only, 120 s of temple chanting): about 4× the compute of the text
+  tracker, because it re-decodes a 4 s window every second. RTF 0.15 / 0.21 / 0.34 on 4 / 2 / 1 threads
+  (text tracker 0.036 / 0.052 / 0.089); compute added to each display update p95 0.18 / 0.24 / 0.40 s; peak RSS
+  0.71 GB (0.43 GB). Machines with ≤ 2 CPUs still use the text tracker by default (`--low-power auto`): a CPU
+  about 3× slower than this desktop would reach real time on one thread.
 * The scorer covers the span from the first to the last ground-truth segment. Neighbouring corpus texts
   chanted at a clip's edges (`offtext` labels ending in "(corpus)") are not scored.
 

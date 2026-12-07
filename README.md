@@ -86,7 +86,7 @@ tuning. Share of time the right passage is on screen:
 |---|---|---|
 | Recited sutras and mantras (13 recordings) | **87.6%**, 14 wrong jumps | 81.0%, 16 wrong jumps |
 | Slow sung hymns (6 recordings, 6–27 characters/min) | 8% (not followed: see Next steps) | 11% |
-| Out-of-corpus chanting and talks (6 recordings) | 6% false display | 5% |
+| Out-of-corpus chanting and talks (6 recordings) | 4.7% false display | 3.4% |
 
 Earlier development recordings (used while building the tracker, text tracker):
 

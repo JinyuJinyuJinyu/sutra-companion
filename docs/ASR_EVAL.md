@@ -203,7 +203,9 @@ PYTHONPATH=. python tools/asr_run.py --engines sensevoice paraformer-streaming z
     whisper-large-v3 whisper-large-v3-prompt --recs all
 PYTHONPATH=. python tools/asr_eval.py                         # tables above
 PYTHONPATH=. python -m tools.eval_tracker data/asr_out/*.jsonl   # st1's tracker metrics
-# §9-§10: arrival-clock dumps, scoreboard, size ladder (GPU work on the RTX 3060 only)
+# §9-§10: arrival-clock dumps, scoreboard, size ladder. GPU rungs run only with SUTRA_ASR_GPU set to the
+# NVML UUID of the one GPU to use (nvidia-smi -L; the RTX 3060 on the dev box); unset = GPU rungs skipped
+export SUTRA_ASR_GPU=GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 PYTHONPATH=. python tools/asr_ladder.py dumps --split dev test   # data/asr_out/arrival/, RAM/VRAM-budgeted
 PYTHONPATH=. python tools/asr_ladder.py bench                    # idle box only: RTF / lag / RSS / VRAM
 PYTHONPATH=. python tools/asr_ladder.py table --split dev test
@@ -267,7 +269,7 @@ the candidate notes and the front-end results.
 * Memory: `asr_run.py` logs process peak RSS (`ru_maxrss`) and peak per-process GPU memory (NVML, i.e.
   what nvidia-smi shows, CUDA context included), one engine per process. GPU engines can cap the torch
   allocator with `vram_gb` (minus 0.45 GB context; default: no cap). GPU work runs on the RTX 3060 only,
-  pinned by UUID; it is shared with the system ollama service, which loads 5.1 GB on demand. The machine's
+  pinned by UUID (`$SUTRA_ASR_GPU`, see `tools/asr_ladder.py`); it is shared with the system ollama service, which loads 5.1 GB on demand. The machine's
   GTX 1060 is never used.
 
 ### 9.2 Candidates (all Apache-2.0 / MIT weights)
@@ -320,7 +322,9 @@ same parroting as whisper's prompt, §5.4).
 ## 10. Model size ladder (2026-12-06, no memory cap)
 
 The user's question: *how far can the ASR model be downgraded before following suffers?* Twenty rungs, from
-a 48 M-parameter CTC model to 2 B-parameter LLM-ASR, each run alone in its own process. The machine has a
+a 48 M-parameter CTC model to 2 B-parameter LLM-ASR, each run alone in its own process, plus st1's acoustic
+tracker (`sensevoice-post`) on the SenseVoice model as a reference row. DEV: 2026-12-06; held-out TEST:
+2026-12-07 (§10.4). **Answer: §10.5.** The machine has a
 12-thread CPU, 31 GB RAM, and an RTX 3060 12 GB shared with the system ollama service (5.1 GB on demand).
 The GTX 1060 was not used. Code: `tools/asr_ladder.py` (`dumps`, `bench`, `table`).
 
@@ -334,6 +338,8 @@ The GTX 1060 was not used. Code: `tools/asr_ladder.py` (`dumps`, `bench`, `table
     `names-mycompass_monk`, `congregation-bodawei_420s`.
   * `nianfo-chilin_group` (group 南無阿彌陀佛, probably Cantonese) and `shurangama-hsuanhua` (a talk with
     Shurangama chanting) are partly in the corpus. They are scored as the share of time the right text is shown.
+* TEST (held out, §10.4): 19 GT recordings, the 6 clips in `data/audio/TEST_OOC.txt` for OOC fd, and a
+  recitation / slow split by chant rate.
 * **Speed and memory**: `tools/asr_ladder.py bench`, one process per rung and device, on the first 120 s of
   `heart_sutra-lay1_temple` (temple mix), wall clock, on an idle box (load 2–6, logged per row in
   `data/asr_out/ladder_bench.jsonl`).
@@ -373,12 +379,18 @@ The GTX 1060 was not used. Code: `tools/asr_ladder.py` (`dumps`, `bench`, `table
 | firered-aed | 1183 | 4512 | torch bf16, beam 3 | **0.806** | 0 | 0.2 | 0.03 | 0.97 | 0.11 | 0.22 / 30.12 | 5.6 / 5.5 | 2.6 |
 | whisper-large-v3 | 1550 | 2944 | faster-whisper fp16 | **0.724** | 0 | 0.3 | 0.00 | 4.90 | 0.18 | 0.55 / 462.41 | 3.9 / 4.9 | 4.0 |
 | qwen3-asr-1.7b | 2038 | 3887 | transformers bf16 | **0.838** | 7 | 0.2 | 0.27 | 1.33 | 0.09 | 0.35 / 49.51 | 5.1 / 12.6 | 4.0 |
+| *sensevoice-post* (st1's acoustic tracker) | 234 | 228 | onnxruntime int8 CPU | **0.869** | 0 | 0.1 | 0.00 | 0.16 | – | – / 0.18 | 0.7 | 0 |
 
 Notes:
+* `sensevoice-post` is not a size rung: the same SenseVoice-small model, but st1's tracker follows its frame
+  posteriors (`sutra_trans/asr/sv_post.py`, `sutra_trans/acoustic.py`) instead of the 1-best text. No VAD:
+  it decodes a 4 s window every 1 s, which is why it costs ~4× the CPU of `sensevoice`. CPU RTF at 2 / 1
+  threads: 0.20 / 0.34, final lag p95 0.22 / 0.40 s (`sensevoice`: 0.052 / 0.089, 0.16 / 0.26 s). DEV dumps
+  re-run on the arrival clock (st1's wall-clock DEV figure was 0.860).
 * Every rung on the 3060 stays under 4.1 GB VRAM.
 * The Whisper tiny/base/small/medium dumps and GPU bench ran fp32: they were started before the GTX 1060
-  was ruled out, and Pascal has no fast fp16. On the 3060, fp16 would roughly halve their VRAM and RTF;
-  their accuracy is unaffected.
+  was ruled out, and Pascal has no fast fp16. On the 3060, fp16 should roughly halve their VRAM and RTF
+  and barely change accuracy (not measured).
 * CPU RTF > 1 (Whisper medium and larger, Qwen3-1.7B) is measured on the 2-minute clip only. Those rungs
   are not live on CPU.
 
@@ -408,8 +420,17 @@ passage is shown, when it differs):
 | firered-aed | 0.86 | 0.89 | 0.91 | 0.77 | 0.93 | 0.34 | 0.95 | 0.30 | 0.0 | 0.00 | 0.00 |
 | whisper-large-v3 | 0.87 | 0.88 | 0.91 | 0.47 | 0.97 | 0.00 | 0.98 | 0.39 | 27.3 | 0.00 | 0.00 |
 | qwen3-asr-1.7b | 0.87 | 0.90 | 0.91 | 0.81 | 0.91 | 0.48 | 0.98 | 0.25 | 0.0 | 0.51 | 0.04 (any 0.44) |
+| *sensevoice-post* | 0.89 | 0.90 | 0.92 | 0.78 | 0.97 | 0.66 | 0.96 | 0.26 | 0.8 | 0.00 | 0.15 |
 
 ### 10.3 Findings (DEV)
+
+Written before TEST. The held-out recordings overturn items 2–5 and the downgrade table below, and weaken
+item 8; see §10.4 and the final answer in §10.5:
+* Qwen3-ASR-1.7B is no upgrade.
+* FireRed-AED makes 31 wrong jumps.
+* The 48 M zipformer-CTC is no floor.
+* On TEST the streaming zipformers beat the small CTC.
+* Qwen3-ASR-1.7B shows little OOC display on TEST; Fun-ASR-Nano still does.
 
 1. **Size does not buy tracker accuracy.** SenseVoice-small (234 M, int8, CPU, 0.4 GB RAM, RTF 0.04) is at
    the top: 0.825, and **0.831 with no wrong jumps** with 1.5 s left context. Of the 11 larger rungs, only
@@ -439,7 +460,7 @@ passage is shown, when it differs):
    to st1's tracker gate. It is 0.30 for Fun-ASR-Nano and 0.27 for Qwen3-1.7B, and 0.06–0.09 for Whisper
    turbo and Paraformer-large: these models produce fluent, corpus-like text from unrelated chanting.
 
-**Downgrade path (DEV; to be confirmed on TEST, §10.4):**
+**Downgrade path from DEV alone (superseded by §10.5):**
 
 | tier | engine | needs | DEV acc | loses |
 |---|---|---|---|---|
@@ -451,8 +472,163 @@ passage is shown, when it differs):
 Nothing in between is worth it. The other rungs from 67 M to 1.5 B score 0.61–0.81: none beats SenseVoice,
 and the only cheaper ones (the streaming zipformers, 0.2–0.3 GB RAM) score 0.69.
 
-### 10.4 TEST ladder
+### 10.4 TEST ladder (2026-12-07)
 
-Pending: st2's held-out Fo Guang Shan test set (with `TEST_OOC.txt`) is being rebuilt. Rerun with
-`tools/asr_ladder.py dumps --split test` and `table --split dev test` once the clips are final. Nothing
-above was tuned on TEST.
+**Set.** st2's held-out Fo Guang Shan recordings (℗ 如是我聞文化, all rights reserved: the audio stays local,
+see `data/audio/SOURCES.md`). It is real group and monastic chanting with instruments, not the lay, TTS and
+mixed recordings of DEV.
+* 19 GT clips, 167 min. GT was made the same way as DEV (SenseVoice CTC forced alignment of the corpus
+  text), so on both splits the timing may favour the SenseVoice family.
+* 6 out-of-corpus clips, 28 min (`data/audio/TEST_OOC.txt`): 4 chanted texts not in the corpus, 2 talks.
+  `other-fgs_diamond_preamble` does contain two corpus texts (dedication_verse 216.6–235.0 s,
+  sutra_opening_verse 260.5–276.8 s; st2's audit, `other-fgs_diamond_preamble.ooc.json`). Those spans plus
+  5 s are not scored as false display.
+
+**Protocol.** Same rungs, code and parameters as DEV; nothing was tuned on TEST. Arrival clock, finals only.
+The runs shared a loaded box (load up to 18); the arrival clock keeps the tracker metrics independent of
+that.
+
+**Recitation / slow split (post hoc).** The first TEST scores were 0.00 on five clips for every engine. The
+split was defined after that, from the GT alone: chant rate = GT characters per minute of annotated chanting
+(`asr_score.chant_rate`). The TEST clips fall into two groups with nothing between 27 and 63 chars/min:
+* 6 slow hymns (梵唄, 6–27 chars/min): incense_praise, repentance_verse, four_great_vows, three_refuges,
+  praise_amitabha, nianfo;
+* 13 clips at recitation speed (63–188 chars/min).
+
+The threshold is `SLOW_CPM = 40`. Every DEV clip runs at 135–247 chars/min, so DEV never tested slow hymns.
+
+| rung | params M | TEST acc (19) | recitation (13) | slow (6) | TEST wrong (recitation / slow) | TEST lat_med | TEST OOC fd | DEV acc | DEV wrong |
+|---|---|---|---|---|---|---|---|---|---|
+| zipformer-ctc-small | 48 | **0.289** | 0.422 | 0.000 | 25 (25 / 0) | 0.5 | 0.02 | 0.736 | 0 |
+| zipformer-multi | 67 | **0.363** | 0.519 | 0.023 | 57 (54 / 3) | 1.0 | 0.01 | 0.691 | 1 |
+| zipformer-streaming | 156 | **0.460** | 0.653 | 0.042 | 58 (56 / 2) | 1.0 | 0.01 | 0.692 | 3 |
+| paraformer-streaming | 216 | **0.277** | 0.404 | 0.002 | 141 (139 / 2) | 1.2 | 0.01 | 0.709 | 7 |
+| sensevoice | 234 | **0.588** | 0.810 | 0.105 | 17 (16 / 1) | 0.4 | 0.03 | 0.825 | 2 |
+| sensevoice@left_context_s=1.5 | 234 | **0.578** | 0.803 | 0.091 | 16 (12 / 4) | 0.5 | 0.02 | 0.831 | 0 |
+| funasr-sensevoice | 234 | **0.588** | 0.809 | 0.107 | 11 (10 / 1) | 0.4 | 0.03 | 0.820 | 0 |
+| whisper-tiny | 39 | **0.046** | 0.067 | 0.000 | 32 (32 / 0) | 2.6 | 0.01 | 0.617 | 10 |
+| whisper-base | 74 | **0.074** | 0.108 | 0.000 | 20 (20 / 0) | 1.4 | 0.00 | 0.612 | 2 |
+| whisper-small | 244 | **0.219** | 0.319 | 0.004 | 40 (39 / 1) | 1.0 | 0.01 | 0.629 | 2 |
+| paraformer-large | 247 | **0.576** | 0.799 | 0.094 | 30 (17 / 13) | 0.4 | 0.04 | 0.774 | 11 |
+| dolphin-small | 372 | **0.213** | 0.312 | 0.000 | 39 (39 / 0) | 0.7 | 0.00 | 0.645 | 0 |
+| firered-ctc | 722 | **0.144** | 0.211 | 0.000 | 41 (41 / 0) | 1.5 | 0.02 | 0.733 | 10 |
+| whisper-medium | 769 | **0.309** | 0.419 | 0.068 | 40 (35 / 5) | 0.5 | 0.01 | 0.677 | 1 |
+| qwen3-asr-0.6b | 782 | **0.569** | 0.789 | 0.092 | 17 (16 / 1) | 0.4 | 0.02 | 0.778 | 11 |
+| whisper-large-v3-turbo | 809 | **0.294** | 0.429 | 0.002 | 42 (38 / 4) | 0.5 | 0.02 | 0.678 | 8 |
+| fun-asr-nano | 830 | **0.514** | 0.706 | 0.097 | 170 (127 / 43) | 0.3 | 0.19 | 0.769 | 6 |
+| firered-aed | 1183 | **0.477** | 0.680 | 0.036 | 31 (31 / 0) | 0.4 | 0.02 | 0.806 | 0 |
+| whisper-large-v3 | 1550 | **0.297** | 0.432 | 0.005 | 54 (45 / 9) | 0.5 | 0.05 | 0.724 | 0 |
+| qwen3-asr-1.7b | 2038 | **0.533** | 0.754 | 0.056 | 121 (106 / 15) | 0.4 | 0.03 | 0.838 | 7 |
+| sensevoice-post | 234 | **0.626** | 0.876 | 0.084 | 18 (14 / 4) | 0.3 | 0.05 | 0.869 | 0 |
+
+Tracker accuracy per TEST recording, ordered by chant rate (wrong jumps in brackets):
+
+| rung | incense praise | repentance verse | four great vows | three refuges | praise amitabha | nianfo | sutra opening verse | HS fgs | shurangama invocation | great repentance | universal gate | AMI fgs | shurangama mantra | diamond sutra | GCM fgs | ten small mantras | HS fgs tsm | rebirth mantra | GCM fgs pumen |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| chars/min | 6 | 13 | 15 | 18 | 18 | 27 | 63 | 86 | 109 | 109 | 134 | 141 | 146 | 155 | 155 | 172 | 177 | 188 | 188 |
+| zipformer-ctc-small | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.34 | 0.75 | 0.52 | 0.70 | 0.79 | 0.55 (1) | 0.05 (9) | 0.59 (3) | 0.63 | 0.28 (3) | 0.28 (9) |
+| zipformer-multi | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.14 (3) | 0.00 | 0.11 (1) | 0.69 | 0.86 (1) | 0.82 (1) | 0.78 (3) | 0.80 (7) | 0.83 (2) | 0.24 (8) | 0.54 (2) | 0.77 | 0.17 (8) | 0.14 (21) |
+| zipformer-streaming | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.25 (2) | 0.33 | 0.54 | 0.81 (3) | 0.89 (1) | 0.85 (1) | 0.84 (2) | 0.86 (7) | 0.83 (4) | 0.31 (10) | 0.69 (6) | 0.84 (2) | 0.46 (7) | 0.25 (13) |
+| paraformer-streaming | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.01 (2) | 0.00 | 0.00 (3) | 0.30 | 0.79 (10) | 0.45 (1) | 0.48 (15) | 0.82 (37) | 0.53 (36) | 0.32 (4) | 0.60 (9) | 0.86 (1) | 0.08 (5) | 0.02 (18) |
+| sensevoice | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.63 (1) | 0.44 | 0.82 | 0.87 | 0.92 (2) | 0.93 | 0.93 | 0.95 | 0.94 (2) | 0.71 (1) | 0.90 (3) | 0.92 (1) | 0.55 (2) | 0.64 (5) |
+| sensevoice@left_context_s=1.5 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.55 (4) | 0.45 | 0.69 (1) | 0.90 | 0.94 (1) | 0.94 | 0.95 (1) | 0.95 (1) | 0.93 (2) | 0.69 | 0.90 (3) | 0.91 (1) | 0.56 (1) | 0.65 (1) |
+| funasr-sensevoice | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.64 (1) | 0.35 | 0.83 | 0.87 (1) | 0.92 (1) | 0.94 | 0.93 | 0.95 | 0.94 (1) | 0.70 | 0.91 (3) | 0.92 (1) | 0.61 (2) | 0.65 (1) |
+| whisper-tiny | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.38 | 0.04 (8) | 0.00 | 0.16 (13) | 0.07 (11) | 0.00 | 0.10 | 0.13 | 0.00 | 0.00 |
+| whisper-base | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.35 | 0.14 | 0.15 (2) | 0.20 (7) | 0.11 | 0.00 | 0.19 | 0.25 | 0.00 | 0.00 (11) |
+| whisper-small | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.02 (1) | 0.18 | 0.04 | 0.35 | 0.68 | 0.37 | 0.58 | 0.36 (14) | 0.40 (1) | 0.08 (7) | 0.49 (4) | 0.62 (1) | 0.00 | 0.00 (12) |
+| paraformer-large | 0.00 (4) | 0.00 | 0.00 | 0.00 | 0.00 (6) | 0.56 (3) | 0.35 | 0.77 (1) | 0.86 | 0.91 (1) | 0.94 | 0.91 (3) | 0.95 (2) | 0.93 (1) | 0.66 (2) | 0.89 (4) | 0.89 (1) | 0.60 (1) | 0.73 (1) |
+| dolphin-small | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.40 | 0.59 | 0.68 | 0.65 | 0.17 (23) | 0.62 (7) | 0.01 (3) | 0.24 (2) | 0.67 | 0.00 | 0.01 (4) |
+| firered-ctc | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.44 (2) | 0.03 | 0.37 | 0.11 (19) | 0.70 (10) | 0.00 | 0.23 (8) | 0.87 | 0.00 | 0.00 (2) |
+| whisper-medium | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.41 (5) | 0.00 | 0.00 (2) | 0.63 | 0.73 | 0.58 (1) | 0.64 | 0.51 (12) | 0.65 | 0.09 (5) | 0.64 (5) | 0.79 | 0.20 (3) | 0.00 (7) |
+| qwen3-asr-0.6b | 0.00 | 0.00 | 0.00 | 0.34 | 0.00 | 0.21 (1) | 0.40 (2) | 0.83 | 0.87 | 0.92 (1) | 0.92 | 0.91 (1) | 0.94 | 0.92 (1) | 0.63 (3) | 0.86 (6) | 0.94 (1) | 0.52 | 0.58 (1) |
+| whisper-large-v3-turbo | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.01 (4) | 0.00 | 0.00 | 0.68 | 0.65 | 0.67 (2) | 0.69 | 0.48 (11) | 0.75 (1) | 0.09 (10) | 0.66 (4) | 0.76 (2) | 0.14 (1) | 0.00 (7) |
+| fun-asr-nano | 0.00 (17) | 0.00 | 0.00 | 0.00 | 0.00 (21) | 0.58 (5) | 0.27 (3) | 0.63 (3) | 0.83 (1) | 0.78 (24) | 0.89 (8) | 0.91 (4) | 0.76 (33) | 0.92 (2) | 0.61 (8) | 0.80 (10) | 0.89 (1) | 0.38 (8) | 0.52 (22) |
+| firered-aed | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.21 | 0.35 | 0.61 (2) | 0.89 | 0.91 (1) | 0.90 | 0.91 | 0.85 (6) | 0.91 (2) | 0.53 (5) | 0.74 (2) | 0.93 (1) | 0.22 (2) | 0.08 (10) |
+| whisper-large-v3 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.03 (9) | 0.00 | 0.00 | 0.42 | 0.74 | 0.61 (3) | 0.72 | 0.30 (23) | 0.72 (1) | 0.27 (3) | 0.63 (2) | 0.79 (1) | 0.30 (1) | 0.11 (11) |
+| qwen3-asr-1.7b | 0.00 (10) | 0.00 | 0.00 | 0.04 | 0.00 | 0.29 (5) | 0.45 | 0.77 (5) | 0.87 (1) | 0.92 (5) | 0.93 (1) | 0.88 (9) | 0.85 (29) | 0.89 (19) | 0.52 (8) | 0.84 (7) | 0.90 (2) | 0.51 (4) | 0.48 (16) |
+| sensevoice-post | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.50 (4) | 0.39 | 0.89 | 0.95 (1) | 0.97 (2) | 0.97 | 0.97 (1) | 0.98 | 0.98 (1) | 0.77 (1) | 0.96 (4) | 0.96 (1) | 0.76 (2) | 0.83 (1) |
+
+Out-of-corpus false display per TEST clip:
+
+| rung | jingtu_fayuan | baiyuan | puxian_vows | diamond_preamble | talk shurangama | talk amitabha |
+|---|---|---|---|---|---|---|
+| zipformer-ctc-small | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.12 |
+| zipformer-multi | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.04 |
+| zipformer-streaming | 0.00 | 0.00 | 0.00 | 0.01 | 0.00 | 0.07 |
+| paraformer-streaming | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.05 |
+| sensevoice | 0.00 | 0.00 | 0.00 | 0.10 | 0.00 | 0.11 |
+| sensevoice@left_context_s=1.5 | 0.00 | 0.00 | 0.00 | 0.01 | 0.00 | 0.13 |
+| funasr-sensevoice | 0.00 | 0.00 | 0.00 | 0.06 | 0.00 | 0.10 |
+| whisper-tiny | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.04 |
+| whisper-base | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.02 |
+| whisper-small | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.04 |
+| paraformer-large | 0.10 | 0.06 | 0.00 | 0.00 | 0.00 | 0.09 |
+| dolphin-small | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| firered-ctc | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.09 |
+| whisper-medium | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.07 |
+| qwen3-asr-0.6b | 0.00 | 0.00 | 0.00 | 0.01 | 0.00 | 0.08 |
+| whisper-large-v3-turbo | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.10 |
+| fun-asr-nano | 0.25 | 0.34 | 0.42 | 0.01 | 0.00 | 0.10 |
+| firered-aed | 0.00 | 0.00 | 0.00 | 0.01 | 0.00 | 0.13 |
+| whisper-large-v3 | 0.00 | 0.00 | 0.15 | 0.00 | 0.00 | 0.13 |
+| qwen3-asr-1.7b | 0.00 | 0.00 | 0.00 | 0.02 | 0.00 | 0.14 |
+| sensevoice-post | 0.00 | 0.00 | 0.00 | 0.11 | 0.00 | 0.17 |
+
+**Findings (TEST)**
+
+1. **Real temple chanting is much harder, and the small models break first.** SenseVoice loses little:
+   0.825 DEV → 0.810 TEST recitation. The 48 M zipformer-CTC falls from 0.736 to 0.422, FireRed-CTC from
+   0.733 to 0.211, and Whisper large-v3 from 0.724 to 0.432.
+2. **SenseVoice-small (234 M) is the smallest model that holds up, and nothing bigger beats it.** Recitation
+   accuracy:
+   * sensevoice 0.810 with 16 wrong jumps; FunASR fp32 0.809 with 10; 1.5 s left context 0.803 with 12.
+   * Within 0.03 of it are only Paraformer-large (247 M, 0.799, 17 wrong, plus 13 on slow hymns) and
+     Qwen3-ASR-0.6B (782 M, GPU, 0.789, 16 wrong).
+   * Qwen3-ASR-1.7B, best on DEV, drops to 0.754 with 106 wrong jumps (shurangama_mantra 29, diamond_sutra
+     19, GCM fgs_pumen 16).
+   * FireRed-AED scores 0.680 and fails on fast mantras (GCM fgs_pumen 0.08, rebirth_mantra 0.22).
+3. **There is no usable tier below SenseVoice.**
+   * The best smaller model is zipformer-streaming (156 M): 0.653, with 56 wrong jumps.
+   * zipformer-multi scores 0.519 and zipformer-ctc-small 0.422; the streaming Paraformer scores 0.404 with
+     139 wrong jumps.
+   * The DEV finding that the 48 M zipformer-CTC matches models 15–32× its size (§10.3 item 4) does not hold
+     here.
+4. **Whisper fails at every size**: 0.07–0.43 on recitation.
+5. **No ASR model follows slow hymns.** On the five slowest clips (6–18 chars/min) every rung scores 0.00.
+   The exceptions are Qwen3-ASR-0.6B (0.34) and Qwen3-ASR-1.7B (0.04), both on three_refuges. On nianfo
+   (27 chars/min) the SenseVoice family reaches 0.50–0.64. Following these hymns will need more than text
+   matching (README, next steps).
+6. **The 1.5 s left context does not replicate.** On recitation it scores 0.803 against 0.810, with 12
+   against 16 wrong jumps, so the DEV gain (0.831 vs 0.825) was within noise. SenseVoice's default stays
+   unchanged.
+7. **Quantisation is still free**: int8 ONNX 0.810, fp32 torch 0.809.
+8. **On TEST, out-of-corpus display is low except for Fun-ASR-Nano**: 0.19 overall, 0.25–0.42 on the three
+   other FGS chants. Qwen3-ASR-1.7B's DEV problem (0.27) does not show here (0.03). Most rungs show a
+   passage for 2–17% of `talk-fgs_amitabha`, a talk that quotes the Amitabha sutra in speech. That is a real
+   false display, because speech is not chanting.
+9. **st1's acoustic tracker (`sensevoice-post`), on the same SenseVoice model, is the best row on both
+   splits.**
+   * DEV 0.869 with 0 wrong jumps; TEST recitation 0.876 with 14.
+   * Against the text tracker it wins 12 of 13 recitation clips. The largest gains are rebirth_mantra (0.76
+     vs 0.55), GCM fgs_pumen (0.83 vs 0.64) and ten_small_mantras (0.96 vs 0.90).
+   * It loses on sutra_opening_verse (0.39 vs 0.44), nianfo (0.50 vs 0.63) and the partly-in-corpus DEV
+     recordings (chilin nianfo 0.00 vs 0.57; hsuanhua 0.15 vs 0.52).
+   * OOC false display is 0.05 against 0.03.
+   * It costs ~4× the CPU (RTF 0.16 at 4 threads, 0.34 at 1) and 0.7 GB RAM against 0.4 GB.
+   * The user made it the app default on 2026-12-07.
+
+### 10.5 Answer: how far can the model be downgraded? (DEV + TEST)
+
+**No further than SenseVoice-small** (234 M parameters, 228 MB int8 ONNX, CPU only, 0.4–0.7 GB RAM). It is
+already the smallest model that follows real temple chanting. Every smaller model loses 0.16–0.74 of recitation
+accuracy on TEST. No larger model, up to 2 B parameters on the GPU,
+gains anything. The GPU is not needed for ASR.
+
+| tier | engine | needs | DEV acc | TEST recitation acc / wrong | note |
+|---|---|---|---|---|---|
+| default (app, since 2026-12-07) | `sensevoice-post` | CPU: RTF 0.16 at 4 threads, 0.34 at 1; 0.7 GB RAM | 0.869 | 0.876 / 14 | best on both splits |
+| low power | `sensevoice` | CPU: RTF 0.04 at 4 threads, 0.09 at 1; 0.4 GB RAM | 0.825 | 0.810 / 16 | st1's server fallback on ≤ 2 CPUs |
+| below that | `zipformer-streaming` | CPU: RTF 0.10; 0.3 GB RAM | 0.692 | 0.653 / 56 | not recommended: −0.16 accuracy and 3.5× the wrong jumps |
+| GPU upgrade | none | – | – | – | Qwen3-ASR-0.6B 0.789, Qwen3-ASR-1.7B 0.754, FireRed-AED 0.680: all below SenseVoice |
+
+Slow hymns (6 of 19 TEST clips) are not followed by any tier. Changing the model size does not fix that.

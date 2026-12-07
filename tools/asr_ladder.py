@@ -15,9 +15,15 @@
   PYTHONPATH=. python tools/asr_ladder.py bench --device cpu gpu
   PYTHONPATH=. python tools/asr_ladder.py table
 
-GPU work runs only on the RTX 3060 12 GB, pinned by UUID (shared with the system ollama service, which loads
-~5.1 GB on demand). The machine's GTX 1060 is never used, not even for speed tests (user's instruction,
-2026-12-06: slow and hot). GPU speed numbers are RTX 3060 numbers; CPU RTF is measured with all GPUs hidden.
+GPU rungs run on exactly one GPU, named by its NVML UUID in $SUTRA_ASR_GPU (`nvidia-smi -L` lists them;
+a UUID, not an index, because CUDA and nvidia-smi number devices differently). With it unset, GPU rungs
+refuse to run (dumps skips them, bench reports them) and CPU rungs still run; jobs never fall back to the
+default CUDA device. On the user's machine it is set to the RTX 3060 12 GB (shared with the system ollama
+service, which loads ~5.1 GB on demand); the machine's GTX 1060 is never used, not even for speed tests
+(user's instruction, 2026-12-06: slow and hot). GPU speed numbers in docs/ASR_EVAL.md are RTX 3060 numbers;
+CPU RTF is measured with all GPUs hidden.
+
+  SUTRA_ASR_GPU=GPU-xxxxxxxx-... PYTHONPATH=. python tools/asr_ladder.py dumps --split dev
 """
 from __future__ import annotations
 
@@ -37,7 +43,13 @@ OUT = ROOT / "data" / "asr_out"
 ARRIVAL = OUT / "arrival"
 BENCH = OUT / "ladder_bench.jsonl"
 PY = sys.executable
-RTX3060 = "GPU-1f6ddea3-6e2f-d8d8-264a-30912fbbbabc"   # the only GPU used (never the GTX 1060)
+GPU = "gpu"            # Rung.gpu marker: needs the GPU named by $SUTRA_ASR_GPU (see the module docstring)
+
+
+def gpu_uuid() -> str | None:
+    """NVML UUID of the one GPU ladder jobs may use, or None (then GPU rungs do not run)."""
+    u = os.environ.get("SUTRA_ASR_GPU", "").strip()
+    return u if u.startswith(("GPU-", "MIG-")) else None
 
 
 @dataclass
@@ -69,21 +81,21 @@ LADDER: list[Rung] = [
          None, cpu_kw="num_threads={threads}"),
     Rung("sensevoice@left_context_s=1.5,partial_every_s=None", "SenseVoiceSmall + 1.5 s left context", 234.0, 228,
          "sherpa-onnx int8 CPU", None, cpu_kw="num_threads={threads}", note="same model, ~1.5x compute"),
-    Rung("funasr-sensevoice", "SenseVoiceSmall fp32", 234.0, 893, "FunASR torch fp32", RTX3060, 1.3, rss_gb=2.5),
-    Rung("whisper-tiny@compute_type=float32", "Whisper tiny", 39, 72, "faster-whisper fp32", RTX3060, 0.6, rss_gb=0.7),
-    Rung("whisper-base@compute_type=float32", "Whisper base", 74, 138, "faster-whisper fp32", RTX3060, 0.8, rss_gb=0.9),
-    Rung("whisper-small@compute_type=float32", "Whisper small", 244, 461, "faster-whisper fp32", RTX3060, 1.6, rss_gb=1.6),
-    Rung("paraformer-large", "SeACo-Paraformer-large", 247.3, 944, "FunASR torch fp32", RTX3060, 1.3, rss_gb=3.7),
-    Rung("dolphin-small", "Dolphin small (zh-CN)", 372.3, 1421, "dolphin torch fp32", RTX3060, 2.3, rss_gb=3.8),
-    Rung("firered-ctc", "FireRedASR2-AED encoder + CTC head (no decoder)", 721.6, 4512, "torch bf16", RTX3060, 2.1,
+    Rung("funasr-sensevoice", "SenseVoiceSmall fp32", 234.0, 893, "FunASR torch fp32", GPU, 1.3, rss_gb=2.5),
+    Rung("whisper-tiny@compute_type=float32", "Whisper tiny", 39, 72, "faster-whisper fp32", GPU, 0.6, rss_gb=0.7),
+    Rung("whisper-base@compute_type=float32", "Whisper base", 74, 138, "faster-whisper fp32", GPU, 0.8, rss_gb=0.9),
+    Rung("whisper-small@compute_type=float32", "Whisper small", 244, 461, "faster-whisper fp32", GPU, 1.6, rss_gb=1.6),
+    Rung("paraformer-large", "SeACo-Paraformer-large", 247.3, 944, "FunASR torch fp32", GPU, 1.3, rss_gb=3.7),
+    Rung("dolphin-small", "Dolphin small (zh-CN)", 372.3, 1421, "dolphin torch fp32", GPU, 2.3, rss_gb=3.8),
+    Rung("firered-ctc", "FireRedASR2-AED encoder + CTC head (no decoder)", 721.6, 4512, "torch bf16", GPU, 2.1,
          note="greedy CTC; the attention decoder is not loaded", rss_gb=4.2),
-    Rung("whisper-medium@compute_type=float32", "Whisper medium", 769, 1457, "faster-whisper fp32", RTX3060, 3.6, rss_gb=4.0),
-    Rung("qwen3-asr-0.6b", "Qwen3-ASR-0.6B", 782.4, 1492, "transformers bf16", RTX3060, 1.9, rss_gb=3.0),
-    Rung("whisper-large-v3-turbo", "Whisper large-v3-turbo", 809, 1542, "faster-whisper fp16", RTX3060, 2.4, rss_gb=2.0),
-    Rung("fun-asr-nano", "Fun-ASR-Nano-2512", 829.8, 1583, "transformers bf16", RTX3060, 2.7, rss_gb=3.1),
-    Rung("firered-aed", "FireRedASR2-AED", 1182.8, 4512, "torch bf16, beam 3", RTX3060, 2.9, rss_gb=5.9),
-    Rung("whisper-large-v3", "Whisper large-v3", 1550, 2944, "faster-whisper fp16", RTX3060, 3.9, rss_gb=3.5),
-    Rung("qwen3-asr-1.7b", "Qwen3-ASR-1.7B", 2038.1, 3887, "transformers bf16", RTX3060, 5.3, rss_gb=5.8),
+    Rung("whisper-medium@compute_type=float32", "Whisper medium", 769, 1457, "faster-whisper fp32", GPU, 3.6, rss_gb=4.0),
+    Rung("qwen3-asr-0.6b", "Qwen3-ASR-0.6B", 782.4, 1492, "transformers bf16", GPU, 1.9, rss_gb=3.0),
+    Rung("whisper-large-v3-turbo", "Whisper large-v3-turbo", 809, 1542, "faster-whisper fp16", GPU, 2.4, rss_gb=2.0),
+    Rung("fun-asr-nano", "Fun-ASR-Nano-2512", 829.8, 1583, "transformers bf16", GPU, 2.7, rss_gb=3.1),
+    Rung("firered-aed", "FireRedASR2-AED", 1182.8, 4512, "torch bf16, beam 3", GPU, 2.9, rss_gb=5.9),
+    Rung("whisper-large-v3", "Whisper large-v3", 1550, 2944, "faster-whisper fp16", GPU, 3.9, rss_gb=3.5),
+    Rung("qwen3-asr-1.7b", "Qwen3-ASR-1.7B", 2038.1, 3887, "transformers bf16", GPU, 5.3, rss_gb=5.8),
 ]
 # not size rungs: other trackers on a ladder model, scored and shown in the table only (dumps made by their owner)
 TRACKER_ROWS: list[Rung] = [
@@ -91,7 +103,7 @@ TRACKER_ROWS: list[Rung] = [
          "onnxruntime int8 CPU", None, cpu_kw="num_threads={threads}", note="st1"),
 ]
 BY_SPEC = {r.spec: r for r in LADDER + TRACKER_ROWS}
-GPU_BUDGET_GB = {RTX3060: 6.5}
+GPU_BUDGET_GB = 6.5      # sum of VRAM estimates of concurrent GPU jobs
 CPU_JOBS = 3
 RAM_RESERVE_GB = 8.0   # keep this much MemAvailable for everyone else on the box
 MAX_BIG = 2            # at most this many jobs with rss_gb >= 2 at once
@@ -175,6 +187,11 @@ def job_env(gpu: str | None, threads: int = 4) -> dict:
 
 def cmd_dumps(a) -> None:
     rungs = [BY_SPEC[s] for s in a.engines] if a.engines else LADDER
+    uuid = gpu_uuid()
+    if uuid is None and any(r.gpu for r in rungs):
+        print("SUTRA_ASR_GPU is not set (NVML UUID, see nvidia-smi -L): skipping the GPU rungs "
+              + " ".join(r.spec for r in rungs if r.gpu), flush=True)
+        rungs = [r for r in rungs if not r.gpu]
     jobs = [(r, split) for split in a.split for r in rungs]     # all dev jobs first
     logs = OUT / "ladder_logs"
     logs.mkdir(parents=True, exist_ok=True)
@@ -200,8 +217,8 @@ def cmd_dumps(a) -> None:
                 if sum(1 for _, q, _ in running if q.gpu is None) >= a.cpu_jobs:
                     continue
             else:
-                used = max(sum(q.vram_gb for _, q, _ in running if q.gpu == r.gpu), asr_vram_gb(r.gpu))
-                if used + r.vram_gb > GPU_BUDGET_GB[r.gpu] or gpu_free_mb(r.gpu) < (r.vram_gb + 0.4) * 1024:
+                used = max(sum(q.vram_gb for _, q, _ in running if q.gpu), asr_vram_gb(uuid))
+                if used + r.vram_gb > GPU_BUDGET_GB or gpu_free_mb(uuid) < (r.vram_gb + 0.4) * 1024:
                     continue
             big = {x for x in busy if x in BY_SPEC and BY_SPEC[x].rss_gb >= 2}   # incl. jobs not started here
             if r.rss_gb >= 2 and len(big) >= a.max_big:
@@ -211,13 +228,13 @@ def cmd_dumps(a) -> None:
                 continue
             log = open(logs / f"{r.spec}.{split}.log", "a")
             p = subprocess.Popen([PY, "tools/asr_run.py", "--clock", "arrival", "--out", str(ARRIVAL),
-                                  "--engines", r.spec, "--recs", *todo], cwd=ROOT, env=job_env(r.gpu),
+                                  "--engines", r.spec, "--recs", *todo], cwd=ROOT, env=job_env(uuid if r.gpu else None),
                                  stdout=log, stderr=subprocess.STDOUT)
             running.append((p, r, split))
             started[p.pid] = time.time()
             pending.remove(job)
             busy.add(r.spec)
-            print(f"{time.strftime('%H:%M:%S')} start {r.spec} [{split}] {len(todo)} recs gpu={r.gpu}", flush=True)
+            print(f"{time.strftime('%H:%M:%S')} start {r.spec} [{split}] {len(todo)} recs {'gpu' if r.gpu else 'cpu'}", flush=True)
             time.sleep(20)                             # let it allocate before the next VRAM check
         time.sleep(10)
     print("all done", flush=True)
@@ -244,7 +261,7 @@ def bench_one(spec: str, device: str, clip: str, threads: int) -> dict:
     load0 = os.getloadavg()[0]
     name, kw = parse_variant(spec)
     if "torch" in sys.modules or name not in ("zipformer-ctc-small", "zipformer-multi", "zipformer-streaming",
-                                              "paraformer-streaming", "sensevoice"):
+                                              "paraformer-streaming", "sensevoice", "sensevoice-post"):
         try:
             import torch
 
@@ -283,7 +300,10 @@ def cmd_bench(a) -> None:
                     spec += ("," if "@" in spec else "@") + r.cpu_kw.format(threads=a.threads)
                 gpu = None
             else:
-                gpu = RTX3060
+                gpu = gpu_uuid()
+                if gpu is None:
+                    print(f"  skip {spec} on gpu: SUTRA_ASR_GPU is not set (NVML UUID, see nvidia-smi -L)", flush=True)
+                    continue
             print(f"{time.strftime('%H:%M:%S')} bench {spec} on {dev} (gpu={gpu})", flush=True)
             p = subprocess.run([PY, __file__, "_bench1", "--spec", spec, "--device", dev, "--clip", a.clip,
                                 "--threads", str(a.threads)], cwd=ROOT, env=job_env(gpu, a.threads),
@@ -311,8 +331,11 @@ def score_split(split: str, specs: list[str], jobs: int) -> dict[str, dict]:
     todo = []
     for spec in specs:
         j = d / f"{split}.{spec}.json"
-        newest = max((p.stat().st_mtime for rec in recs if (p := ARRIVAL / f"{rec}.{spec}.jsonl").exists()),
-                     default=0.0)
+        dumps = [p.stat().st_mtime for rec in recs if (p := ARRIVAL / f"{rec}.{spec}.jsonl").exists()]
+        # GT and OOC-mask edits change the score without a rerun
+        refs = [p.stat().st_mtime for rec in recs for ext in ("gt.json", "ooc.json")
+                if (p := ROOT / "data" / "audio" / f"{rec}.{ext}").exists()]
+        newest = max(dumps + refs) if dumps else 0.0
         if newest and (not j.exists() or j.stat().st_mtime < newest):
             todo.append((spec, j))
     procs: list[tuple[subprocess.Popen, str]] = []
@@ -346,7 +369,7 @@ def cmd_table(a) -> None:
             d = json.loads(ln)
             if d["device"] == "cpu" and d.get("threads", 4) != 4:     # the table compares 4-thread CPU runs
                 continue
-            key = (d["rung"], "cpu" if d["device"] == "cpu" else str(d["gpu_index"]))
+            key = (d["rung"], "cpu" if d["device"] == "cpu" else "gpu")
             bench[key] = d                                  # latest wins
     rows_ = LADDER + TRACKER_ROWS
     scores = {split: score_split(split, [r.spec for r in rows_], a.jobs) for split in a.split}
@@ -386,7 +409,7 @@ def cmd_table(a) -> None:
             row += [str(sc["wrong"]), f2(med(sc["lat_med"]), "%.1f"), f2(mean(sc["fd"]))]
             rss, vram = max(rss, sc["rss"]), max(vram, sc["vram"])
         bc = bench.get((r.spec, "cpu"))
-        bg = bench.get((r.spec, r.gpu)) if r.gpu is not None else None
+        bg = bench.get((r.spec, "gpu")) if r.gpu else None
         row += [f2(bc and bc["rtf"]), f2(bg and bg["rtf"]),
                 f"{f2(bg and bg['lag_p95'])} / {f2(bc and bc['lag_p95'])}"]
         # the bench ran each config alone: prefer it over the dump summaries (which mix configs)
