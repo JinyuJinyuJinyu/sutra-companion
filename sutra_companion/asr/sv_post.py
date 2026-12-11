@@ -14,6 +14,7 @@ import numpy as np
 from .vad import MODELS_DIR
 
 SV_DIR = os.path.join(MODELS_DIR, "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17")
+SV_FP32_DIR = os.path.join(MODELS_DIR, "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17")  # same model, unquantized
 FRAME_S = 0.06
 SR = 16000
 
@@ -78,6 +79,8 @@ class SenseVoicePosteriors:
                  model_file: str = "model.int8.onnx"):
         import onnxruntime as ort
 
+        if provider == "cuda" and hasattr(ort, "preload_dlls"):
+            ort.preload_dlls()   # onnxruntime-gpu: load the pip-installed CUDA/cuDNN libraries
         so = ort.SessionOptions()
         so.intra_op_num_threads = num_threads
         so.inter_op_num_threads = 1
@@ -170,8 +173,12 @@ class SvPostEngine:
     """
 
     def __init__(self, num_threads: int = 2, provider: str = "cpu", win_s: float = 4.0, hop_s: float = 1.0,
-                 right_s: float = 0.5, topk: int = 8, name: str = "sensevoice-post"):
-        self.model = SenseVoicePosteriors(num_threads=num_threads, provider=provider)
+                 right_s: float = 0.5, topk: int = 8, name: str = "sensevoice-post", precision: str = "int8"):
+        # precision "fp32" = the unquantized model (895 MB): the one to use with provider "cuda", where
+        # the int8 model is no faster than the CPU (many quantized ops fall back to the CPU: 845 copies)
+        mdir, mfile = {"int8": (SV_DIR, "model.int8.onnx"), "fp32": (SV_FP32_DIR, "model.onnx")}[precision]
+        self.model = SenseVoicePosteriors(model_dir=mdir, num_threads=num_threads, provider=provider,
+                                          model_file=mfile)
         self.pool = SyllablePool(self.model.tokens, self.model.blank)
         self.win_s, self.hop_s, self.right_s, self.topk, self.name = win_s, hop_s, right_s, topk, name
 
