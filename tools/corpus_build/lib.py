@@ -16,7 +16,7 @@ CORPUS = Path(os.environ.get("SUTRA_CORPUS_OUT") or ROOT / "corpus")
 
 def emit(tid, title, aliases, category, source, translations, segments, readings=None,
          first=1, extra=None):
-    """segments: list of dicts with zh, en, optional note, repeat. ids numbered from `first`."""
+    """segments: list of dicts with zh, en, optional note, repeat, optional. ids numbered from `first`."""
     segs = []
     for i, s in enumerate(segments):
         d = {"id": f"{tid}.{i + first:03d}", "zh": s["zh"], "tr": {"en": s["en"]}}
@@ -24,6 +24,8 @@ def emit(tid, title, aliases, category, source, translations, segments, readings
             d["note"] = {"en": s["note"]}
         if s.get("repeat", 1) != 1:
             d["repeat"] = s["repeat"]
+        if s.get("optional"):
+            d["optional"] = True
         segs.append(d)
     doc = {"id": tid, "title": title, "aliases": aliases, "category": category,
            "source": source, "script": "traditional", "translations": translations}

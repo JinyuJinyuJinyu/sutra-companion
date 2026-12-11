@@ -1,0 +1,37 @@
+{
+ "id": "great_compassion_invocation",
+ "title": {
+  "zh": "稱念聖號",
+  "en": "Invocation of Great Compassion Avalokiteśvara"
+ },
+ "aliases": [
+  "南無大悲觀世音菩薩",
+  "稱念聖號"
+ ],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Modern Chinese liturgy as chanted at Fo Guang Shan (佛光山), checked against the FGS 大悲懺 liturgy (2021). The opening invocation of the service."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-companion; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-companion, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "great_compassion_invocation.001",
+   "zh": "南無大悲觀世音菩薩",
+   "tr": {
+    "en": "Homage to Avalokiteśvara, the Bodhisattva of Great Compassion."
+   },
+   "note": {
+    "en": "Opens the Great Compassion Repentance. Usually chanted three times; the count varies."
+   },
+   "repeat": 3
+  }
+ ]
+}

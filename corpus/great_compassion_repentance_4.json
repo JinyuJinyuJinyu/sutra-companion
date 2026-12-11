@@ -1,0 +1,48 @@
+{
+ "id": "great_compassion_repentance_4",
+ "title": {
+  "zh": "大悲懺（四）回向聖號",
+  "en": "Great Compassion Repentance IV: Closing Homages"
+ },
+ "aliases": [
+  "南無大乘常住三寶",
+  "南無莊嚴無上佛菩提"
+ ],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Modern Chinese liturgy as chanted at Fo Guang Shan (佛光山), checked against the FGS 大悲懺 liturgy (2021). Not in T1950. Between the two homages the officiant reads the dedication (宣讀文疏), which is not a fixed text."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-companion; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-companion, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "great_compassion_repentance_4.001",
+   "zh": "南無大乘常住三寶",
+   "tr": {
+    "en": "Homage to the ever-abiding Three Jewels of the Mahāyāna."
+   },
+   "note": {
+    "en": "Chanted three times."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "great_compassion_repentance_4.002",
+   "zh": "南無莊嚴無上佛菩提",
+   "tr": {
+    "en": "Homage to the adornment of the Buddha's unsurpassed bodhi."
+   },
+   "note": {
+    "en": "Chanted three times, after the dedication (宣讀文疏) is read aloud."
+   },
+   "repeat": 3
+  }
+ ]
+}

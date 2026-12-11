@@ -187,6 +187,8 @@ def cmd_live(a) -> None:
         argv += ["--texts", a.texts]
     if a.program:
         argv += ["--program", a.program]
+    if a.tr_overlay:
+        argv += ["--tr-overlay", a.tr_overlay]
     if a.key:
         argv += ["--key", a.key]
     if not a.no_open:
@@ -397,6 +399,7 @@ def main() -> None:
     s.add_argument("--texts", default=None, help="limit to these text ids (comma separated)")
     s.add_argument("--program", default=None)
     s.add_argument("--label", default="", help="added to the session folder name")
+    s.add_argument("--tr-overlay", default=None, metavar="PATH", help="local translation overlay (server --tr-overlay)")
     s.add_argument("--out", default=None, help="session folder (default data/live/<date-time>[-label])")
     s.add_argument("--port", type=int, default=8000)
     s.add_argument("--key", default=None, help="operator/debug key (default random)")

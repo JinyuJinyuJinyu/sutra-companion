@@ -1,0 +1,104 @@
+{
+ "id": "great_compassion_repentance_3",
+ "title": {
+  "zh": "大悲懺（三）三寶聖號",
+  "en": "Great Compassion Repentance III: Homage to the Three Jewels"
+ },
+ "aliases": [
+  "南無十方佛",
+  "大悲懺"
+ ],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Modern Chinese liturgy as chanted at Fo Guang Shan (佛光山), checked against the FGS 大悲懺 liturgy (2021). CBETA T46n1950 千手眼大悲心咒行法 (四明知禮) (after 懺悔發願已，歸命禮三寶: 次當如法旋遶，或三或七), with 無礙 for 無閡. The block is chanted three times, so programs list this text three times.",
+  "canon": "T1950",
+  "translator_zh": "知禮 (compiler)"
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-companion; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-companion, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "阿彌陀": "o mi tuo"
+ },
+ "segments": [
+  {
+   "id": "great_compassion_repentance_3.001",
+   "zh": "南無十方佛",
+   "tr": {
+    "en": "Homage to all buddhas in every direction."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_3.002",
+   "zh": "南無十方法",
+   "tr": {
+    "en": "Homage to the Dharma in every direction."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_3.003",
+   "zh": "南無十方僧",
+   "tr": {
+    "en": "Homage to the Saṅgha in every direction."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_3.004",
+   "zh": "南無本師釋迦牟尼佛",
+   "tr": {
+    "en": "Homage to our original teacher, Śākyamuni Buddha."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_3.005",
+   "zh": "南無阿彌陀佛",
+   "tr": {
+    "en": "Homage to Amitābha Buddha."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_3.006",
+   "zh": "南無千光王靜住佛",
+   "tr": {
+    "en": "Homage to the Buddha King of a Thousand Lights Abiding in Stillness."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_3.007",
+   "zh": "南無廣大圓滿無礙大悲心大陀羅尼",
+   "tr": {
+    "en": "Homage to the Great Dhāraṇī of the Mind of Great Compassion, vast, perfect and unhindered."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_3.008",
+   "zh": "南無千手千眼觀世音菩薩",
+   "tr": {
+    "en": "Homage to Avalokiteśvara Bodhisattva of a thousand hands and a thousand eyes."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_3.009",
+   "zh": "南無大勢至菩薩",
+   "tr": {
+    "en": "Homage to Mahāsthāmaprāpta Bodhisattva."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_3.010",
+   "zh": "南無總持王菩薩",
+   "tr": {
+    "en": "Homage to the Bodhisattva King of Dhāraṇīs."
+   },
+   "note": {
+    "en": "The whole block is chanted three times (circumambulation)."
+   }
+  }
+ ]
+}

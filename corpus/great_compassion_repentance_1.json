@@ -1,0 +1,589 @@
+{
+ "id": "great_compassion_repentance_1",
+ "title": {
+  "zh": "大悲懺（一）供養、禮讚、發願",
+  "en": "Great Compassion Repentance I: Offering, Homage and Vows"
+ },
+ "aliases": [
+  "大悲懺",
+  "千手千眼大悲懺",
+  "千手千眼大悲懺儀軌",
+  "大悲懺法"
+ ],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Modern Chinese liturgy as chanted at Fo Guang Shan (佛光山), checked against the FGS 大悲懺 liturgy (2021). The service of 知禮's CBETA T46n1950 千手眼大悲心咒行法 (四明知禮) (sections 4-8: offering, invitation, praise, homage, vows and the mantra's preface) in its modern liturgical form, which differs from T1950: 一切恭敬 (T1950 恭謹); the invitations 一心奉請，南無… become 一心頂禮… and are followed by 一心頂禮闡天台教觀四明尊者法智大師 (honouring 知禮) and 一心代為…頂禮三寶 for the devas; the verse 我此香華徧十方… (from 智顗's 法華三昧懺儀) follows the offering; 願此香花雲徧滿 (T1950 香華雲遍滿); 今發廣大道心 (T1950 令發); 辯才 (T1950 辨才); 無礙 (T1950 無閡); 咒 (T1950 呪); 火湯自枯竭 / 地獄自消滅 (T1950 has 消滅 and 枯竭 swapped); 南無觀世音菩薩 and 南無阿彌陀佛 are chanted ten times each. The 大悲咒 itself is the separate text great_compassion_mantra.",
+  "canon": "T1950",
+  "translator_zh": "知禮 (compiler)"
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-companion; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-companion, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "徧": "pian",
+  "音樂": "yin yue",
+  "阿彌陀": "o mi tuo",
+  "殑伽沙": "jing qie sha",
+  "寶藏": "bao zang",
+  "德藏": "de zang",
+  "金剛藏": "jin gang zang",
+  "虛空藏": "xu kong zang",
+  "迦葉": "jia she",
+  "優婆塞": "you po se",
+  "調伏": "tiao fu"
+ },
+ "segments": [
+  {
+   "id": "great_compassion_repentance_1.001",
+   "zh": "一切恭敬",
+   "tr": {
+    "en": "Let all be reverent."
+   },
+   "note": {
+    "en": "Called by the leader of the chanting."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.002",
+   "zh": "一心頂禮，十方常住三寶。",
+   "tr": {
+    "en": "With one mind we bow to the ever-abiding Three Jewels of the ten directions."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.003",
+   "zh": "是諸眾等，各各胡跪，嚴持香華，如法供養。",
+   "tr": {
+    "en": "All of this assembly kneel, solemnly holding incense and flowers, and make offerings according to the Dharma."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.004",
+   "zh": "願此香花雲，徧滿十方界，",
+   "tr": {
+    "en": "May these clouds of incense and flowers spread through every realm in all directions,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.005",
+   "zh": "一一諸佛土，無量香莊嚴，",
+   "tr": {
+    "en": "adorning every buddha land with boundless fragrance,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.006",
+   "zh": "具足菩薩道，成就如來香。",
+   "tr": {
+    "en": "fulfilling the bodhisattva path and perfecting the fragrance of the Tathāgata."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.007",
+   "zh": "我此香華徧十方，",
+   "tr": {
+    "en": "May this incense and these flowers reach everywhere, in every direction,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.008",
+   "zh": "以為微妙光明臺，諸天音樂天寶香，諸天餚饍天寶衣，",
+   "tr": {
+    "en": "and become a subtle and wondrous tower of light, with heavenly music and precious heavenly incense, heavenly food and precious heavenly robes,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.009",
+   "zh": "不可思議妙法塵，一一塵出一切塵，一一塵出一切法，",
+   "tr": {
+    "en": "inconceivable and wondrous objects of the Dharma: each mote brings forth all motes, each mote brings forth all dharmas,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.010",
+   "zh": "旋轉無礙互莊嚴，徧至十方三寶前，",
+   "tr": {
+    "en": "turning freely and adorning one another, reaching the Three Jewels in all ten directions."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.011",
+   "zh": "十方法界三寶前，悉有我身修供養，",
+   "tr": {
+    "en": "Wherever the Three Jewels are, throughout the Dharma realm, I am there in person, making offerings;"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.012",
+   "zh": "一一皆悉徧法界，彼彼無雜無障礙，",
+   "tr": {
+    "en": "each offering pervades the whole Dharma realm, none mixing with or hindering another."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.013",
+   "zh": "盡未來際作佛事，普熏法界諸眾生，蒙熏皆發菩提心，",
+   "tr": {
+    "en": "To the end of time they do the Buddha's work, perfuming all beings of the Dharma realm, and all who are perfumed arouse the bodhi mind,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.014",
+   "zh": "同入無生證佛智。",
+   "tr": {
+    "en": "together entering the unborn and realizing the Buddha's wisdom."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.015",
+   "zh": "供養已，一切恭敬。",
+   "tr": {
+    "en": "The offering is complete. Let all be reverent."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.016",
+   "zh": "南無過去正法明如來，現前觀世音菩薩，",
+   "tr": {
+    "en": "Homage to the Tathāgata Bright True Dharma of the past, now present as Avalokiteśvara Bodhisattva!"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.017",
+   "zh": "成妙功德，具大慈悲，於一身心，現千手眼，",
+   "tr": {
+    "en": "You perfected wondrous merit and are full of great kindness and compassion; in one body and mind you show a thousand hands and eyes,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.018",
+   "zh": "照見法界，護持眾生，今發廣大道心，教持圓滿神咒，",
+   "tr": {
+    "en": "watching over the Dharma realm and protecting beings, leading them to a vast resolve for the Way and teaching them to hold the perfect, complete mantra,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.019",
+   "zh": "永離惡道，得生佛前。",
+   "tr": {
+    "en": "so that they leave the evil paths forever and are born in the presence of the buddhas."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.020",
+   "zh": "無間重愆，纏身惡疾，莫能救濟，悉使消除。",
+   "tr": {
+    "en": "Grave offenses that lead to the unceasing hell, and terrible illnesses that bind the body, which nothing else can cure, you cause to vanish entirely."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.021",
+   "zh": "三昧辯才，現身求願，皆令果遂，決定無疑。",
+   "tr": {
+    "en": "Samādhi, eloquence and the wishes of this present life you bring to fruition, beyond any doubt."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.022",
+   "zh": "能使速獲三乘，早登佛地。",
+   "tr": {
+    "en": "You let us swiftly attain the three vehicles and soon reach the ground of buddhahood."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.023",
+   "zh": "威神之力，歎莫能窮，故我一心，歸命頂禮。",
+   "tr": {
+    "en": "Your majestic power can never be praised enough; therefore with one mind we take refuge and bow."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.024",
+   "zh": "一心頂禮，本師釋迦牟尼世尊。",
+   "tr": {
+    "en": "With one mind we bow to our original teacher, Śākyamuni, the World-Honored One."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.025",
+   "zh": "一心頂禮，西方極樂世界阿彌陀世尊。",
+   "tr": {
+    "en": "With one mind we bow to Amitābha, the World-Honored One of the Western Land of Ultimate Bliss."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.026",
+   "zh": "一心頂禮，過去無量億劫千光王靜住世尊。",
+   "tr": {
+    "en": "With one mind we bow to the World-Honored One King of a Thousand Lights Abiding in Stillness, of countless hundreds of millions of kalpas past."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.027",
+   "zh": "一心頂禮，過去九十九億殑伽沙諸佛世尊。",
+   "tr": {
+    "en": "With one mind we bow to the World-Honored Buddhas of former times, countless as the sand grains in ninety-nine koṭis of Ganges rivers."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.028",
+   "zh": "一心頂禮，過去無量劫正法明世尊。",
+   "tr": {
+    "en": "With one mind we bow to the World-Honored One Bright True Dharma, of countless kalpas past."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.029",
+   "zh": "一心頂禮，十方一切諸佛世尊。",
+   "tr": {
+    "en": "With one mind we bow to every World-Honored Buddha in every direction."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.030",
+   "zh": "一心頂禮，賢劫千佛，三世一切諸佛世尊。",
+   "tr": {
+    "en": "With one mind we bow to the thousand buddhas of the Auspicious Eon and to all buddhas, world-honored ones, of past, present and future."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.031",
+   "zh": "一心頂禮，廣大圓滿無礙大悲心大陀羅尼神妙章句。",
+   "tr": {
+    "en": "With one mind we bow to the wondrous phrases of the Great Dhāraṇī of the Mind of Great Compassion, vast, perfect and unhindered."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.032",
+   "zh": "一心頂禮，觀音所說諸陀羅尼，及十方三世一切尊法。",
+   "tr": {
+    "en": "With one mind we bow to every dhāraṇī Avalokiteśvara has taught, and to the whole revered Dharma in every place and every age."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.033",
+   "zh": "一心頂禮，千手千眼，大慈大悲，觀世音自在菩薩摩訶薩。",
+   "tr": {
+    "en": "With one mind we bow to Avalokiteśvara, the Sovereign Bodhisattva-Mahāsattva of a thousand hands and a thousand eyes, of great kindness and great compassion."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.034",
+   "zh": "一心頂禮，大勢至菩薩摩訶薩。",
+   "tr": {
+    "en": "With one mind we bow to Mahāsthāmaprāpta Bodhisattva-Mahāsattva."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.035",
+   "zh": "一心頂禮，總持王菩薩摩訶薩。",
+   "tr": {
+    "en": "With one mind we bow to the Bodhisattva-Mahāsattva King of Dhāraṇīs."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.036",
+   "zh": "一心頂禮，日光菩薩、月光菩薩摩訶薩。",
+   "tr": {
+    "en": "With one mind we bow to the Bodhisattva-Mahāsattvas Sunlight and Moonlight."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.037",
+   "zh": "一心頂禮，寶王菩薩、藥王菩薩、藥上菩薩摩訶薩。",
+   "tr": {
+    "en": "With one mind we bow to the Bodhisattva-Mahāsattvas Jewel King, Medicine King and Supreme Medicine."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.038",
+   "zh": "一心頂禮，華嚴菩薩、大莊嚴菩薩、寶藏菩薩摩訶薩。",
+   "tr": {
+    "en": "With one mind we bow to the Bodhisattva-Mahāsattvas Flower Garland, Great Adornment and Jewel Treasury."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.039",
+   "zh": "一心頂禮，德藏菩薩、金剛藏菩薩、虛空藏菩薩摩訶薩。",
+   "tr": {
+    "en": "With one mind we bow to the Bodhisattva-Mahāsattvas Virtue Treasury, Vajra Treasury and Space Treasury."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.040",
+   "zh": "一心頂禮，彌勒菩薩、普賢菩薩、文殊師利菩薩摩訶薩。",
+   "tr": {
+    "en": "With one mind we bow to the Bodhisattva-Mahāsattvas Maitreya, Samantabhadra and Mañjuśrī."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.041",
+   "zh": "一心頂禮，十方三世一切菩薩摩訶薩。",
+   "tr": {
+    "en": "With one mind we bow to every bodhisattva-mahāsattva, in every place and every age."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.042",
+   "zh": "一心頂禮，摩訶迦葉，無量無數大聲聞僧。",
+   "tr": {
+    "en": "With one mind we bow to Mahākāśyapa and the numberless great śrāvaka monks."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.043",
+   "zh": "一心頂禮，闡天台教觀，四明尊者法智大師。",
+   "tr": {
+    "en": "With one mind we bow to the Venerable of Siming, Great Master Fazhi, who expounded the Tiantai teaching and contemplation."
+   },
+   "note": {
+    "en": "Fazhi is 知禮 (960–1028), who compiled this repentance."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.044",
+   "zh": "一心代為，善吒梵摩，瞿婆伽天子，護世四王，",
+   "tr": {
+    "en": "With one mind, on behalf of Brahmā Sahāṃpati, the deva Gopaka, the four world-guardian kings,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.045",
+   "zh": "天龍八部，童目天女，虛空神，江海神，",
+   "tr": {
+    "en": "the eight classes of devas and nāgas, the deva maiden Youthful Eyes, the spirits of space and of rivers and seas,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.046",
+   "zh": "泉源神，河沼神，藥草樹林神，舍宅神，",
+   "tr": {
+    "en": "the spirits of springs, of streams and ponds, of herbs, trees and forests, and of houses,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.047",
+   "zh": "水神，火神，風神，土神，山神，地神，",
+   "tr": {
+    "en": "the spirits of water, fire, wind, soil, mountains and land,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.048",
+   "zh": "宮殿神等，及守護持咒，一切天龍鬼神，",
+   "tr": {
+    "en": "the spirits of palaces and the rest, and every deva, nāga, ghost and spirit that protects those who keep the mantra,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.049",
+   "zh": "各及眷屬，頂禮三寶。",
+   "tr": {
+    "en": "each with their retinue, we bow to the Three Jewels."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.050",
+   "zh": "經云：若有比丘、比丘尼、優婆塞、優婆夷、童男、童女，欲誦持者，",
+   "tr": {
+    "en": "The sūtra says: “If monks, nuns, laymen, laywomen, boys or girls wish to recite and uphold it,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.051",
+   "zh": "於諸眾生，起慈悲心，先當從我，發如是願：",
+   "tr": {
+    "en": "let them arouse kindness and compassion toward all beings, and first make these vows after me:”"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.052",
+   "zh": "南無大悲觀世音，願我速知一切法。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I swiftly know all dharmas."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.053",
+   "zh": "南無大悲觀世音，願我早得智慧眼。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I soon gain the eye of wisdom."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.054",
+   "zh": "南無大悲觀世音，願我速度一切眾。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I swiftly deliver all beings."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.055",
+   "zh": "南無大悲觀世音，願我早得善方便。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I soon gain skillful means."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.056",
+   "zh": "南無大悲觀世音，願我速乘般若船。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I swiftly board the ship of prajñā."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.057",
+   "zh": "南無大悲觀世音，願我早得越苦海。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I soon cross over the ocean of suffering."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.058",
+   "zh": "南無大悲觀世音，願我速得戒定道。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I swiftly gain the path of precepts and meditation."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.059",
+   "zh": "南無大悲觀世音，願我早登涅槃山。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I soon climb the mountain of nirvāṇa."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.060",
+   "zh": "南無大悲觀世音，願我速會無為舍。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I swiftly reach the house of the unconditioned."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.061",
+   "zh": "南無大悲觀世音，願我早同法性身。",
+   "tr": {
+    "en": "Homage to Great Compassion Avalokiteśvara: may I soon become one with the Dharma-nature body."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.062",
+   "zh": "我若向刀山，刀山自摧折。",
+   "tr": {
+    "en": "Should I go toward the mountain of knives, it shatters of itself."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.063",
+   "zh": "我若向火湯，火湯自枯竭。",
+   "tr": {
+    "en": "Should I go toward the fire and boiling cauldrons, they dry up of themselves."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.064",
+   "zh": "我若向地獄，地獄自消滅。",
+   "tr": {
+    "en": "Should I go toward the hells, they disappear of themselves."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.065",
+   "zh": "我若向餓鬼，餓鬼自飽滿。",
+   "tr": {
+    "en": "Should I go toward the hungry ghosts, they become sated of themselves."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.066",
+   "zh": "我若向修羅，惡心自調伏。",
+   "tr": {
+    "en": "Should I go toward the asuras, their malice subsides of itself."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.067",
+   "zh": "我若向畜生，自得大智慧。",
+   "tr": {
+    "en": "Should I go toward the animals, they gain great wisdom of themselves."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.068",
+   "zh": "南無觀世音菩薩",
+   "tr": {
+    "en": "Homage to Avalokiteśvara Bodhisattva."
+   },
+   "note": {
+    "en": "Chanted ten times; the count varies."
+   },
+   "repeat": 10
+  },
+  {
+   "id": "great_compassion_repentance_1.069",
+   "zh": "南無阿彌陀佛",
+   "tr": {
+    "en": "Homage to Amitābha Buddha."
+   },
+   "note": {
+    "en": "Chanted ten times; the count varies."
+   },
+   "repeat": 10
+  },
+  {
+   "id": "great_compassion_repentance_1.070",
+   "zh": "觀世音菩薩白佛言：世尊！若諸眾生，誦持大悲神咒，墮三惡道者，我誓不成正覺。",
+   "tr": {
+    "en": "Avalokiteśvara Bodhisattva said to the Buddha: “World-Honored One, if any being who recites and upholds the mantra of great compassion should fall into the three evil paths, I vow not to attain perfect awakening."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.071",
+   "zh": "誦持大悲神咒，若不生諸佛國者，我誓不成正覺。",
+   "tr": {
+    "en": "If anyone who recites and upholds the mantra of great compassion is not born in a buddha land, I vow not to attain perfect awakening."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.072",
+   "zh": "誦持大悲神咒，若不得無量三昧辯才者，我誓不成正覺。",
+   "tr": {
+    "en": "If anyone who recites and upholds the mantra of great compassion does not gain boundless samādhi and eloquence, I vow not to attain perfect awakening."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.073",
+   "zh": "誦持大悲神咒，於現在生中，一切所求，若不果遂者，不得為大悲心陀羅尼也。",
+   "tr": {
+    "en": "If anyone who recites and upholds the mantra of great compassion does not have all their wishes in this life fulfilled, it cannot be the Dhāraṇī of the Mind of Great Compassion.”"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.074",
+   "zh": "乃至說是語已，於眾會前，合掌正住，",
+   "tr": {
+    "en": "Having spoken these words, he stood upright before the assembly with palms joined,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.075",
+   "zh": "於諸眾生，起大悲心，開顏含笑，",
+   "tr": {
+    "en": "aroused great compassion toward all beings, and with a smiling face"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_1.076",
+   "zh": "即說如是廣大圓滿無礙大悲心大陀羅尼神妙章句，陀羅尼曰：",
+   "tr": {
+    "en": "spoke the wondrous phrases of this Great Dhāraṇī of the Mind of Great Compassion, vast, perfect and unhindered. The dhāraṇī says:"
+   }
+  }
+ ]
+}

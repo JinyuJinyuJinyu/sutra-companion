@@ -95,6 +95,7 @@ readings = derive([title] + [(zh, py) for _, zh, py, _, _ in L])
 segs = [S(title[0], "The Dhāraṇī of the Great Compassionate Heart of Unobstructed Great Compassion of the Thousand-Handed, Thousand-Eyed (Avalokiteśvara)",
           "Title, announced at the start of the chant. The mantra lines that follow are chanted untranslated.")]
 segs[0]["en"] = "The Great Compassion Dhāraṇī of the Thousand-Handed, Thousand-Eyed One of Unobstructed Great Compassion (Avalokiteśvara)"
+segs[0]["optional"] = True   # not chanted in many services (e.g. inside the 大悲懺): program mode may skip it
 for n, zh, py, iast, gloss in L:
     segs.append(S(zh, iast, gloss))
 

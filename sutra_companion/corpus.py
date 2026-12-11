@@ -19,6 +19,7 @@ class Segment:
     tr: dict[str, str]
     note: dict[str, str] = field(default_factory=dict)
     repeat: int = 1
+    optional: bool = False   # often not chanted (e.g. a mantra's title): program mode may skip it
 
 
 @dataclass
@@ -36,7 +37,8 @@ class Text:
     def from_json(cls, d: dict) -> "Text":
         segs = [
             Segment(id=s.get("id", f"{d['id']}.{i:03d}"), zh=s["zh"], tr=s.get("tr", {}),
-                    note=s.get("note", {}), repeat=int(s.get("repeat", 1)))
+                    note=s.get("note", {}), repeat=int(s.get("repeat", 1)),
+                    optional=bool(s.get("optional", False)))
             for i, s in enumerate(d["segments"])
         ]
         return cls(id=d["id"], title=d.get("title", {}), segments=segs,
@@ -53,6 +55,39 @@ def load_texts(corpus_dir: Path | str = CORPUS_DIR) -> dict[str, Text]:
         t = Text.from_json(d)
         out[t.id] = t
     return out
+
+
+def apply_overlay(texts: dict[str, Text], path: Path | str) -> list[str]:
+    """Add a local translation overlay to loaded texts, as an extra language; returns warnings.
+
+    `path` is a JSON file or a folder of them, each
+    {"lang": "en-xyz", "translation": {"translator": ..., "source": ..., "license": ..., "status": ...},
+     "segments": {"<segment id>": "<translation>", ...}}.
+    Used for translations that may not be distributed with the corpus (kept in git-ignored data/local/).
+    The overlay only adds the language `lang`; corpus translations are never replaced, so `lang` must
+    not be one the corpus already has. Segments the overlay leaves out show nothing in that language.
+    """
+    p = Path(path)
+    files = sorted(p.glob("*.json")) if p.is_dir() else [p]
+    by_seg = {s.id: (t, s) for t in texts.values() for s in t.segments}
+    warn: list[str] = []
+    for f in files:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        lang = d["lang"]
+        touched: set[str] = set()
+        for sid, tr in d["segments"].items():
+            hit = by_seg.get(sid)
+            if hit is None:
+                warn.append(f"{f.name}: unknown segment {sid}")
+                continue
+            t, seg = hit
+            if lang in t.translations and t.id not in touched:
+                raise ValueError(f"{f.name}: {t.id} already has a '{lang}' translation; use a distinct lang key")
+            touched.add(t.id)
+            seg.tr[lang] = tr
+        for tid in touched:
+            texts[tid].translations[lang] = dict(d.get("translation", {}))
+    return warn
 
 
 def load_program(program_id: str, corpus_dir: Path | str = CORPUS_DIR) -> dict:
@@ -74,6 +109,12 @@ class RefIndex:
     `sequential=True` (a service program) lets the tracker advance from the end of text k
     straight into text k+1. Otherwise texts are independent, and leaving the end of a text
     goes to the start of any text.
+
+    In a program, a text listed several times in a row (a mantra chanted 3x) is treated like a
+    repeated line: the count is nominal, so the chanting may leave after any copy (exit arc to the
+    text after the run) or go on after the last one (loop arc back to its start). A segment with
+    `optional` set (a title that is often not chanted) can be skipped: an exit arc runs from the
+    position before it to the position after it.
     """
 
     def __init__(self, texts: list[Text], sequential: bool = False, vocab: SyllableVocab | None = None):
@@ -95,10 +136,24 @@ class RefIndex:
         loop_src: list[int] = []
         loop_dst: list[int] = []
         seg_after: dict[int, int] = {}
+        text_first: list[int] = []     # flat range of each text occurrence
+        text_last: list[int] = []
+        text_body: list[int] = []      # first position after leading optional segments
+        skips: list[tuple[int, int]] = []   # (position before an optional segment, its uid)
+        uid_seg: list[tuple[str, int]] = []   # (text id, segment index) of each uid
         for ti, t in enumerate(texts):
+            text_first.append(len(pos))
+            body = None
             for si, seg in enumerate(t.segments):
                 cr = char_readings(seg.zh, t.readings)
                 uid += 1
+                uid_seg.append((t.id, si))
+                if seg.optional and cr:
+                    before = len(pos) - 1 if si > 0 else (text_last[ti - 1] if sequential and ti > 0 else -1)
+                    if before >= 0:
+                        skips.append((before, uid))
+                elif body is None and cr:
+                    body = len(pos)
                 nrep = max(1, seg.repeat)
                 for r in range(nrep):
                     if cr and nrep > 1:
@@ -117,6 +172,8 @@ class RefIndex:
                         seg_start.append(ci == 0)
                         seg_uid.append(uid)
                 seg_after[uid] = len(pos)
+            text_last.append(len(pos) - 1)
+            text_body.append(body if body is not None else text_first[-1])
         self.pos = pos
         self.N = len(pos)
         k = max((len(r) for r in readings), default=1)
@@ -132,6 +189,21 @@ class RefIndex:
         self.vocab.sim  # noqa: B018  (build the matrix)
         self.seg_uid = np.asarray(seg_uid, dtype=np.int32)   # same for all repeats of a segment
         self.n_seg = uid + 1
+        # A program may list a text several times (a mantra chanted 3x). Its copies are the same
+        # passages, so the tracker's confidence pools them: seg_key is shared by the same (text,
+        # segment) in every copy, canon maps a position to the same character in the text's first
+        # copy, text_key is the first copy's text index. Without copies these are the identity.
+        keys: dict[tuple[str, int], int] = {}
+        self.seg_key = np.asarray([keys.setdefault(k, len(keys)) for k in uid_seg], dtype=np.int32)
+        self.n_key = len(keys)
+        first_copy: dict[str, int] = {}
+        self.canon = np.arange(self.N, dtype=np.int64)
+        for ti, t in enumerate(texts):
+            f = first_copy.setdefault(t.id, ti)
+            if f != ti:
+                self.canon[text_first[ti]:text_last[ti] + 1] = np.arange(text_first[f], text_last[f] + 1)
+        self.text_key = np.asarray([first_copy[t.id] for t in texts], dtype=np.int32)[self.text_idx] \
+            if self.N else np.zeros(0, dtype=np.int32)
         # an early exit from a text's last (repeated) line leaves the text: in a sequential
         # program it continues into the next text, otherwise dst=-1 (tracker: to a text start)
         def _dst(s_: int, u: int) -> int:
@@ -140,6 +212,19 @@ class RefIndex:
                 return d
             return -1
         ex = [(s_, _dst(s_, u)) for s_, u in zip(exit_src, exit_seg)]
+        ex += [(s_, _dst(s_, u)) for s_, u in skips]
+        if sequential:   # runs of the same text: leave after any copy, or loop on the last one
+            k = 0
+            while k < len(texts):
+                e = k
+                while e + 1 < len(texts) and texts[e + 1].id == texts[k].id:
+                    e += 1
+                if e > k:
+                    after = text_last[e] + 1 if e + 1 < len(texts) else -1
+                    ex += [(text_last[c], after) for c in range(k, e)]
+                    loop_src.append(text_last[e])
+                    loop_dst.append(text_body[e])
+                k = e + 1
         self.rep_exit_src = np.asarray([e[0] for e in ex], dtype=np.int64)
         self.rep_exit_dst = np.asarray([e[1] for e in ex], dtype=np.int64)
         self.rep_loop_src = np.asarray(loop_src, dtype=np.int64)

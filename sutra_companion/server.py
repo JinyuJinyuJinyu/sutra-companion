@@ -31,7 +31,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse
 
-from .corpus import CORPUS_DIR, RefIndex, load_program, load_texts
+from .corpus import CORPUS_DIR, RefIndex, apply_overlay, load_program, load_texts
 from .live import LiveTap
 from .phonetics import chant_reading
 from .tracker import Follower, Position
@@ -482,6 +482,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--program")
     ap.add_argument("--texts")
     ap.add_argument("--corpus", default=str(CORPUS_DIR))
+    ap.add_argument("--tr-overlay", default=None, metavar="PATH",
+                    help="extra translation layer (JSON file or folder, e.g. data/local/...): adds a language "
+                         "the viewer can choose; off unless given")
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--key", default=None, help="operator key (default: random)")
@@ -490,6 +493,9 @@ def main(argv: list[str] | None = None) -> None:
     texts = load_texts(a.corpus)
     if not texts:
         raise SystemExit(f"no texts in {a.corpus}")
+    if a.tr_overlay:
+        for w in apply_overlay(texts, a.tr_overlay):
+            print("  overlay:", w)
     if a.program:
         prog = load_program(a.program, a.corpus)
         index = RefIndex([texts[t] for t in prog["texts"] if t in texts], sequential=True)

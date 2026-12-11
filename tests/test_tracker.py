@@ -175,6 +175,81 @@ def test_early_exit_from_last_repeated_line_into_next_program_text():
     assert ds.shown.text_id == "b"
 
 
+
+def _gcr_program(copies=3):
+    """A miniature 大悲懺: preface, a mantra (optional title + 3 lines) listed `copies` times, closing."""
+    from sutra_companion.corpus import Segment, Text
+    pre = Text("pre", {}, [Segment("pre.0", "一心頂禮十方常住三寶", {})], {}, {})
+    m = Text("m", {}, [Segment("m.0", "千手千眼無礙大悲心陀羅尼", {}, optional=True),
+                       Segment("m.1", "南無喝囉怛那哆囉夜耶", {}),
+                       Segment("m.2", "南無阿唎耶婆盧羯帝", {}),
+                       Segment("m.3", "悉殿都漫多囉跋陀耶娑婆訶", {})], {}, {})
+    post = Text("post", {}, [Segment("post.0", "觀世音菩薩說此咒已大地六變震動", {})], {}, {})
+    return RefIndex([pre] + [m] * copies + [post], sequential=True)
+
+
+def _chant(tr, ds, lines):
+    for z in lines:
+        for k in range(0, len(z), 4):          # ASR-sized chunks
+            ds.update(tr.feed_text(z[k:k + 4]))
+    return ds.shown
+
+
+MANTRA = ["南無喝囉怛那哆囉夜耶", "南無阿唎耶婆盧羯帝", "悉殿都漫多囉跋陀耶娑婆訶"]
+
+
+def test_optional_title_can_be_skipped_in_a_program():
+    idx = _gcr_program()
+    tr, ds = Tracker(idx), DisplayState(idx)
+    _chant(tr, ds, ["一心頂禮十方常住三寶"])
+    shown = _chant(tr, ds, MANTRA[:1])         # straight into line 1, no title
+    assert shown.text_id == "m" and shown.segment_index == 1
+
+
+@pytest.mark.parametrize("times", [1, 3, 5])
+def test_program_text_runs_are_nominal(times):
+    """The mantra is listed 3x; chanting it 1x or 5x must still follow, and lead on to the next text."""
+    idx = _gcr_program(copies=3)
+    tr, ds = Tracker(idx), DisplayState(idx)
+    _chant(tr, ds, ["一心頂禮十方常住三寶"])
+    for _ in range(times):
+        shown = _chant(tr, ds, MANTRA)
+        assert shown.text_id == "m" and shown.segment_index == 3
+    shown = _chant(tr, ds, ["觀世音菩薩說此咒已大地六變震動"])
+    assert shown.text_id == "post"
+
+
+def test_program_copies_of_a_text_pool_confidence():
+    """Relocking inside a text the program lists 7x must be as confident as with one copy."""
+    one, seven = _gcr_program(copies=1), _gcr_program(copies=7)
+    confs = []
+    for idx in (one, seven):
+        tr = Tracker(idx)
+        pos = tr.feed_text("南無阿唎耶婆盧羯帝悉殿都漫多")
+        assert (pos.text_id, pos.segment_index) in {("m", 2), ("m", 3)}
+        confs.append(pos.confidence)
+    assert confs[1] > 0.8 * confs[0]
+    assert seven.canon[seven.N - 1] == seven.N - 1 and len(set(seven.canon.tolist())) < seven.N
+
+def test_text_run_arcs_conserve_mass_with_shared_sources():
+    """The end of a repeated text that is also a repeated line has several arcs from one position."""
+    import numpy as np
+    from sutra_companion.corpus import Segment, Text
+    a = Text("a", {}, [Segment("a.0", "南無觀世音菩薩", {}, repeat=3)], {}, {})
+    b = Text("b", {}, [Segment("b.0", "願以此功德", {})], {}, {})
+    idx = RefIndex([a, a, b], sequential=True)
+    src = np.concatenate([idx.rep_exit_src, idx.rep_loop_src])
+    assert len(src) > len(set(src.tolist()))   # shared sources exist
+    tr = Tracker(idx)
+    tr.params.jump, tr.params.beta, tr.params.pause = 0.0, 0.0, 0.0
+    end_first = 7 * 3 - 1                       # last char of copy 1
+    a0 = np.zeros(idx.N)
+    a0[end_first] = 1.0
+    tr.alpha, tr.paused = a0, np.zeros(idx.N)
+    tr._step("xx")
+    assert abs(tr.alpha.sum() - 1.0) < 1e-9 and (tr.alpha >= 0).all()
+
+
 # ---------------------------------------------------------------- acoustic (frame-posterior) mode
 def _frames(syls, rng, blanks=4, noise=0.0, vocab=("shi", "de", "you", "zhong", "guo", "ren", "min", "da")):
     """Synthetic CTC posteriors: each syllable = one spike frame (+ a confusable alternative)

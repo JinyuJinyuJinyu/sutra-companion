@@ -1,0 +1,351 @@
+{
+ "id": "great_compassion_repentance_2",
+ "title": {
+  "zh": "大悲懺（二）懺悔、發願",
+  "en": "Great Compassion Repentance II: Repentance and Vows"
+ },
+ "aliases": [
+  "大悲懺"
+ ],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Modern Chinese liturgy as chanted at Fo Guang Shan (佛光山), checked against the FGS 大悲懺 liturgy (2021). Sections 8-9 of CBETA T46n1950 千手眼大悲心咒行法 (四明知禮) (the sūtra passage after the mantra and the repentance) in modern liturgical form. Additions to T1950: the passages 我及眾生…皈命懺悔, 惟願加護令障消滅, 我與眾生…徧斷眾惡 and 唯願觀音慈悲攝受 (from 智顗's 法華三昧懺儀 / 知禮's ten-mind repentance). Variants: 弟子眾等 (T1950 比丘等); 毛豎 (T1950 竪); 如斯罪障 (T1950 如是); FGS 原與法界 (T1950 與法界; FGS pinyin yuan); 三途 (T1950 三塗); 唯願 at the vow; 皈 for 歸 in 皈命.",
+  "canon": "T1950",
+  "translator_zh": "知禮 (compiler)"
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-companion; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-companion, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "徧": "pian",
+  "阿那含": "o na han",
+  "阿羅漢": "o luo han",
+  "阿彌陀": "o mi tuo",
+  "縛著": "fu zhuo",
+  "真言行": "zhen yan heng",
+  "行願": "heng yuan"
+ },
+ "segments": [
+  {
+   "id": "great_compassion_repentance_2.001",
+   "zh": "觀世音菩薩說此咒已，大地六變震動，天雨寶華，繽紛而下，",
+   "tr": {
+    "en": "When Avalokiteśvara Bodhisattva had spoken this mantra, the great earth shook in six ways and the heavens rained down jeweled flowers in profusion."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.002",
+   "zh": "十方諸佛，悉皆歡喜，天魔外道，恐怖毛豎，",
+   "tr": {
+    "en": "The buddhas of the ten directions all rejoiced, while the heavenly māras and followers of other paths were terrified, their hair standing on end."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.003",
+   "zh": "一切眾會，皆獲果證。",
+   "tr": {
+    "en": "Everyone in the assembly attained some fruit of realization:"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.004",
+   "zh": "或得須陀洹果，或得斯陀含果，或得阿那含果，",
+   "tr": {
+    "en": "some attained the fruit of stream-entry, some of once-return, some of non-return,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.005",
+   "zh": "或得阿羅漢果，或得一地、二地、三、四、五地，",
+   "tr": {
+    "en": "some attained arhatship, and some reached the first or second bhūmi, or the third, fourth or fifth,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.006",
+   "zh": "乃至十地者，無量眾生，發菩提心。",
+   "tr": {
+    "en": "up to the tenth, and beings beyond number aroused the bodhi mind."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.007",
+   "zh": "我及眾生，無始常為三業六根，重罪所障，",
+   "tr": {
+    "en": "From time without beginning, I and all beings have been hindered by heavy offenses of the three kinds of karma and the six sense faculties;"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.008",
+   "zh": "不見諸佛，不知出要，但順生死，不知妙理。",
+   "tr": {
+    "en": "we did not see the buddhas, did not know the way out, only followed birth and death, and did not know the wondrous truth."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.009",
+   "zh": "我今雖知，猶與眾生，同為一切重罪所障。",
+   "tr": {
+    "en": "Though I now know it, together with all beings I am still obstructed by every grave offense."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.010",
+   "zh": "今對觀音，十方佛前，普為眾生，皈命懺悔。",
+   "tr": {
+    "en": "Now, in the presence of Avalokiteśvara and of the buddhas in every direction, for the sake of all beings, I take refuge and repent."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.011",
+   "zh": "惟願加護，令障消滅。",
+   "tr": {
+    "en": "May you protect us and make these obstructions vanish."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.012",
+   "zh": "普為四恩三有，法界眾生，",
+   "tr": {
+    "en": "On behalf of the four to whom we owe kindness, the three realms of existence and all beings of the Dharma realm,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.013",
+   "zh": "悉願斷除三障，皈命懺悔。",
+   "tr": {
+    "en": "may the three obstructions all be cut off: we take refuge and repent."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.014",
+   "zh": "我與眾生，無始來今，由愛見故，內計我人，外因惡友，",
+   "tr": {
+    "en": "I and all beings, from beginningless time until now, through craving and views, reckoned self and other within and followed bad friends without."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.015",
+   "zh": "不隨喜他一毫之善，唯徧三業，廣造眾罪，",
+   "tr": {
+    "en": "We did not rejoice in even a hair's breadth of others' good, but through all three karmas committed many offenses;"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.016",
+   "zh": "事雖不廣，惡心徧布，晝夜相續，無有間斷，",
+   "tr": {
+    "en": "even when the deeds were small, the evil intent spread everywhere, continuing day and night without a break."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.017",
+   "zh": "覆諱過失，不欲人知，不畏惡道，無慚無愧，撥無因果。",
+   "tr": {
+    "en": "We hid our faults, not wanting others to know; we did not fear the evil paths, had no shame or remorse, and denied cause and effect."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.018",
+   "zh": "故於今日，深信因果，生重慚愧，生大怖畏，",
+   "tr": {
+    "en": "Therefore today we deeply believe in cause and effect, and feel deep shame, remorse and great fear."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.019",
+   "zh": "發露懺悔，斷相續心，發菩提心，斷惡修善，",
+   "tr": {
+    "en": "We reveal and repent, cut off the mind that keeps on in wrong, arouse the bodhi mind, stop evil and cultivate good,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.020",
+   "zh": "勤策三業，翻昔重過，隨喜凡聖一毫之善，",
+   "tr": {
+    "en": "diligently train body, speech and mind, overturn the grave faults of the past, and rejoice in the smallest good of ordinary and holy beings."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.021",
+   "zh": "念十方佛，有大福慧，能救拔我，及諸眾生，",
+   "tr": {
+    "en": "We recall that the buddhas of the ten directions have great merit and wisdom and can rescue us and all beings,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.022",
+   "zh": "從二死海，置三德岸。",
+   "tr": {
+    "en": "bringing us from the sea of the two kinds of death to the shore of the three virtues."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.023",
+   "zh": "從無始來，不知諸法本性空寂，廣造眾惡。",
+   "tr": {
+    "en": "From time without beginning we were unaware that all dharmas are by nature empty and still, and so did much evil."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.024",
+   "zh": "今知空寂，為求菩提，為眾生故，廣修諸善，徧斷眾惡。",
+   "tr": {
+    "en": "Now that we know this emptiness and stillness, to seek bodhi and for the sake of beings, we cultivate every good and cut off every evil."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.025",
+   "zh": "唯願觀音，慈悲攝受。",
+   "tr": {
+    "en": "May Avalokiteśvara compassionately receive us."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.026",
+   "zh": "至心懺悔：弟子眾等，原與法界一切眾生，",
+   "tr": {
+    "en": "With utmost sincerity we repent. We disciples, and all beings throughout the Dharma realm,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.027",
+   "zh": "現前一心，本具千法，皆有神力，及以智明，",
+   "tr": {
+    "en": "have this present single mind, which inherently holds a thousand dharmas, with spiritual power and wise clarity,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.028",
+   "zh": "上等佛心，下同含識。",
+   "tr": {
+    "en": "equal above to the mind of the buddhas and the same below as all sentient beings."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.029",
+   "zh": "無始闇動，障此靜明，觸事昏迷，舉心縛著，",
+   "tr": {
+    "en": "Since beginningless time dark stirrings have veiled this still clarity; we are confused by whatever we meet, and every thought binds us."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.030",
+   "zh": "平等法中，起自他想，愛見為本，身口為緣，",
+   "tr": {
+    "en": "Within the Dharma of equality we imagined self and other; with craving and views as the root and body and speech as conditions,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.031",
+   "zh": "於諸有中，無罪不造，十惡五逆，謗法謗人，",
+   "tr": {
+    "en": "there is no offense we did not commit in all realms of existence: the ten evils and five heinous acts, slandering the Dharma and slandering others,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.032",
+   "zh": "破戒破齋，毀塔壞寺，偷僧祇物，污淨梵行，",
+   "tr": {
+    "en": "breaking precepts and fasts, destroying stūpas and temples, stealing the property of the Saṅgha, defiling pure conduct,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.033",
+   "zh": "侵損常住飲食財物。千佛出世，不通懺悔。",
+   "tr": {
+    "en": "and misusing the monastery's food and goods. Though a thousand buddhas appear in the world, such deeds find no repentance."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.034",
+   "zh": "如是等罪，無量無邊，捨茲形命，合墮三途，備嬰萬苦。",
+   "tr": {
+    "en": "Such offenses are measureless and boundless; leaving this body and life we deserve to fall into the three evil paths and undergo every suffering."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.035",
+   "zh": "復於現世，眾惱交煎，或惡疾縈纏，他緣逼迫，",
+   "tr": {
+    "en": "And in this life too we are scorched by many afflictions, entangled by terrible illness or pressed by outer conditions,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.036",
+   "zh": "障於道法，不得熏修。",
+   "tr": {
+    "en": "obstructed in the Way and unable to practice."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.037",
+   "zh": "今遇大悲圓滿神咒，速能滅除如斯罪障，",
+   "tr": {
+    "en": "Now we have met the perfect mantra of great compassion, which can swiftly remove such offenses and obstructions,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.038",
+   "zh": "故於今日，至心誦持，歸向觀世音菩薩，及十方大師，",
+   "tr": {
+    "en": "so today we recite and keep it with utmost sincerity, turning to Avalokiteśvara Bodhisattva and to the great masters in all directions."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.039",
+   "zh": "發菩提心，修真言行，與諸眾生，發露眾罪，求乞懺悔，畢竟消除。",
+   "tr": {
+    "en": "We arouse the bodhi mind and practice the way of mantra; together with all beings we reveal our many offenses and ask to repent, that they be wholly removed."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.040",
+   "zh": "唯願大悲觀世音菩薩摩訶薩，千手護持，千眼照見，",
+   "tr": {
+    "en": "May Avalokiteśvara Bodhisattva-Mahāsattva of Great Compassion guard us with a thousand hands and look upon us with a thousand eyes,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.041",
+   "zh": "令我等內外障緣寂滅，自他行願圓成，",
+   "tr": {
+    "en": "so that our inner and outer obstructing conditions are stilled and the vows and practice of ourselves and others are fulfilled;"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.042",
+   "zh": "開本見知，制諸魔外，三業精進，修淨土因，",
+   "tr": {
+    "en": "so that we open our original knowing and seeing, subdue all māras and outsiders, are diligent in body, speech and mind, and cultivate the causes of the Pure Land,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.043",
+   "zh": "至捨此身，更無他趣，決定得生阿彌陀佛極樂世界，",
+   "tr": {
+    "en": "so that on leaving this body we go nowhere else, but are surely born in Amitābha Buddha's Land of Ultimate Bliss,"
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.044",
+   "zh": "親承供養大悲觀音，具諸總持，廣度群品，皆出苦輪，同到智地。",
+   "tr": {
+    "en": "there to serve and make offerings to Great Compassion Avalokiteśvara in person, master all dhāraṇīs and widely deliver all kinds of beings, so that all escape the turning wheel of suffering and arrive together at the stage of wisdom."
+   }
+  },
+  {
+   "id": "great_compassion_repentance_2.045",
+   "zh": "懺悔發願已，皈命禮三寶。",
+   "tr": {
+    "en": "Having repented and made vows, we take refuge in and bow to the Three Jewels."
+   }
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "willow_water_praise",
+ "title": {
+  "zh": "楊枝淨水讚",
+  "en": "Praise of the Pure Water on the Willow Branch"
+ },
+ "aliases": [
+  "楊枝淨水讚",
+  "楊枝淨水"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy as chanted at Fo Guang Shan (佛光山), checked against the FGS 大悲懺 liturgy (2021). A slow sung praise (讚). The Ming text in CBETA J19nB044 諸經日誦集要 (嚴淨儀) reads 楊枝淨水，遍灑三千，性空八德利人天，餓鬼免針咽，滅罪除愆，火燄化紅蓮. Modern books have 福壽廣增延 for 餓鬼免針咽 and 消愆 for 除愆. FGS writes 徧 and chants it pian."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-companion; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-companion, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "徧": "pian"
+ },
+ "segments": [
+  {
+   "id": "willow_water_praise.001",
+   "zh": "楊枝淨水，徧灑三千，",
+   "tr": {
+    "en": "Pure water from the willow branch is sprinkled over the three-thousandfold world."
+   }
+  },
+  {
+   "id": "willow_water_praise.002",
+   "zh": "性空八德利人天，",
+   "tr": {
+    "en": "Empty in nature, with its eight virtues it benefits humans and devas,"
+   }
+  },
+  {
+   "id": "willow_water_praise.003",
+   "zh": "福壽廣增延，",
+   "tr": {
+    "en": "greatly increasing and prolonging good fortune and long life."
+   }
+  },
+  {
+   "id": "willow_water_praise.004",
+   "zh": "滅罪消愆，火燄化紅蓮。",
+   "tr": {
+    "en": "It wipes out wrongdoing and dissolves faults, and turns flames into red lotuses."
+   }
+  },
+  {
+   "id": "willow_water_praise.005",
+   "zh": "南無觀世音菩薩摩訶薩",
+   "tr": {
+    "en": "Homage to Avalokiteśvara Bodhisattva-Mahāsattva."
+   },
+   "note": {
+    "en": "Chanted three times. Many books close with 南無清涼地菩薩摩訶薩 instead."
+   },
+   "repeat": 3
+  }
+ ]
+}

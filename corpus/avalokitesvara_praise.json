@@ -1,0 +1,58 @@
+{
+ "id": "avalokitesvara_praise",
+ "title": {
+  "zh": "聖觀自在讚",
+  "en": "Praise of Holy Avalokiteśvara"
+ },
+ "aliases": [
+  "聖觀自在讚",
+  "聖觀自在"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Modern Chinese liturgy as chanted at Fo Guang Shan (佛光山), checked against the FGS 大悲懺 liturgy (2021). A slow sung praise (讚) that closes the FGS Great Compassion Repentance. Not found in the local CBETA sources."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (Claude) for sutra-companion; unreviewed, must be checked by a qualified translator",
+   "source": "original draft for sutra-companion, translated directly from the Chinese text in this file",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "avalokitesvara_praise.001",
+   "zh": "聖觀自在，古佛垂形，",
+   "tr": {
+    "en": "Holy Avalokiteśvara is the form an ancient buddha takes;"
+   }
+  },
+  {
+   "id": "avalokitesvara_praise.002",
+   "zh": "一千手眼展慈心，九界拔沉淪。",
+   "tr": {
+    "en": "with a thousand hands and eyes the kind heart unfolds and lifts the drowning from the nine realms."
+   }
+  },
+  {
+   "id": "avalokitesvara_praise.003",
+   "zh": "神咒功深，萬善悉駢臻。",
+   "tr": {
+    "en": "The mantra's merit is deep; ten thousand blessings all arrive together."
+   }
+  },
+  {
+   "id": "avalokitesvara_praise.004",
+   "zh": "南無施無畏菩薩摩訶薩",
+   "tr": {
+    "en": "Homage to the Bodhisattva-Mahāsattva Giver of Fearlessness."
+   },
+   "note": {
+    "en": "Chanted three times."
+   },
+   "repeat": 3
+  }
+ ]
+}

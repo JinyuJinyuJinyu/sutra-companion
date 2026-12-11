@@ -1,0 +1,28 @@
+{
+ "id": "great_compassion_repentance_service",
+ "title": {
+  "zh": "千手千眼大悲懺",
+  "en": "Great Compassion Repentance"
+ },
+ "texts": [
+  "great_compassion_invocation",
+  "willow_water_praise",
+  "great_compassion_repentance_1",
+  "great_compassion_mantra",
+  "great_compassion_mantra",
+  "great_compassion_mantra",
+  "great_compassion_mantra",
+  "great_compassion_mantra",
+  "great_compassion_mantra",
+  "great_compassion_mantra",
+  "great_compassion_repentance_2",
+  "great_compassion_repentance_3",
+  "great_compassion_repentance_3",
+  "great_compassion_repentance_3",
+  "great_compassion_repentance_4",
+  "three_refuges",
+  "avalokitesvara_praise"
+ ],
+ "todo": [],
+ "notes": "千手千眼大悲懺儀軌 as chanted at Fo Guang Shan (Hsi Lai Temple liturgy, 2021), compiled by 知禮 (CBETA T1950). The 大悲咒 is listed seven times and the 南無十方佛 block three times. The leader sets the real count, and the tracker accepts fewer or more: consecutive copies of a text may be left after any copy or extended after the last one. Spoken parts that are not in the corpus: 宣讀文疏 (the dedication, read between the two homages of part 4) and 主法開示 (the officiant's talk at the end, after 禮佛三拜). Three Refuges: FGS ends without 和南聖眾. The two praises (讚) are sung slowly, which the tracker does not yet follow well."
+}

@@ -34,8 +34,9 @@ V("three_refuges", "三皈依", "The Threefold Refuge", ["三皈依", "三歸依
     "I take refuge in the Dharma, wishing that all beings deeply enter the treasury of the sutras, with wisdom as vast as the sea."),
   S("自皈依僧，當願眾生，統理大眾，一切無礙。",
     "I take refuge in the Sangha, wishing that all beings guide the great assembly in harmony, wholly without obstruction."),
-  S("和南聖眾。",
+  dict(S("和南聖眾。",
     "With palms joined, I bow to the noble assembly.", "和南 transliterates Sanskrit vandana, a respectful bow."),
+       optional=True),   # not chanted everywhere (e.g. Fo Guang Shan): program mode may skip it
  ], LIT + ". Wording from the Avataṃsaka Sūtra (T0279 淨行品), with 自皈依 in place of 自歸於. Some temples end without 和南聖眾.",
  canon={"canon": "T0279 (淨行品)", "translator_zh": "實叉難陀"},
  pairs=[("和南聖眾", "he nan sheng zhong"), ("深入經藏", "shen ru jing zang")])

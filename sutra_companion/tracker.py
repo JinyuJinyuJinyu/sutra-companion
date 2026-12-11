@@ -144,13 +144,13 @@ class Tracker:
             a_shift = a.copy()
             if idx.rep_exit_src.size:
                 ex = p.rep_exit * a[idx.rep_exit_src]
-                a_shift[idx.rep_exit_src] -= ex
+                np.subtract.at(a_shift, idx.rep_exit_src, ex)   # a position may have several arcs
                 inside = idx.rep_exit_dst >= 0
                 np.add.at(pred, idx.rep_exit_dst[inside], ex[inside])
                 leak += float(ex[~inside].sum())      # leaving the text: next text start
             if idx.rep_loop_src.size:
                 lp = p.rep_loop * a[idx.rep_loop_src]
-                a_shift[idx.rep_loop_src] -= lp
+                np.subtract.at(a_shift, idx.rep_loop_src, lp)
                 np.add.at(pred, idx.rep_loop_dst, lp)
         if self._entry is not None:                    # operator anchor: next syllable lands here
             pred += self._entry
@@ -267,7 +267,7 @@ class Tracker:
         if nb >= p.f_spike:
             j = int(np.argmax(self.alpha))
             pj = self._prev_j
-            fwd = (pj is not None and 0 < j - pj <= 3 and idx.text_idx[j] == idx.text_idx[pj]
+            fwd = (pj is not None and 0 < idx.canon[j] - idx.canon[pj] <= 3 and idx.text_key[j] == idx.text_key[pj]
                    and E[j] / nb >= p.f_match)
             self.progress = p.f_progress_decay * self.progress + (1 - p.f_progress_decay) * float(fwd)
             self._prev_j = j
@@ -290,15 +290,19 @@ class Tracker:
 
     def _position(self, t: float) -> Position:
         """Segment-level MAP: pick the (text, segment) with most mass summed over its
-        repetitions, then the best position inside it. Confidence = that segment's mass."""
+        repetitions (and over the copies of a text a program lists several times), then the best
+        position inside it, in its most likely copy. Confidence = that segment's mass."""
         idx, p = self.index, self.params
         a = self.alpha + self.paused + self.unheard
         seg_mass = np.bincount(idx.seg_uid, weights=a, minlength=idx.n_seg)
-        best = int(np.argmax(seg_mass))
+        key_mass = np.bincount(idx.seg_key, weights=seg_mass, minlength=idx.n_key)
+        bk = int(np.argmax(key_mass))
+        copies = np.flatnonzero(idx.seg_key == bk)
+        best = int(copies[np.argmax(seg_mass[copies])])
         cand = np.flatnonzero(idx.seg_uid == best)
         j = int(cand[np.argmax(a[cand])])
-        conf = float(seg_mass[best])
-        tm = float(a[idx.text_idx == idx.text_idx[j]].sum())
+        conf = float(key_mass[bk])
+        tm = float(a[idx.text_key == idx.text_key[j]].sum())
         rp = idx.pos[j]
         held = float(self.paused.sum() + self.unheard.sum()) > p.lost_mass
         if self.frame_mode:      # quality := sequential progress, with lock/lost hysteresis
@@ -398,13 +402,18 @@ class DisplayState:
     _pending: int | None = None
 
     def _natural(self, cur: Position, pos: Position) -> bool:
-        if pos.text_id == cur.text_id:
-            return 0 <= pos.flat - cur.flat <= self.max_fwd_jump
-        # text change: allowed when leaving the tail of one text into the head of another
+        step = (pos.flat - cur.flat if self.index is None
+                else int(self.index.canon[pos.flat] - self.index.canon[cur.flat]))   # copies of a text alike
+        if pos.text_id == cur.text_id and 0 <= step <= self.max_fwd_jump:
+            return True
+        # leaving the tail of a text into the head of another (or of the same text chanted again);
+        # optional segments (a title that is often not chanted) may be skipped at either end
         if self.index is None:
-            return pos.segment_index == 0
-        cur_n = len(self.index.text_by_id[cur.text_id].segments)
-        return cur.segment_index >= cur_n - 1 and pos.segment_index == 0
+            return pos.text_id != cur.text_id and pos.segment_index == 0
+        cs = self.index.text_by_id[cur.text_id].segments
+        ps = self.index.text_by_id[pos.text_id].segments
+        return (all(s.optional for s in cs[cur.segment_index + 1:])
+                and all(s.optional for s in ps[:pos.segment_index]))
 
     def update(self, pos: Position | None, speculative: bool = False) -> tuple[Position | None, bool]:
         """speculative=True for positions from ASR partials: only small, confident forward

@@ -28,6 +28,7 @@
  },
  "readings": {
   "南無喝囉怛那哆囉夜耶": "na mo he la da na duo la ye ye",
+  "唵": "an",
   "數怛那怛寫": "shu da na da xie",
   "薩婆薩哆那摩婆薩多那摩婆伽": "sa po sa duo na mo po sa duo na mo po qie",
   "怛姪他": "da zhi tuo",
@@ -53,7 +54,8 @@
    },
    "note": {
     "en": "Title, announced at the start of the chant. The mantra lines that follow are chanted untranslated."
-   }
+   },
+   "optional": true
   },
   {
    "id": "great_compassion_mantra.001",

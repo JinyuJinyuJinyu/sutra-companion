@@ -23,6 +23,9 @@ GENERATORS = {
     "lyz.py": ["shurangama_mantra"],          # reads data/corpus_src/web/zhws_lengyan_shenzhou.wiki
     "dcf.py": ["great_repentance"],
     "diamond.py": ["diamond_sutra"],
+    "gcr.py": ["great_compassion_invocation", "willow_water_praise", "great_compassion_repentance_1",
+               "great_compassion_repentance_2", "great_compassion_repentance_3", "great_compassion_repentance_4",
+               "avalokitesvara_praise"],
     "programs.py": ["programs/morning_service", "programs/evening_service"],  # must run last
 }
 

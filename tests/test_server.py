@@ -92,3 +92,32 @@ def test_parse_engine_spec():
         ("sensevoice", {"left_context_s": 1.5, "partial_every_s": None})
     assert parse_engine_spec("whisper-medium@compute_type=float32,beam=5")[1] == {"compute_type": "float32", "beam": 5}
     assert asr_options("sensevoice@left_context_s=1.5", "on")[1]["num_threads"] == 1
+
+
+def test_translation_overlay_adds_a_language_only_when_given(tmp_path):
+    import json
+
+    import pytest
+
+    from sutra_companion.corpus import apply_overlay
+    plain = load_texts(FIX)
+    assert all(set(t.translations) == {"en"} for t in plain.values())     # off by default
+    texts = load_texts(FIX)
+    hs = texts["heart_sutra"]
+    sid = hs.segments[1].id
+    ov = {"lang": "en-local", "translation": {"translator": "Local reference (not for distribution)",
+                                               "status": "reference"},
+          "segments": {sid: "LOCAL ENGLISH", "no_such_text.001": "x"}}
+    (tmp_path / "ov.json").write_text(json.dumps(ov), encoding="utf-8")
+    warn = apply_overlay(texts, tmp_path)
+    assert warn == ["ov.json: unknown segment no_such_text.001"]
+    assert hs.segments[1].tr["en-local"] == "LOCAL ENGLISH" and hs.segments[1].tr["en"]   # added, not replaced
+    assert "en-local" not in hs.segments[0].tr
+    assert hs.translations["en-local"]["translator"].startswith("Local reference")
+    assert "en-local" not in texts["nianfo"].translations
+    snap_langs = TestClient(make_app(Session(RefIndex(list(texts.values()))), "k")).get("/api/texts").json()
+    assert {t["id"]: t["langs"] for t in snap_langs}["heart_sutra"] == ["en", "en-local"]
+    ov["lang"] = "en"                       # must not overwrite corpus translations
+    (tmp_path / "ov.json").write_text(json.dumps(ov), encoding="utf-8")
+    with pytest.raises(ValueError):
+        apply_overlay(load_texts(FIX), tmp_path / "ov.json")

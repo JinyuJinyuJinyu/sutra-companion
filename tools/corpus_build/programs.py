@@ -45,3 +45,21 @@ prog("evening_service", {"zh": "晚課", "en": "Evening Service"}, [
   ("dedication_verse", "迴向偈"),
   ("samantabhadra_admonition", "普賢警眾偈"),
  ], "Common Chinese Mahayana evening service (暮時課誦). The 往生咒 is listed three times because it is normally chanted three times. On alternate days 禮佛大懺悔文 may be replaced, and some temples substitute the 八十八佛 or omit the 蒙山施食. Placement of 普賢警眾偈 varies: here it closes the service as in the Ming 諸經日誦集要; some books place it earlier. 'todo' lists texts in this order that are not yet in the corpus.")
+
+prog("great_compassion_repentance_service", {"zh": "千手千眼大悲懺", "en": "Great Compassion Repentance"}, [
+  ("great_compassion_invocation", "稱念聖號：南無大悲觀世音菩薩"),
+  ("willow_water_praise", "楊枝淨水讚"),
+  ("great_compassion_repentance_1", "大悲懺：供養、請聖、讚歎、作禮、發願 … 陀羅尼曰"),
+  *[("great_compassion_mantra", f"大悲咒（第{n}遍）") for n in "一二三四五六七"],
+  ("great_compassion_repentance_2", "觀世音菩薩說此咒已 … 懺悔、發願 … 皈命禮三寶"),
+  *[("great_compassion_repentance_3", f"南無十方佛 … 南無總持王菩薩（第{n}遍）") for n in "一二三"],
+  ("great_compassion_repentance_4", "南無大乘常住三寶 · 宣讀文疏 · 南無莊嚴無上佛菩提"),
+  ("three_refuges", "三皈依"),
+  ("avalokitesvara_praise", "聖觀自在讚"),
+ ], "千手千眼大悲懺儀軌 as chanted at Fo Guang Shan (Hsi Lai Temple liturgy, 2021), compiled by 知禮 (CBETA "
+    "T1950). The 大悲咒 is listed seven times and the 南無十方佛 block three times. The leader sets the real "
+    "count, and the tracker accepts fewer or more: consecutive copies of a text may be left after any copy or "
+    "extended after the last one. Spoken parts that are not in the corpus: 宣讀文疏 (the dedication, read "
+    "between the two homages of part 4) and 主法開示 (the officiant's talk at the end, after 禮佛三拜). Three "
+    "Refuges: FGS ends without 和南聖眾. The two praises (讚) are sung slowly, which the tracker does not yet "
+    "follow well.")

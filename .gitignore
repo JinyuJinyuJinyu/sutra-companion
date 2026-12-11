@@ -9,3 +9,5 @@ data/audio/**/*.m4a
 data/asr_out/
 .playwright-mcp/
 data/live/
+# local-only material that must not be distributed (e.g. translations used with permission)
+data/local/
