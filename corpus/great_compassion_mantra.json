@@ -15,7 +15,7 @@
  "source": {
   "canon": "T1060",
   "translator_zh": "伽梵達摩",
-  "text_basis": "Modern 84-line liturgical text (禪門日誦 / 佛門必備課誦本 tradition, as printed in common Taiwan and mainland 早晚課誦本), one segment per numbered line; segment id .NNN = line number, .000 = chanted title. Compared with CBETA T20n1060 (Bhagavaddharma) and J19nB044 諸經日誦集要 (Ming). The modern text differs from those in glyph variants (e.g. 悉吉慄埵 vs 悉吉栗/利埵, 愣 vs 楞, 參 vs 嘇, 摩麼 vs 摩摩/麼麼, 陀囉 vs 陀羅, 醯利 vs 醯唎) and adds 那摩婆薩多 in line 16, which T1060 and the Ming text lack. Some printings have 羯蒙 for 羯懞 in line 27 and 那摩婆薩哆 for 那摩婆薩多. These variants are read the same way, so alignment is unaffected."
+  "text_basis": "Modern 84-line liturgical text (禪門日誦 / 佛門必備課誦本 tradition, as printed in common Taiwan and mainland 早晚課誦本), one segment per numbered line; segment id .NNN = line number, .000 = chanted title. Compared with CBETA T20n1060 (Bhagavaddharma) and J19nB044 諸經日誦集要 (Ming). The modern text differs from those in glyph variants (e.g. 悉吉慄埵 vs 悉吉栗/利埵, 愣 vs 楞, 參 vs 嘇, 摩麼 vs 摩摩/麼麼, 陀囉 vs 陀羅, 醯利 vs 醯唎) and adds 那摩婆薩多 in line 16, which T1060 and the Ming text lack. Some printings have 羯蒙 for 羯懞 in line 27 and 那摩婆薩哆 for 那摩婆薩多. These variants are read the same way, so alignment is unaffected. Readings follow the common Taiwan pronunciation, except 阿 read o (lines 2, 14, 15, 19, 66, 68, 77), 參 read seng (lines 38, 39) and 波 read po (lines 51, 70), as Fo Guang Shan chants them (pinyin of the Hsi Lai Temple 千手千眼大悲懺儀軌, 2021); the tracker still accepts the readings a, shen and bo."
  },
  "script": "traditional",
  "translations": {
@@ -28,21 +28,28 @@
  },
  "readings": {
   "南無喝囉怛那哆囉夜耶": "na mo he la da na duo la ye ye",
+  "南無阿唎耶": "na mo o li ye",
   "唵": "an",
   "數怛那怛寫": "shu da na da xie",
+  "薩婆阿他豆輸朋": "sa po o ta dou shu peng",
+  "阿逝孕": "o shi yun",
   "薩婆薩哆那摩婆薩多那摩婆伽": "sa po sa duo na mo po sa duo na mo po qie",
   "怛姪他": "da zhi tuo",
+  "唵阿婆盧醯": "an o po lu xi",
   "度盧度盧罰闍耶帝": "du lu du lu fa she ye di",
   "摩訶罰闍耶帝": "mo he fa she ye di",
   "摩麼罰摩囉": "mo mo fa mo la",
   "室那室那": "shi na shi na",
-  "阿囉參佛囉舍利": "a la shen fo la she li",
-  "罰沙罰參": "fa sha fa shen",
+  "阿囉參佛囉舍利": "a la seng fo la she li",
+  "罰沙罰參": "fa sha fa seng",
   "那囉謹墀": "na la jin chi",
   "地唎瑟尼那": "di li se ni na",
-  "波夜摩那": "bo ye mo na",
+  "波夜摩那": "po ye mo na",
   "摩囉那囉": "mo la na la",
   "悉囉僧阿穆佉耶": "xi la seng a mu qie ye",
+  "娑婆摩訶阿悉陀夜": "suo po mo he o xi tuo ye",
+  "者吉囉阿悉陀夜": "zhe ji la o xi tuo ye",
+  "波陀摩羯悉陀夜": "po tuo mo jie xi tuo ye",
   "唵悉殿都": "an xi dian du"
  },
  "segments": [
