@@ -375,6 +375,10 @@ def make_app(follower: Session, op_key: str) -> FastAPI:
     async def index() -> FileResponse:
         return FileResponse(WEB / "index.html")
 
+    @app.get("/lianxin.png", include_in_schema=False)
+    async def mascot() -> FileResponse:
+        return FileResponse(WEB / "lianxin.png", headers={"Cache-Control": "public, max-age=86400"})
+
     @app.get("/operator")
     async def operator() -> FileResponse:
         return FileResponse(WEB / "operator.html")

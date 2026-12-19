@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110d">
+<link rel="icon" type="image/png" href="/lianxin.png">
 <title>Chanting companion</title>
 <style>
   :root {
@@ -37,6 +38,7 @@
     border-radius: .5rem; padding: .4rem .6rem; min-height: 2.25rem; cursor: pointer;
   }
   button:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  #lang:empty { display: none; }
   main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
          padding: 1.25rem 1.25rem 2rem; max-width: 52rem; width: 100%; margin: 0 auto; }
   .ctx { color: var(--faint); font-size: calc(.95rem * var(--scale)); line-height: 1.45; }
@@ -51,8 +53,9 @@
   .cur .tr { font-family: var(--lat); font-size: calc(1.45rem * var(--scale)); line-height: 1.5; margin-top: 1rem; color: var(--ink); text-wrap: pretty; }
   .cur .note { font-family: var(--lat); font-style: italic; color: var(--muted); font-size: calc(1rem * var(--scale)); margin-top: .5rem; }
   .rep { display: inline-block; margin-left: .5rem; font-family: var(--ui); font-size: .75rem; color: var(--gold-dim); border: 1px solid var(--gold-dim); border-radius: 1rem; padding: 0 .5rem; vertical-align: middle; }
-  .waiting { text-align: center; color: var(--muted); }
-  .waiting .zh { font-family: var(--zh); font-size: 1.6rem; color: var(--gold-dim); margin-bottom: .5rem; }
+  .waiting { text-align: center; color: var(--muted); line-height: 1.5; text-wrap: balance; }
+  .waiting img { display: block; width: min(10rem, 40vw, 25vh); height: auto; margin: 0 auto 1.25rem; }
+  .waiting .zh { font-family: var(--zh); font-size: 1.6rem; color: var(--gold); margin-bottom: .5rem; }
   main.stale .cur, main.stale .ctx { opacity: .35; transition: opacity .6s; }
   .hide-zh .zhline, .hide-py .py, .hide-ctx .ctx { display: none; }
   footer { padding: .6rem 1rem; padding-bottom: max(.6rem, env(safe-area-inset-bottom)); font-size: .72rem; color: var(--faint);
@@ -75,7 +78,8 @@
 
 <main id="main">
   <div class="waiting" id="waiting">
-    <div class="zh">南無本師釋迦牟尼佛</div>
+    <img src="/lianxin.png" width="160" height="160" alt="蓮心 (Lianxin), a smiling lotus bud">
+    <div class="zh" lang="zh-Hant">南無本師釋迦牟尼佛</div>
     <div>Listening. The text will appear here when the chanting begins.</div>
   </div>
   <section class="ctx" id="prev" hidden></section>

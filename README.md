@@ -1,58 +1,83 @@
-# Sutra chanting companion
+<p align="center">
+  <a href="docs/mascots/README.md"><img src="sutra_companion/web/lianxin.png" width="144" height="144" alt="蓮心 (Lianxin), a smiling lotus bud"></a>
+</p>
 
-Helps people who don't read Chinese follow sutra chanting in a temple. While the master chants,
-everyone sees on their phone **where the chanting is** and an **accredited translation of that
-passage** in their own language, plus pinyin so they can chant along.
+<h1 align="center">Sutra Chanting Companion</h1>
 
-It does **not** machine-translate. Sutras are too subtle for that. Instead:
+Follow Chinese Buddhist chanting on your phone, even if you don't read Chinese. A laptop listens
+to the chanting and sends the current passage to everyone on the same local network. The viewer
+highlights the Chinese characters as they are chanted and shows pinyin and a translation alongside them.
 
-1. ASR (SenseVoice) listens to the chanting. It does not need to get the words right.
-2. The **tracker** aligns what it hears to the known sutra with a left-to-right HMM over toneless pinyin
-   syllables. The default tracker reads the ASR model's per-frame syllable probabilities directly
-   (frame-synchronous); a text tracker that aligns the recognised text with fuzzy, accent-tolerant
-   matching is the low-power fallback. Homophone errors, traditional/simplified script and regional
-   accents don't matter much.
-3. The aligned passage's stored translation is pushed to every viewer.
+Our lotus mascot, [**蓮心 (Lianxin)**](docs/mascots/README.md), appears on the waiting screen
+until the first passage arrives. You'll also see Lianxin in the operator header and browser tabs.
 
-```
-mic ─► ASR (zh) ─► syllables ─► HMM tracker over known texts ─► passage id ─► WebSocket ─► phones
-                                     ▲
-                corpus/*.json: liturgical Chinese, split into meaning units, + translations
-```
+The app displays translations stored with each passage. **Most English translations are drafts.**
+See the [translation notes](docs/TRANSLATION_SOURCES.md) before using them in a public service.
 
 ## Quick start
 
+### Try the Heart Sutra demo
+
+Run these commands from the repository root. The silent demo simulates speech recognition results
+so you can try the viewer without a microphone or a model download.
+
 ```bash
 conda create -n sutra python=3.11 && conda activate sutra
-pip install -r requirements.txt -r requirements-asr.txt
-bash tools/asr_fetch_models.sh  # SenseVoice etc. (see docs/ASR_EVAL.md)
+pip install -r requirements.txt
 export PYTHONPATH=$PWD
-
-# UI demo with simulated noisy ASR (no audio, no models)
 python -m sutra_companion.server --sim heart_sutra --level medium
-# live from the microphone
-python -m sutra_companion.server --mic --engine default
-# a recording, played in real time
-python -m sutra_companion.server --file data/audio/heart_sutra-lay1_temple.wav
-# replay a dumped ASR stream (no models needed)
-python -m sutra_companion.server --replay data/asr_out/heart_sutra-lay1.sensevoice.jsonl
-# a whole service, in order (sequential program)
-python -m sutra_companion.server --mic --program morning_service
 ```
 
-The server prints a viewer URL (with a QR code if `qrcode` is installed) and an operator URL.
-* **Viewers** (`/`): choose a language, text size, show/hide Chinese/pinyin/context, keep screen awake.
-  Draft translations are labelled as such.
-* **Operator** (`/operator?key=…`): prev/next/jump to any passage, or turn auto-follow off. A manual
-  jump also re-anchors the tracker, so auto-follow continues from there.
-* **Debug** (`/debug?key=…`, same key): mic level, what the ASR hears, the tracker's estimate next to
-  what viewers see, a timeline, and a note box whose notes are saved with a recorded session.
+Open the viewer URL printed in the terminal or scan the QR code on a phone connected to the same
+Wi-Fi network. Keep the operator and debug links private. Both contain the operator key.
 
-For all pages in the [photographed chant book](test1219/README.md), use `--program test1219`.
-The operator dropdown only lists texts in the active program. To limit it to a single service,
-use `--program nianfo_service` (念佛課誦,
-pp. 1–27), `--program refuges_dedication` (三皈依文、回向偈, pp. 60–61) or
-`--program food_offering` (上供, pp. 90–96). The index links each photo to its transcribed pages.
+| Page | What you can do |
+|---|---|
+| Viewer (`/`) | Choose a language and text size, toggle Chinese, pinyin and nearby passages, or keep the screen awake. |
+| Operator (`/operator?key=…`) | Step through passages, jump to a line or pause automatic tracking. A jump tells the tracker where to resume. |
+| Debug (`/debug?key=…`) | Check microphone levels, compare the tracker's estimate with the viewer and add notes to a recorded session. |
+
+### Follow live chanting
+
+Stop the demo with Ctrl+C. Install the speech recognition dependencies and download the models once
+in the same environment, then start the microphone.
+
+```bash
+pip install -r requirements-asr.txt
+bash tools/asr_fetch_models.sh
+python -m sutra_companion.server --mic
+```
+
+By default the operator can choose from the entire corpus. Use `--program` to follow a service in
+order. The operator menu then lists **only the texts in that program**.
+
+To rehearse all three sections of the [photographed chant book](test1219/README.md) in page order,
+stop the server with Ctrl+C and restart it with `--program test1219`. The `--open` flag opens the
+debug page. Use the new operator link printed in the terminal to select passages.
+
+```bash
+python -m sutra_companion.server --mic --program test1219 --open
+```
+
+| Chant book section | Pages | Program |
+|---|---|---|
+| 念佛課誦程序 | 1–27 | `nianfo_service` |
+| 三皈依文、回向偈 | 60–61 | `refuges_dedication` |
+| 上供文、變食真言、天廚妙供讚 | 90–96 | `food_offering` |
+
+To rehearse one section, replace `test1219` with its program name. You can also read the
+[Chinese text by page](data/corpus_src/test1219/pages.md) and [tone-marked pinyin](data/corpus_src/test1219/pinyin.txt).
+
+### Other ways to run the server
+
+```bash
+# Follow a morning service in order
+python -m sutra_companion.server --mic --program morning_service
+# Play a local recording in real time
+python -m sutra_companion.server --file data/audio/heart_sutra-lay1_temple.wav
+# Replay saved speech recognition results without loading a model
+python -m sutra_companion.server --replay data/asr_out/heart_sutra-lay1.sensevoice.jsonl
+```
 
 ### Testing on a laptop microphone
 
@@ -70,7 +95,22 @@ Laptop mics often ship with the input volume at 100%, which clips badly: `check`
 `check --set-volume 0.5` lowers it (PipeWire). Recorded sessions contain your voice and stay local
 (`data/live/` is git-ignored).
 
-## How the tracker copes with real conditions
+## How tracking works
+
+1. SenseVoice listens to the chanting. The tracker can follow a passage even when speech
+   recognition gets individual words wrong.
+2. A left-to-right hidden Markov model aligns the sound with the sutras' toneless pinyin syllables.
+   The default tracker uses per-frame syllable probabilities directly. On low-power machines, a
+   fallback tracker matches the recognised text and allows for similar sounds and accents.
+3. The server sends the matching passage and its stored translations to every viewer over WebSocket.
+
+```
+mic ─► ASR (zh) ─► syllables ─► HMM tracker over known texts ─► passage id ─► WebSocket ─► phones
+                                     ▲
+                corpus/*.json: liturgical Chinese, split into meaning units, + translations
+```
+
+### How the tracker copes with real conditions
 
 | Situation | Handling |
 |---|---|
@@ -125,12 +165,16 @@ Larger models (Qwen3-ASR 1.7B, FireRed-AED, Whisper) did worse on the test set.
 | `tools/check_corpus.py` | corpus validator (`--show` prints chanting readings) |
 | `tools/asr_*.py` | ASR evaluation, dumping event streams |
 
-## Translations: please read
-The app is only as good as its translations. The texts currently ship with **draft English
-translations** (marked `status: draft`), because the respected modern translations are
-copyrighted. Before public use, a temple should license an accredited translation (candidates and
-publishers are in `docs/TRANSLATION_SOURCES.md`), or have a qualified teacher review the drafts, and
-then set `status: accredited`. Adding a language means adding `tr.<lang>` to every segment.
+## Translation review
+
+The Diamond Sutra uses William Gemmell's 1912 English translation. The other English texts are
+marked `status: draft` and the viewer labels them accordingly. Before public use, have a qualified
+teacher review the drafts or obtain permission to display an accredited translation. See
+[translation sources and licensing](docs/TRANSLATION_SOURCES.md) for details.
+
+To add a language to a text, supply its `translations.<lang>` metadata and a `tr.<lang>` entry
+for each segment. For a translation that must stay local, use `--tr-overlay` with a JSON file
+or directory under the Git-ignored `data/local/` folder.
 
 ## Next steps
 1. **Translations**: license an accredited translation (BTTS's bilingual Daily Recitation Handbook would cover

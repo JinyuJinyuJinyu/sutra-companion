@@ -43,6 +43,15 @@ def test_websocket_sends_state():
     assert client.get("/api/text/heart_sutra").json()["segments"][0]["zh"]
 
 
+def test_mascot_available_to_viewers_and_operators():
+    client = TestClient(make_app(_session(), "k"))
+    for path in ("/", "/operator"):
+        assert 'src="/lianxin.png"' in client.get(path).text
+    image = client.get("/lianxin.png")
+    assert image.headers["content-type"] == "image/png"
+    assert image.content.startswith(b"\x89PNG\r\n\x1a\n")
+
+
 def test_empty_final_does_not_undo_operator_jump():
     s = _session()
     s.on_asr(AsrEvent("观自在菩萨行深般若波罗蜜多时照见五蕴皆空", 0, 6, True))
