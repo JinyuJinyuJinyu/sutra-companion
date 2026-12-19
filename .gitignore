@@ -11,3 +11,5 @@ data/asr_out/
 data/live/
 # local-only material that must not be distributed (e.g. translations used with permission)
 data/local/
+# The local chant book photos are indexed in test1219/README.md.
+/test1219/*.HEIC

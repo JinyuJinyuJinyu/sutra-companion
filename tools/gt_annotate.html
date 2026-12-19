@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ground truth · sutra-companion</title>
+<style>
+  :root { --bg: #f6f6f3; --fg: #1f2328; --mut: #6b7280; --line: #d9d9d4; --acc: #2563eb; --bad: #c2410c; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 14px/1.4 system-ui, "Noto Sans CJK TC", "Noto Sans TC", sans-serif; background: var(--bg);
+         color: var(--fg); display: flex; flex-direction: column; }
+  header { display: flex; gap: 14px; align-items: center; padding: 6px 10px; background: #fff;
+           border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header .grow { flex: 1; }
+  button { font: inherit; padding: 2px 9px; border: 1px solid #c7c7c2; background: #fff; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #f0f0ec; }
+  button.on { background: #1f2328; color: #fff; border-color: #1f2328; }
+  #c_from, #c_to { max-width: 230px; }
+  select, input, textarea { font: inherit; border: 1px solid #c7c7c2; border-radius: 5px; padding: 2px 5px; background: #fff; }
+  textarea { width: 100%; resize: vertical; }
+  .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .mut { color: var(--mut); }
+  .bad { color: var(--bad); }
+  #play { width: 44px; font-size: 16px; }
+  #time { font-size: 16px; }
+  canvas { display: block; width: 100%; background: #fff; border-bottom: 1px solid var(--line); cursor: crosshair; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #left { flex: 1; display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line); }
+  #card { padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--line); }
+  #card .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0; }
+  #c_title { font-size: 15px; }
+  #kinds button { min-width: 92px; }
+  #pane { flex: 1; overflow: auto; padding: 4px 0; }
+  .ln { display: grid; grid-template-columns: 62px 1fr 150px; gap: 8px; padding: 3px 12px; cursor: pointer;
+        border-left: 4px solid transparent; }
+  .ln:hover { background: #efefea; }
+  .ln .no { color: var(--mut); text-align: right; }
+  .ln .tm { color: var(--mut); font-size: 12px; text-align: right; }
+  .ln.now { background: #fff5c2; }
+  .ln.sel { border-left-color: var(--acc); background: #e8efff; }
+  .ln.now.sel { background: #f3ecc0; }
+  .ln.low .tm { color: var(--bad); font-weight: 600; }
+  .ln.opt .zh { color: var(--mut); }
+  .asrtext { padding: 8px 12px; white-space: pre-wrap; color: #374151; }
+  aside { width: 430px; display: flex; flex-direction: column; min-height: 0; }
+  .listhead { padding: 6px 10px; background: #fff; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+  #list { flex: 1; overflow: auto; }
+  .it { display: grid; grid-template-columns: 76px 44px 14px 1fr 18px; gap: 6px; padding: 3px 8px; cursor: pointer;
+        border-bottom: 1px solid #ecece8; align-items: center; font-size: 13px; }
+  .it:hover { background: #efefea; }
+  .it.cur { background: #e8efff; }
+  .it .chip { width: 12px; height: 12px; border-radius: 3px; }
+  .it .ok { color: #15803d; font-weight: 700; }
+  #help { position: fixed; inset: 40px; background: #fff; border: 1px solid #999; border-radius: 10px; padding: 16px 24px;
+          overflow: auto; box-shadow: 0 10px 40px rgba(0,0,0,.25); z-index: 10; }
+  #help table { border-collapse: collapse; }
+  #help td { padding: 2px 12px 2px 0; vertical-align: top; }
+  #help kbd { background: #f1f1ee; border: 1px solid #ccc; border-radius: 4px; padding: 0 5px; font-family: inherit; }
+  #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #1f2328; color: #fff;
+           padding: 6px 14px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
+  #toast.show { opacity: .92; }
+  #loading { padding: 40px; font-size: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <button id="play" title="play / pause (space)">▶</button>
+  <span><span id="time" class="mono">0:00:00.0</span> <span class="mut">/ <span id="dur" class="mono"></span></span></span>
+  <label>speed <select id="speed"></select></label>
+  <span>zoom <button id="zout" title="-">−</button> <span id="zw" class="mono"></span> <button id="zin" title="+">+</button></span>
+  <span id="prog" class="mut"></span>
+  <span id="save" class="mut"></span>
+  <span class="grow"></span>
+  <span id="sess" class="mut"></span>
+  <button id="helpb">keys (?)</button>
+</header>
+<canvas id="ov" height="66"></canvas>
+<canvas id="zm" height="172"></canvas>
+<main>
+  <section id="left">
+    <div id="card">
+      <div class="row"><b id="c_title"></b><span id="c_span" class="mono mut"></span><span id="c_draft" class="mut"></span></div>
+      <div class="row" id="kinds">
+        <button data-k="text">1 Text</button><button data-k="unscripted">2 Unscripted</button>
+        <button data-k="speech">3 Speech</button><button data-k="instrument">4 Instrument</button>
+        <button data-k="silence">5 Silence</button><button data-k="unknown">0 Unknown</button>
+        <label style="margin-left:12px"><input type="checkbox" id="c_ver"> <b>verified</b> (v)</label>
+      </div>
+      <div class="row" id="g_text">
+        <select id="c_text" title="t" style="max-width:340px"></select>
+        lines <select id="c_from"></select> to <select id="c_to"></select>
+        <label><input type="checkbox" id="c_sung"> sung (梵唄, slow)</label>
+      </div>
+      <div class="row" id="g_text2">
+        <button id="c_align" title="a">Align lines (a)</button>
+        <button id="c_clear">Clear line times</button>
+        <span id="c_lstat" class="mut"></span>
+      </div>
+      <div class="row" id="g_uns">
+        <input id="c_label" size="28" placeholder="what it is, e.g. 三寶讚">
+        <label><input type="checkbox" id="c_sung2"> sung (梵唄, slow)</label>
+        <button id="c_fill">Fill transcript from ASR</button>
+      </div>
+      <div class="row" id="g_uns2">
+        <textarea id="c_trans" rows="3" placeholder="what is chanted (optional): with it the text can be added to the corpus later"></textarea>
+      </div>
+      <div class="row">
+        <input id="c_note" size="40" placeholder="note">
+        <span id="c_app" class="mut"></span>
+      </div>
+      <div class="row">
+        <button id="b_prev">◀ prev</button><button id="b_next">next ▶</button>
+        <button id="b_nextu" title="g">next unverified (g)</button>
+        <span class="mut">|</span>
+        <button id="b_split" title="s">split here (s)</button>
+        <button id="b_merge" title="m">merge with previous (m)</button>
+        <button id="b_start" title="b">starts here (b)</button>
+        <button id="b_end" title="e">ends here (e)</button>
+      </div>
+    </div>
+    <div id="pane"></div>
+  </section>
+  <aside>
+    <div class="listhead"><b>Sections</b><label><input type="checkbox" id="onlyunv"> unverified only</label>
+      <span class="grow"></span><span id="lcount" class="mut"></span></div>
+    <div id="list"></div>
+  </aside>
+</main>
+<div id="help" hidden>
+  <h3 style="margin-top:0">Ground truth: how it works</h3>
+  <p>The recording is cut into sections that follow each other without gaps. <b>The section under the playhead is the one
+    you edit.</b> The draft came from matching the ASR transcript against the corpus: every section is unverified until
+    you tick <b>verified</b>. Everything saves by itself.</p>
+  <p><b>Suggested pass:</b> <kbd>g</kbd> jumps to the next unverified section. Listen at its start, fix the kind (and text and
+    lines), move the edges (<kbd>b</kbd> / <kbd>e</kbd>, or drag them in the zoom view), split where something new starts
+    (<kbd>s</kbd>), merge pieces that belong together (<kbd>m</kbd>). For a text section press <kbd>a</kbd> to time its lines,
+    then step through the line starts with <kbd>↓</kbd> at 1.5–2× and fix the wrong ones (select the line, <kbd>l</kbd> at its
+    real start, or drag). Or skip alignment and tap <kbd>n</kbd> at each line start while listening. Then <kbd>v</kbd>.</p>
+  <table>
+    <tr><td><kbd>space</kbd></td><td>play / pause</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>back / forward 2 s (with <kbd>shift</kbd> 10 s); <kbd>r</kbd> back 3 s</td></tr>
+    <tr><td><kbd>ctrl</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td>start of the previous / next section</td></tr>
+    <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>slower / faster playback</td></tr>
+    <tr><td><kbd>-</kbd> <kbd>+</kbd></td><td>zoom out / in (seconds shown in the zoom view); the mouse wheel there scrolls</td></tr>
+    <tr><td><kbd>1</kbd>…<kbd>5</kbd>, <kbd>0</kbd></td><td>kind: text, unscripted chant, speech, instrument, silence, unknown</td></tr>
+    <tr><td><kbd>t</kbd></td><td>choose the text (then type to search the list, Enter)</td></tr>
+    <tr><td><kbd>s</kbd></td><td>split the section at the playhead</td></tr>
+    <tr><td><kbd>m</kbd></td><td>merge the section with the previous one</td></tr>
+    <tr><td><kbd>b</kbd></td><td>this section starts here (the previous one now lasts until here)</td></tr>
+    <tr><td><kbd>e</kbd></td><td>this section ends here (the next one starts here)</td></tr>
+    <tr><td><kbd>v</kbd></td><td>verified on / off</td></tr>
+    <tr><td><kbd>g</kbd></td><td>next unverified section</td></tr>
+    <tr><td><kbd>a</kbd></td><td>align: time every line of a text section automatically</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>previous / next line (selects it and jumps to its start)</td></tr>
+    <tr><td><kbd>l</kbd></td><td>the selected line starts here</td></tr>
+    <tr><td><kbd>n</kbd></td><td>tap: the next line starts here (line times after the playhead are dropped, so you tap on from here)</td></tr>
+    <tr><td><kbd>ctrl</kbd>+<kbd>z</kbd> / <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>z</kbd></td><td>undo / redo</td></tr>
+    <tr><td><kbd>?</kbd> / <kbd>esc</kbd></td><td>this help / close it, leave a text box</td></tr>
+  </table>
+  <p><b>Kinds.</b> <i>Text</i>: a corpus text (set which lines were chanted: lines left out are fine, only say the range).
+    <i>Unscripted</i>: chanting with no corpus text: give it a name; typing what is chanted is optional.
+    <i>Speech</i>: talking. <i>Instrument</i>: bells, drums, wooden fish without chanting. <i>Silence</i>: nothing.
+    <i>Unknown</i>: not looked at (not scored). Tick <i>sung</i> for slow hymn singing: it is scored apart.</p>
+  <p><b>Lanes in the zoom view</b>, top to bottom: sections · line times · what ASR heard (offline, 30 s context) ·
+    what the app showed live · loudness. Dashed red marks are your notes from the live session.</p>
+  <p class="mut">Line times only need to be right to about half a second. Between two lines either counts as right.</p>
+</div>
+<div id="toast"></div>
+<audio id="au" preload="metadata" src="audio"></audio>
+<div id="loading">Loading the session…</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const au = $("au");
+let D = null, A = null, REV = 0;
+const T = {};
+let zoomW = 30, selKey = null, lastCur = -1, lastNowKey = null;
+let undoStack = [], redoStack = [];
+let saveTimer = null, dirty = false, saving = false;
+let drag = null, needRender = true;
+const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+const KINDS = ["text", "unscripted", "speech", "instrument", "silence", "unknown"];
+const KIND_LABEL = {text: "Text", unscripted: "Unscripted", speech: "Speech", instrument: "Instrument", silence: "Silence", unknown: "Unknown"};
+const KIND_COLOR = {unscripted: "#e8913a", speech: "#5b7fa6", instrument: "#9a6fb0", silence: "#bdbdb8", unknown: "#e4e4df"};
+
+// ------------------------------------------------------------------ helpers
+function hue(s) { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h % 360; }
+function textColor(tid, a = 1) { return `hsla(${hue(tid)},58%,50%,${a})`; }
+function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+function secColor(s, a = 1) { return s.kind === "text" && s.text_id ? textColor(s.text_id, a) : hexA(KIND_COLOR[s.kind] || "#dddddd", a); }
+function fmt(t) { t = Math.max(0, t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = (t % 60).toFixed(1).padStart(4, "0"); return `${h}:${String(m).padStart(2, "0")}:${s}`; }
+function fmtDur(t) { const m = Math.floor(t / 60), s = Math.round(t % 60); return s === 60 ? `${m + 1}:00` : `${m}:${String(s).padStart(2, "0")}`; }
+function r2(x) { return Math.round(x * 100) / 100; }
+function title(tid) { const t = T[tid]; return t ? (t.title.zh || tid) : (tid || "?"); }
+function now() { return au.currentTime || 0; }
+function newId() { return "s" + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+function bsearch(arr, t, key) { let lo = 0, hi = arr.length - 1, ans = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (key(arr[m]) <= t) { ans = m; lo = m + 1; } else hi = m - 1; } return ans; }
+function curIdx(t = now()) { return Math.max(0, bsearch(A.sections, t, s => s.t_start)); }
+function cur() { return A.sections[curIdx()]; }
+function lineSeq(s) {
+  const out = [], t = T[s.text_id]; if (!t) return out;
+  for (let i = s.seg_from; i <= s.seg_to; i++) { const n = Math.max(1, t.segments[i].repeat || 1); for (let r = 0; r < n; r++) out.push([i, r]); }
+  return out;
+}
+function lkey(seg, rep) { return seg + ":" + rep; }
+function sortedLines(s) { return (s.lines || []).slice().sort((a, b) => a.t_start - b.t_start); }
+let toastTimer = null;
+function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200); }
+function seek(t) { au.currentTime = Math.min(Math.max(0, t), D.duration - 0.05); needRender = true; }
+function setSave(msg, bad = false) { const el = $("save"); el.textContent = msg; el.className = bad ? "bad" : "mut"; }
+function appAt(t) {
+  const i = bsearch(D.display, t, d => d.t); if (i < 0) return null;
+  const d = D.display[i]; return d;
+}
+function asrText(t0, t1) {
+  const tk = D.transcript; let i = Math.max(0, bsearch(tk, t0, x => x[0])); if (i < tk.length && tk[i][0] < t0) i++;
+  let out = ""; for (; i < tk.length && tk[i][0] < t1; i++) out += tk[i][1]; return out;
+}
+
+// ------------------------------------------------------------------ undo / save
+function snapshot() { return JSON.stringify(A.sections); }
+function pushUndo() { undoStack.push(snapshot()); if (undoStack.length > 300) undoStack.shift(); redoStack = []; }
+function undo() { if (!undoStack.length) return toast("nothing to undo"); redoStack.push(snapshot()); A.sections = JSON.parse(undoStack.pop()); changed(); toast("undone"); }
+function redo() { if (!redoStack.length) return toast("nothing to redo"); undoStack.push(snapshot()); A.sections = JSON.parse(redoStack.pop()); changed(); toast("redone"); }
+function mutate(fn) { pushUndo(); fn(); changed(); }
+function changed() { dirty = true; scheduleSave(); lastCur = -1; renderList(); renderCard(); needRender = true; }
+function scheduleSave() { setSave("unsaved"); clearTimeout(saveTimer); saveTimer = setTimeout(save, 700); }
+async function save() {
+  if (saving) { saveTimer = setTimeout(save, 300); return; }
+  if (!dirty) return;
+  dirty = false; saving = true; setSave("saving…");
+  try {
+    const r = await fetch("api/annot", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({rev: REV, annot: A})});
+    if (r.status === 409) { setSave("NOT SAVED: saved from another tab. Reload this page.", true); saving = false; return; }
+    if (!r.ok) throw new Error(await r.text());
+    const j = await r.json(); REV = j.rev; setSave("saved " + j.updated.slice(11));
+  } catch (e) { dirty = true; setSave("save failed (" + e.message.slice(0, 80) + "), retrying", true); setTimeout(scheduleSave, 3000); }
+  saving = false;
+}
+window.addEventListener("beforeunload", e => { if (dirty || saving) { e.preventDefault(); e.returnValue = ""; } });
+
+// ------------------------------------------------------------------ section operations
+function splitAt(t) {
+  const i = curIdx(t), s = A.sections[i];
+  if (t - s.t_start < 0.3 || s.t_end - t < 0.3) return toast("too close to the section edge");
+  mutate(() => {
+    const n = JSON.parse(JSON.stringify(s));
+    n.id = newId(); n.t_start = r2(t); s.t_end = r2(t); n.verified = false; delete n.draft;
+    if (s.lines) {
+      s.lines = s.lines.filter(l => l.t_start < t); n.lines = n.lines.filter(l => l.t_start >= t);
+      for (const l of s.lines) if (l.t_end > t) l.t_end = r2(t);
+      if (s.kind === "text") {
+        if (n.lines.length) n.seg_from = Math.min(...n.lines.map(l => l.seg));
+        if (s.lines.length) s.seg_to = Math.max(...s.lines.map(l => l.seg));
+      }
+    }
+    A.sections.splice(i + 1, 0, n);
+  });
+  toast("split at " + fmt(t));
+}
+function mergePrev(i) {
+  if (i <= 0) return toast("no previous section");
+  const p = A.sections[i - 1], s = A.sections[i];
+  mutate(() => {
+    if (p.kind === "unknown" && s.kind !== "unknown") { const keep = {id: p.id, t_start: p.t_start}; for (const k of Object.keys(p)) delete p[k]; Object.assign(p, JSON.parse(JSON.stringify(s)), keep); }
+    else if (p.kind === "text" && s.kind === "text" && p.text_id === s.text_id) {
+      p.seg_from = Math.min(p.seg_from, s.seg_from); p.seg_to = Math.max(p.seg_to, s.seg_to);
+      p.lines = (p.lines || []).concat(s.lines || []);
+    }
+    p.t_end = s.t_end; p.verified = false;
+    A.sections.splice(i, 1);
+  });
+  toast("merged");
+}
+function setStart(t) {
+  const i = curIdx(t); if (i <= 0) return toast("the first section starts at 0");
+  const p = A.sections[i - 1], s = A.sections[i];
+  if (t <= p.t_start + 0.3 || t >= s.t_end - 0.3) return toast("that would empty a section: merge instead (m)");
+  mutate(() => { p.t_end = s.t_start = r2(t); });
+}
+function setEnd(t) {
+  const i = curIdx(t); if (i >= A.sections.length - 1) return toast("the last section ends at the end");
+  const s = A.sections[i], n = A.sections[i + 1];
+  if (t <= s.t_start + 0.3 || t >= n.t_end - 0.3) return toast("that would empty a section: merge instead (m)");
+  mutate(() => { s.t_end = n.t_start = r2(t); });
+  seek(t - 0.01);
+}
+function lastTextNear(i) {
+  for (let j = i - 1; j >= 0; j--) if (A.sections[j].kind === "text" && A.sections[j].text_id) return A.sections[j].text_id;
+  return D.texts[0].id;
+}
+function setKind(k) {
+  const i = curIdx(), s = A.sections[i];
+  mutate(() => {
+    s.kind = k;
+    if (k === "text" && !T[s.text_id]) { s.text_id = lastTextNear(i); s.seg_from = 0; s.seg_to = T[s.text_id].segments.length - 1; }
+  });
+}
+function setText(tid) {
+  const s = cur(); if (s.text_id === tid) return;
+  if ((s.lines || []).length && !confirm("Changing the text drops this section's line times. Go on?")) { renderCard(); return; }
+  mutate(() => { s.text_id = tid; s.seg_from = 0; s.seg_to = T[tid].segments.length - 1; s.lines = []; delete s.align; });
+}
+function toggleVerified() { const s = cur(); mutate(() => { s.verified = !s.verified; }); toast(s.verified ? "verified" : "not verified"); }
+function nextUnverified() {
+  const i = curIdx(); const S = A.sections;
+  for (let k = 1; k <= S.length; k++) { const j = (i + k) % S.length; if (!S[j].verified) { seek(S[j].t_start + 0.01); selKey = null; return; } }
+  toast("every section is verified");
+}
+function tapNext(t) {
+  const s = cur(); if (s.kind !== "text" || !T[s.text_id]) return toast("tapping lines works in text sections");
+  const seq = lineSeq(s);
+  mutate(() => {
+    s.lines = sortedLines(s).filter(l => l.t_start < t - 0.05);
+    let k = 0;
+    if (s.lines.length) { const last = s.lines[s.lines.length - 1]; k = seq.findIndex(([g, r]) => g === last.seg && r === last.rep) + 1; if (last.t_end > t) last.t_end = r2(t); }
+    if (k <= 0 && s.lines.length) k = seq.length;
+    if (k >= seq.length) { toast("that was the last line of the range"); return; }
+    s.lines.push({seg: seq[k][0], rep: seq[k][1], t_start: r2(t), t_end: r2(s.t_end), src: "tap"});
+    selKey = lkey(seq[k][0], seq[k][1]);
+  });
+}
+function setLineStart(t) {
+  const s = cur(); if (s.kind !== "text" || !T[s.text_id]) return toast("only in text sections");
+  if (!selKey) return toast("select a line first (click it, or ↑ / ↓)");
+  const [seg, rep] = selKey.split(":").map(Number);
+  if (t < s.t_start || t >= s.t_end) return toast("the playhead is outside this section");
+  mutate(() => {
+    if (!s.lines) s.lines = [];
+    let ln = s.lines.find(l => l.seg === seg && l.rep === rep);
+    const ls = sortedLines(s).filter(l => l !== ln);
+    const nxt = ls.find(l => l.t_start > t);
+    if (!ln) { ln = {seg, rep, t_start: 0, t_end: 0, src: "edit"}; s.lines.push(ln); }
+    ln.t_start = r2(t); ln.src = "edit"; delete ln.conf; delete ln.flag;
+    if (!(ln.t_end > t)) ln.t_end = r2(nxt ? nxt.t_start : s.t_end);
+    if (nxt && ln.t_end > nxt.t_start) ln.t_end = nxt.t_start;
+    const prv = ls.filter(l => l.t_start < t).pop();
+    if (prv && prv.t_end > t) prv.t_end = r2(t);
+  });
+}
+function stepLine(d) {
+  const s = cur(); if (s.kind !== "text" || !T[s.text_id]) return;
+  const seq = lineSeq(s); if (!seq.length) return;
+  let k = selKey ? seq.findIndex(([g, r]) => lkey(g, r) === selKey) : -1;
+  if (k < 0) { const nk = nowLineKey(s); k = nk ? seq.findIndex(([g, r]) => lkey(g, r) === nk) : (d > 0 ? -1 : seq.length); }
+  k = Math.min(seq.length - 1, Math.max(0, k + d));
+  selKey = lkey(...seq[k]);
+  const ln = (s.lines || []).find(l => lkey(l.seg, l.rep) === selKey);
+  if (ln) seek(ln.t_start);
+  renderPaneMarks(true);
+}
+function nowLineKey(s, t = now()) {
+  const ls = sortedLines(s); let best = null;
+  for (const l of ls) { if (l.t_start <= t) best = l; else break; }
+  return best ? lkey(best.seg, best.rep) : null;
+}
+async function alignCur() {
+  const s = cur(); if (s.kind !== "text" || !T[s.text_id]) return toast("align works on text sections");
+  if ((s.lines || []).some(l => l.src !== "align") && !confirm("Replace the line times you tapped or edited?")) return;
+  const id = s.id; $("c_lstat").textContent = "aligning…";
+  try {
+    const r = await fetch("api/align", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({text_id: s.text_id, seg_from: s.seg_from, seg_to: s.seg_to, t_start: s.t_start, t_end: s.t_end})});
+    if (!r.ok) { const e = await r.json().catch(() => ({detail: r.statusText})); $("c_lstat").textContent = "align failed: " + (typeof e.detail === "string" ? e.detail : JSON.stringify(e.detail)); return; }
+    const j = await r.json();
+    const s2 = A.sections.find(x => x.id === id); if (!s2) return;
+    mutate(() => { s2.lines = j.lines; s2.align = {conf: j.conf, low: j.low, chars: j.chars}; });
+    toast(`aligned ${j.lines.length} lines (median confidence ${j.conf})`);
+  } catch (e) { $("c_lstat").textContent = "align failed: " + e.message; }
+}
+
+// ------------------------------------------------------------------ card, pane, list
+function fillSegSelect(sel, t) {
+  sel.innerHTML = "";
+  t.segments.forEach((g, i) => { const o = document.createElement("option"); o.value = i; o.textContent = `#${i + 1} ${g.zh.slice(0, 14)}${g.optional ? " (opt.)" : ""}`; sel.appendChild(o); });
+}
+let cardFor = null;
+function renderCard() {
+  const i = curIdx(), s = A.sections[i];
+  $("c_title").textContent = `Section ${i + 1} of ${A.sections.length}: ` + (s.kind === "text" ? title(s.text_id) : (s.kind === "unscripted" && s.label ? s.label : KIND_LABEL[s.kind]));
+  $("c_span").textContent = `${fmt(s.t_start)} – ${fmt(s.t_end)} (${fmtDur(s.t_end - s.t_start)})`;
+  $("c_draft").textContent = s.draft && !s.verified ? "· " + s.draft : "";
+  for (const b of $("kinds").querySelectorAll("button")) b.classList.toggle("on", b.dataset.k === s.kind);
+  $("c_ver").checked = !!s.verified;
+  const isText = s.kind === "text", isUns = s.kind === "unscripted";
+  $("g_text").style.display = $("g_text2").style.display = isText ? "" : "none";
+  $("g_uns").style.display = $("g_uns2").style.display = isUns ? "" : "none";
+  const focused = document.activeElement;
+  if (isText && T[s.text_id]) {
+    const key = s.id + "|" + s.text_id;
+    if (cardFor !== key) { fillSegSelect($("c_from"), T[s.text_id]); fillSegSelect($("c_to"), T[s.text_id]); cardFor = key; }
+    $("c_text").value = s.text_id; $("c_from").value = s.seg_from; $("c_to").value = s.seg_to;
+    $("c_sung").checked = !!s.sung;
+    const ls = s.lines || [], seq = lineSeq(s);
+    const low = ls.filter(l => l.flag).length;
+    const src = {}; for (const l of ls) src[l.src] = (src[l.src] || 0) + 1;
+    $("c_lstat").textContent = ls.length ? `${ls.length} of ${seq.length} lines timed (` + Object.entries(src).map(([k, v]) => `${v} ${k}`).join(", ") + ")" + (low ? `, ${low} worth a listen (red: squeezed or hardly heard)` : "") : `${seq.length} lines, not timed (optional: text-level scoring works without)`;
+  } else cardFor = null;
+  if (isUns) {
+    if (focused !== $("c_label")) $("c_label").value = s.label || "";
+    if (focused !== $("c_trans")) $("c_trans").value = s.transcript || "";
+    $("c_sung2").checked = !!s.sung;
+  }
+  if (focused !== $("c_note")) $("c_note").value = s.note || "";
+  renderPane();
+}
+let paneFor = null, paneRows = {};
+function renderPane() {
+  const s = cur();
+  const key = JSON.stringify([s.id, s.kind, s.text_id, s.seg_from, s.seg_to, s.lines, s.t_start, s.t_end]);
+  if (paneFor === key) { renderPaneMarks(false); return; }
+  paneFor = key; paneRows = {};
+  const pane = $("pane"); pane.innerHTML = "";
+  if (s.kind === "text" && T[s.text_id]) {
+    const t = T[s.text_id], byKey = {};
+    for (const l of s.lines || []) byKey[lkey(l.seg, l.rep)] = l;
+    for (const [g, r] of lineSeq(s)) {
+      const k = lkey(g, r), l = byKey[k], seg = t.segments[g];
+      const row = document.createElement("div");
+      row.className = "ln" + (l && l.flag ? " low" : "") + (seg.optional ? " opt" : "");
+      row.innerHTML = `<span class="no mono">#${g + 1}${seg.repeat > 1 ? " ×" + (r + 1) : ""}</span><span class="zh"></span><span class="tm mono"></span>`;
+      row.querySelector(".zh").textContent = seg.zh;
+      row.querySelector(".tm").textContent = l ? `${fmt(l.t_start)} ${l.src}${l.conf != null ? " " + l.conf.toFixed(2) : ""}` : "–";
+      row.onclick = () => { selKey = k; if (l) seek(l.t_start); renderPaneMarks(false); };
+      pane.appendChild(row); paneRows[k] = row;
+    }
+  } else {
+    const div = document.createElement("div"); div.className = "asrtext";
+    const txt = asrText(s.t_start, s.t_end);
+    div.innerHTML = `<div class="mut">What ASR heard in this section (offline transcript; not reliable, but shows if it is chanting or talk):</div>`;
+    const p = document.createElement("div"); p.textContent = txt || "(nothing)"; p.style.marginTop = "6px";
+    div.appendChild(p); pane.appendChild(div);
+  }
+  renderPaneMarks(true);
+}
+function renderPaneMarks(scroll) {
+  const s = cur(); const nk = s.kind === "text" ? nowLineKey(s) : null;
+  for (const [k, row] of Object.entries(paneRows)) { row.classList.toggle("now", k === nk); row.classList.toggle("sel", k === selKey); }
+  const target = (scroll && selKey && paneRows[selKey]) || (nk !== lastNowKey && paneRows[nk]);
+  if (target) {
+    const pane = $("pane"), r = target.getBoundingClientRect(), pr = pane.getBoundingClientRect();
+    if (r.top < pr.top + 20 || r.bottom > pr.bottom - 20) target.scrollIntoView({block: "center"});
+  }
+  lastNowKey = nk;
+}
+function renderList() {
+  const list = $("list"), only = $("onlyunv").checked, ci = curIdx();
+  list.innerHTML = "";
+  let shown = 0;
+  A.sections.forEach((s, i) => {
+    if (only && s.verified && i !== ci) return;
+    shown++;
+    const it = document.createElement("div"); it.className = "it" + (i === ci ? " cur" : ""); it.dataset.i = i;
+    let what = s.kind === "text" ? `${title(s.text_id)} <span class="mut">#${s.seg_from + 1}–${s.seg_to + 1}${s.lines && s.lines.length ? " · timed" : ""}${s.sung ? " · sung" : ""}</span>`
+      : (s.kind === "unscripted" ? `<i>unscripted</i> ${escapeHtml(s.label || "")}` : `<span class="mut">${s.kind}</span>`);
+    it.innerHTML = `<span class="mono">${fmt(s.t_start).slice(0, -2)}</span><span class="mono mut">${fmtDur(s.t_end - s.t_start)}</span><span class="chip"></span><span>${what}</span><span class="ok">${s.verified ? "✓" : ""}</span>`;
+    it.querySelector(".chip").style.background = secColor(s, s.verified ? 1 : 0.45);
+    it.onclick = () => { seek(s.t_start + 0.01); selKey = null; };
+    list.appendChild(it);
+  });
+  const ver = A.sections.filter(s => s.verified), mins = ver.reduce((a, s) => a + s.t_end - s.t_start, 0) / 60;
+  $("prog").textContent = `verified ${ver.length}/${A.sections.length} sections · ${mins.toFixed(0)} of ${(D.duration / 60).toFixed(0)} min`;
+  $("lcount").textContent = only ? `${shown} shown` : "";
+  scrollListToCur();
+}
+function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
+function scrollListToCur() {
+  const el = $("list").querySelector(".it.cur"); if (!el) return;
+  const l = $("list"), r = el.getBoundingClientRect(), lr = l.getBoundingClientRect();
+  if (r.top < lr.top || r.bottom > lr.bottom) el.scrollIntoView({block: "center"});
+}
+
+// ------------------------------------------------------------------ canvases
+const ov = $("ov"), zm = $("zm");
+let ovEnv = null;
+function sizeCanvas(c) {
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.height / (c._dpr || 1);
+  c._css = {w, h}; c._dpr = dpr; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return ctx;
+}
+function buildOvEnv() {
+  const w = ov._css.w, h = 34, dpr = ov._dpr; const c = document.createElement("canvas"); c.width = w * dpr; c.height = h * dpr;
+  const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const db = D.env.db, per = db.length / w; ctx.fillStyle = "#9ca3af";
+  for (let x = 0; x < w; x++) {
+    let m = -90; const a = Math.floor(x * per), b = Math.max(a + 1, Math.floor((x + 1) * per));
+    for (let i = a; i < b && i < db.length; i++) if (db[i] > m) m = db[i];
+    const v = Math.max(0, (m + 70) / 70); ctx.fillRect(x, h - v * h, 1, v * h);
+  }
+  ovEnv = c;
+}
+let hatchPat = null;
+function hatch(ctx) {
+  if (hatchPat) return hatchPat;
+  const p = document.createElement("canvas"); p.width = p.height = 8; const g = p.getContext("2d");
+  g.strokeStyle = "rgba(0,0,0,0.18)"; g.beginPath(); g.moveTo(0, 8); g.lineTo(8, 0); g.stroke(); return (hatchPat = ctx.createPattern(p, "repeat"));
+}
+function drawOverview() {
+  const ctx = ov.getContext("2d"), {w, h} = ov._css, dur = D.duration, X = t => t / dur * w;
+  ctx.clearRect(0, 0, w, h);
+  if (ovEnv) ctx.drawImage(ovEnv, 0, 0, w, 34);
+  const ci = curIdx(), pat = hatch(ctx);
+  A.sections.forEach((s, i) => {
+    const x0 = X(s.t_start), x1 = Math.max(x0 + 1, X(s.t_end));
+    ctx.fillStyle = secColor(s, s.verified ? 1 : 0.4); ctx.fillRect(x0, 36, x1 - x0, 16);
+    if (s.kind === "unknown") { ctx.fillStyle = pat; ctx.fillRect(x0, 36, x1 - x0, 16); }
+    if (i === ci) { ctx.strokeStyle = "#111"; ctx.lineWidth = 2; ctx.strokeRect(x0 + 1, 37, x1 - x0 - 2, 14); ctx.lineWidth = 1; }
+  });
+  drawAppLane(ctx, 0, dur, X, 55, 8, w);
+  for (const m of D.marks) { ctx.fillStyle = "#dc2626"; ctx.fillRect(X(m.t), 0, 1.5, 34); }
+  const t0 = zoomT0(), x0 = X(t0), x1 = X(t0 + zoomW);
+  ctx.fillStyle = "rgba(37,99,235,0.12)"; ctx.fillRect(x0, 0, Math.max(2, x1 - x0), h);
+  ctx.fillStyle = "#2563eb"; ctx.fillRect(X(now()) - 1, 0, 2, h);
+}
+function drawAppLane(ctx, t0, t1, X, y, hgt, w) {
+  const rows = D.display; let i = Math.max(0, bsearch(rows, t0, d => d.t));
+  for (; i < rows.length && rows[i].t < t1; i++) {
+    const d = rows[i], te = i + 1 < rows.length ? rows[i + 1].t : D.duration;
+    if (!d.text_id) continue;
+    const following = !d.lost && d.status !== "lost" && d.status !== "listening";
+    const x0 = Math.max(0, X(d.t)), x1 = Math.min(w, X(te));
+    ctx.fillStyle = textColor(d.text_id, following ? 0.9 : 0.25); ctx.fillRect(x0, y, Math.max(1, x1 - x0), hgt);
+  }
+}
+function zoomT0() { return Math.min(Math.max(0, now() - zoomW * 0.35), Math.max(0, D.duration - zoomW)); }
+const ZL = {sec: [0, 20], line: [22, 22], asr: [46, 20], app: [68, 16], env: [88, 64], axis: [154, 18]};
+function drawZoom() {
+  const ctx = zm.getContext("2d"), {w, h} = zm._css, t0 = zoomT0(), t1 = t0 + zoomW, X = t => (t - t0) / zoomW * w;
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = "12px system-ui, sans-serif"; ctx.textBaseline = "middle";
+  // loudness
+  const db = D.env.db, dt = D.env.dt, [ey, eh] = ZL.env;
+  ctx.fillStyle = "#cbd5e1";
+  const i0 = Math.max(0, Math.floor(t0 / dt)), i1 = Math.min(db.length, Math.ceil(t1 / dt));
+  for (let i = i0; i < i1; i++) { const v = Math.max(0, (db[i] + 70) / 70); const x = X(i * dt); ctx.fillRect(x, ey + eh - v * eh, Math.max(1, X((i + 1) * dt) - x - 0.3), v * eh); }
+  // sections
+  const ci = curIdx(), [sy, sh] = ZL.sec, [ly, lh] = ZL.line;
+  A.sections.forEach((s, i) => {
+    if (s.t_end < t0 || s.t_start > t1) return;
+    const x0 = Math.max(0, X(s.t_start)), x1 = Math.min(w, X(s.t_end));
+    ctx.fillStyle = secColor(s, s.verified ? 0.85 : 0.35); ctx.fillRect(x0, sy, x1 - x0, sh);
+    ctx.fillStyle = "#111"; ctx.save(); ctx.beginPath(); ctx.rect(x0, sy, x1 - x0, sh); ctx.clip();
+    const lab = (s.kind === "text" ? title(s.text_id) + ` #${s.seg_from + 1}–${s.seg_to + 1}` : s.kind === "unscripted" ? "unscripted " + (s.label || "") : s.kind) + (s.verified ? " ✓" : "");
+    ctx.fillText(lab, x0 + 4, sy + sh / 2); ctx.restore();
+    if (i === ci) { ctx.strokeStyle = "#111"; ctx.lineWidth = 2; ctx.strokeRect(x0 + 1, sy + 1, x1 - x0 - 2, sh - 2); ctx.lineWidth = 1; }
+    if (s.lines) for (const l of s.lines) {
+      if (l.t_end < t0 || l.t_start > t1) continue;
+      const a = Math.max(0, X(l.t_start)), b = Math.min(w, X(l.t_end)), k = lkey(l.seg, l.rep);
+      const low = l.flag;
+      ctx.fillStyle = k === selKey && i === ci ? "rgba(37,99,235,0.35)" : (l.seg % 2 ? "rgba(0,0,0,0.10)" : "rgba(0,0,0,0.18)");
+      ctx.fillRect(a, ly, Math.max(1, b - a), lh);
+      ctx.fillStyle = low ? "#c2410c" : "#111"; ctx.fillRect(a, ly, 2, lh);
+      ctx.save(); ctx.beginPath(); ctx.rect(a, ly, b - a, lh); ctx.clip();
+      ctx.fillText(`#${l.seg + 1}${l.rep ? "×" + (l.rep + 1) : ""} ${T[s.text_id] ? T[s.text_id].segments[l.seg].zh.slice(0, 12) : ""}`, a + 4, ly + lh / 2); ctx.restore();
+    }
+  });
+  // section boundaries
+  ctx.fillStyle = "#111";
+  for (const s of A.sections) if (s.t_start > t0 && s.t_start < t1 && s.t_start > 0) ctx.fillRect(X(s.t_start) - 1, 0, 2, ZL.app[0] + ZL.app[1]);
+  // ASR transcript
+  const tk = D.transcript, [ay, ah] = ZL.asr; let j = Math.max(0, bsearch(tk, t0, x => x[0])), lastX = -99;
+  ctx.font = "14px system-ui, 'Noto Sans CJK TC', sans-serif"; ctx.fillStyle = "#374151";
+  for (; j < tk.length && tk[j][0] < t1; j++) { const x = X(tk[j][0]); if (x < lastX + 13) continue; ctx.fillText(tk[j][1], x, ay + ah / 2); lastX = x + ctx.measureText(tk[j][1]).width - 13; }
+  // app display
+  const [py, ph] = ZL.app;
+  drawAppLane(ctx, t0 - 60, t1, X, py, ph, w);
+  ctx.font = "11px system-ui, sans-serif"; ctx.fillStyle = "#111";
+  { const rows = D.display; let k = Math.max(0, bsearch(rows, t0, d => d.t)), lx = -99;
+    for (; k < rows.length && rows[k].t < t1; k++) { const d = rows[k]; if (!d.text_id) continue; const x = Math.max(0, X(d.t)); if (x < lx + 40) continue; ctx.fillText(`${title(d.text_id).slice(0, 6)} #${d.segment_index + 1}`, x + 2, py + ph / 2); lx = x; } }
+  // live notes
+  ctx.strokeStyle = "#dc2626"; ctx.setLineDash([4, 3]);
+  for (const m of D.marks) if (m.t > t0 && m.t < t1) { ctx.beginPath(); ctx.moveTo(X(m.t), 0); ctx.lineTo(X(m.t), ZL.axis[0]); ctx.stroke(); ctx.fillStyle = "#dc2626"; ctx.fillText(m.note || "", X(m.t) + 3, ey + 8); }
+  ctx.setLineDash([]);
+  // axis
+  const [xy] = ZL.axis, stepT = zoomW <= 20 ? 1 : zoomW <= 60 ? 5 : zoomW <= 180 ? 10 : 30;
+  ctx.fillStyle = "#6b7280"; ctx.font = "11px system-ui, sans-serif";
+  for (let t = Math.ceil(t0 / stepT) * stepT; t < t1; t += stepT) { const x = X(t); ctx.fillRect(x, xy, 1, 4); if ((t / stepT) % (zoomW <= 20 ? 5 : 2) === 0) ctx.fillText(fmt(t).replace(/\.\d$/, ""), x + 2, xy + 10); }
+  // lane labels + playhead
+  ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.fillRect(w - 66, ZL.line[0], 66, ZL.app[0] + ZL.app[1] - ZL.line[0]);
+  ctx.fillStyle = "#9ca3af"; ctx.font = "10px system-ui, sans-serif";
+  ctx.fillText("lines", w - 62, ZL.line[0] + 11); ctx.fillText("ASR heard", w - 62, ZL.asr[0] + 10); ctx.fillText("app showed", w - 62, ZL.app[0] + 8);
+  ctx.fillStyle = "#2563eb"; ctx.fillRect(X(now()) - 1, 0, 2, h);
+}
+function render() {
+  if (!D) return;
+  $("time").textContent = fmt(now());
+  drawOverview(); drawZoom();
+  const ci = curIdx();
+  if (ci !== lastCur) { lastCur = ci; if (!drag) selKey = selKey && cur().lines && cur().lines.some(l => lkey(l.seg, l.rep) === selKey) ? selKey : null; renderCard(); for (const el of $("list").querySelectorAll(".it")) el.classList.toggle("cur", +el.dataset.i === ci); scrollListToCur(); }
+  else renderPaneMarks(false);
+  const d = appAt(now());
+  $("c_app").textContent = d ? `app showed: ${d.text_id ? title(d.text_id) + " #" + (d.segment_index + 1) : "nothing"} (${d.status}${d.lost ? ", dimmed" : ""})` : "";
+}
+function loop() { if (needRender || !au.paused || drag) { render(); needRender = false; } requestAnimationFrame(loop); }
+
+// ------------------------------------------------------------------ mouse
+function ovTime(e) { const r = ov.getBoundingClientRect(); return (e.clientX - r.left) / r.width * D.duration; }
+let ovDown = false;
+ov.addEventListener("mousedown", e => { ovDown = true; seek(ovTime(e)); });
+window.addEventListener("mousemove", e => { if (ovDown) seek(ovTime(e)); });
+window.addEventListener("mouseup", () => { ovDown = false; });
+function zmPos(e) { const r = zm.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top; return {x, y, t: zoomT0() + x / r.width * zoomW, w: r.width}; }
+function hitBoundary(p) {
+  const t0 = zoomT0(), X = t => (t - t0) / zoomW * p.w, tol = 6;
+  if (p.y >= ZL.line[0] && p.y < ZL.line[0] + ZL.line[1]) {
+    for (const s of A.sections) for (const l of s.lines || []) if (Math.abs(X(l.t_start) - p.x) <= tol) return {type: "line", s, l};
+  }
+  for (let i = 1; i < A.sections.length; i++) if (Math.abs(X(A.sections[i].t_start) - p.x) <= tol) return {type: "sec", i};
+  return null;
+}
+zm.addEventListener("mousemove", e => { if (drag) return; zm.style.cursor = hitBoundary(zmPos(e)) ? "ew-resize" : "crosshair"; });
+zm.addEventListener("mousedown", e => {
+  const p = zmPos(e), hb = hitBoundary(p);
+  if (hb) { drag = {...hb, snap: snapshot(), moved: false, x0: p.x, t0z: zoomT0()}; e.preventDefault(); return; }
+  if (p.y >= ZL.line[0] && p.y < ZL.line[0] + ZL.line[1]) {
+    for (const s of A.sections) for (const l of s.lines || []) if (l.t_start <= p.t && p.t < l.t_end) { selKey = lkey(l.seg, l.rep); }
+  }
+  seek(p.t);
+});
+window.addEventListener("mousemove", e => {
+  if (!drag) return;
+  const r = zm.getBoundingClientRect(), t = drag.t0z + (e.clientX - r.left) / r.width * zoomW;
+  if (Math.abs(e.clientX - r.left - drag.x0) > 2) drag.moved = true;
+  if (!drag.moved) return;
+  if (drag.type === "sec") {
+    const p = A.sections[drag.i - 1], s = A.sections[drag.i];
+    const tt = Math.min(Math.max(t, p.t_start + 0.3), s.t_end - 0.3); p.t_end = s.t_start = r2(tt);
+  } else {
+    const s = drag.s, l = drag.l, ls = sortedLines(s), k = ls.indexOf(l);
+    const lo = Math.max(s.t_start, k > 0 ? ls[k - 1].t_start + 0.1 : s.t_start), hi = Math.min(l.t_end - 0.1, s.t_end);
+    l.t_start = r2(Math.min(Math.max(t, lo), hi)); l.src = "drag"; delete l.conf; delete l.flag;
+    if (k > 0 && ls[k - 1].t_end > l.t_start) ls[k - 1].t_end = l.t_start;
+  }
+  needRender = true;
+});
+window.addEventListener("mouseup", () => {
+  if (!drag) return;
+  if (drag.moved) { undoStack.push(drag.snap); redoStack = []; drag = null; changed(); } else drag = null;
+});
+zm.addEventListener("wheel", e => { e.preventDefault(); const d = (e.deltaY || e.deltaX) > 0 ? 1 : -1; if (e.ctrlKey) zoomBy(d > 0 ? 1.5 : 1 / 1.5); else seek(now() + d * zoomW / 8); }, {passive: false});
+function zoomBy(f) { zoomW = Math.min(1800, Math.max(6, Math.round(zoomW * f))); $("zw").textContent = zoomW + " s"; needRender = true; }
+
+// ------------------------------------------------------------------ keys
+function setSpeed(v) { au.playbackRate = v; $("speed").value = v; }
+function togglePlay() { if (au.paused) au.play(); else au.pause(); }
+document.addEventListener("keydown", e => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (e.key === "Escape") { if (!$("help").hidden) $("help").hidden = true; e.target.blur && e.target.blur(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); clearTimeout(saveTimer); save(); return; }
+  if ((tag === "input" && e.target.type !== "checkbox") || tag === "textarea" || tag === "select") { if (tag === "select" && e.key === "Enter") e.target.blur(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); redo(); return; }
+  const t = now(), i = curIdx(t);
+  let handled = true;
+  switch (e.key) {
+    case " ": togglePlay(); break;
+    case "ArrowLeft": if (e.ctrlKey || e.altKey) seek(A.sections[Math.max(0, t - A.sections[i].t_start < 1.5 ? i - 1 : i)].t_start + 0.01); else seek(t - (e.shiftKey ? 10 : 2)); break;
+    case "ArrowRight": if (e.ctrlKey || e.altKey) { if (i + 1 < A.sections.length) seek(A.sections[i + 1].t_start + 0.01); } else seek(t + (e.shiftKey ? 10 : 2)); break;
+    case "ArrowUp": stepLine(-1); break;
+    case "ArrowDown": stepLine(1); break;
+    case "r": seek(t - 3); break;
+    case "[": setSpeed(SPEEDS[Math.max(0, SPEEDS.indexOf(au.playbackRate) - 1)] || 1); toast("speed " + au.playbackRate + "×"); break;
+    case "]": setSpeed(SPEEDS[Math.min(SPEEDS.length - 1, SPEEDS.indexOf(au.playbackRate) + 1)] || 1); toast("speed " + au.playbackRate + "×"); break;
+    case "-": case "_": zoomBy(1.5); break;
+    case "=": case "+": zoomBy(1 / 1.5); break;
+    case "1": setKind("text"); break;
+    case "2": setKind("unscripted"); break;
+    case "3": setKind("speech"); break;
+    case "4": setKind("instrument"); break;
+    case "5": setKind("silence"); break;
+    case "0": setKind("unknown"); break;
+    case "t": if (cur().kind !== "text") setKind("text"); $("c_text").focus(); break;
+    case "s": splitAt(t); break;
+    case "m": mergePrev(i); break;
+    case "b": setStart(t); break;
+    case "e": setEnd(t); break;
+    case "v": toggleVerified(); break;
+    case "g": nextUnverified(); break;
+    case "a": alignCur(); break;
+    case "n": tapNext(t); break;
+    case "l": setLineStart(t); break;
+    case "?": $("help").hidden = !$("help").hidden; break;
+    default: handled = false;
+  }
+  if (handled) { e.preventDefault(); needRender = true; }
+});
+
+// ------------------------------------------------------------------ wiring
+function wire() {
+  for (const v of SPEEDS) { const o = document.createElement("option"); o.value = v; o.textContent = v + "×"; $("speed").appendChild(o); }
+  $("speed").value = 1; $("speed").onchange = e => { au.playbackRate = +e.target.value; e.target.blur(); };
+  $("play").onclick = togglePlay;
+  au.onplay = () => { $("play").textContent = "❚❚"; }; au.onpause = () => { $("play").textContent = "▶"; needRender = true; };
+  au.onseeked = () => { needRender = true; };
+  $("zin").onclick = () => zoomBy(1 / 1.5); $("zout").onclick = () => zoomBy(1.5); $("zw").textContent = zoomW + " s";
+  $("helpb").onclick = () => { $("help").hidden = !$("help").hidden; };
+  $("help").onclick = () => { $("help").hidden = true; };
+  for (const b of $("kinds").querySelectorAll("button")) b.onclick = () => setKind(b.dataset.k);
+  $("c_ver").onchange = () => toggleVerified();
+  for (const t of D.texts) { const o = document.createElement("option"); o.value = t.id; o.textContent = `${t.title.zh || t.id} — ${t.title.en || ""}`; $("c_text").appendChild(o); }
+  $("c_text").onchange = e => setText(e.target.value);
+  $("c_from").onchange = e => { const s = cur(), v = +e.target.value; mutate(() => { s.seg_from = v; if (s.seg_to < v) s.seg_to = v; }); };
+  $("c_to").onchange = e => { const s = cur(), v = +e.target.value; mutate(() => { s.seg_to = v; if (s.seg_from > v) s.seg_from = v; }); };
+  $("c_sung").onchange = e => { const s = cur(); mutate(() => { s.sung = e.target.checked; }); };
+  $("c_sung2").onchange = e => { const s = cur(); mutate(() => { s.sung = e.target.checked; }); };
+  $("c_align").onclick = alignCur;
+  $("c_clear").onclick = () => { const s = cur(); if ((s.lines || []).length && confirm("Drop this section's line times?")) mutate(() => { s.lines = []; delete s.align; }); };
+  for (const [id, field] of [["c_label", "label"], ["c_trans", "transcript"], ["c_note", "note"]]) {
+    const el = $(id);
+    el.addEventListener("focus", () => { el._sec = cur(); pushUndo(); });
+    el.addEventListener("input", () => { const s = el._sec || cur(); s[field] = el.value; dirty = true; scheduleSave(); if (field === "label") renderList(); });
+    el.addEventListener("blur", () => { el._sec = null; renderList(); });
+  }
+  $("c_fill").onclick = () => { const s = cur(); const txt = asrText(s.t_start, s.t_end).replace(/\s+/g, ""); if (s.transcript && !confirm("Replace the transcript with the ASR text?")) return; mutate(() => { s.transcript = txt; }); };
+  $("b_prev").onclick = () => { const i = curIdx(); if (i > 0) seek(A.sections[i - 1].t_start + 0.01); };
+  $("b_next").onclick = () => { const i = curIdx(); if (i + 1 < A.sections.length) seek(A.sections[i + 1].t_start + 0.01); };
+  $("b_nextu").onclick = nextUnverified;
+  $("b_split").onclick = () => splitAt(now());
+  $("b_merge").onclick = () => mergePrev(curIdx());
+  $("b_start").onclick = () => setStart(now());
+  $("b_end").onclick = () => setEnd(now());
+  $("onlyunv").onchange = renderList;
+  for (const b of document.querySelectorAll("#card button, header button")) b.addEventListener("mouseup", () => b.blur());
+  for (const c of document.querySelectorAll("input[type=checkbox]")) c.addEventListener("change", () => c.blur());
+  window.addEventListener("resize", () => { sizeCanvas(ov); sizeCanvas(zm); buildOvEnv(); needRender = true; });
+}
+async function init() {
+  const r = await fetch("api/data");
+  if (!r.ok) { $("loading").textContent = "Could not load the session: " + (await r.text()); return; }
+  D = await r.json(); A = D.annot; REV = D.rev; D.duration = A.duration;
+  for (const t of D.texts) T[t.id] = t;
+  for (const s of A.sections) if (!s.id) s.id = newId();
+  $("loading").remove();
+  $("dur").textContent = fmt(D.duration); $("sess").textContent = D.session + (D.meta && D.meta.started ? ` · recorded ${D.meta.started}` : "");
+  wire(); sizeCanvas(ov); sizeCanvas(zm); buildOvEnv();
+  const pos = +localStorage.getItem("gt_pos_" + D.session) || 0;
+  if (au.readyState >= 1) { if (pos) au.currentTime = pos; }
+  else au.addEventListener("loadedmetadata", () => { if (pos) au.currentTime = pos; needRender = true; }, {once: true});
+  setInterval(() => localStorage.setItem("gt_pos_" + D.session, now().toFixed(1)), 2000);
+  renderList(); renderCard(); setSave("saved " + (A.updated || "").slice(11));
+  requestAnimationFrame(loop);
+}
+init();
+</script>
+</body>
+</html>

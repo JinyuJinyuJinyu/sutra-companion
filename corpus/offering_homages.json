@@ -1,0 +1,173 @@
+{
+ "id": "offering_homages",
+ "title": {
+  "zh": "上供文",
+  "en": "Homages Before the Offering"
+ },
+ "aliases": [],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Photographed chant book, pp. 90–93 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "阿彌陀": "o mi tuo",
+  "大行": "da heng",
+  "彌勒": "mi le",
+  "地藏": "di zang"
+ },
+ "segments": [
+  {
+   "id": "offering_homages.001",
+   "zh": "南無常住十方佛",
+   "tr": {
+    "en": "Homage to the ever-abiding buddhas of the ten directions."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.002",
+   "zh": "南無常住十方法",
+   "tr": {
+    "en": "Homage to the ever-abiding Dharma of the ten directions."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.003",
+   "zh": "南無常住十方僧",
+   "tr": {
+    "en": "Homage to the ever-abiding Sangha of the ten directions."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.004",
+   "zh": "南無本師釋迦牟尼佛",
+   "tr": {
+    "en": "Homage to our original teacher, Śākyamuni Buddha."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.005",
+   "zh": "南無消災延壽藥師佛",
+   "tr": {
+    "en": "Homage to the Medicine Buddha, who dispels calamities and prolongs life."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.006",
+   "zh": "南無極樂世界阿彌陀佛",
+   "tr": {
+    "en": "Homage to Amitābha Buddha of the Land of Ultimate Bliss."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.007",
+   "zh": "南無當來下生彌勒尊佛",
+   "tr": {
+    "en": "Homage to the revered Maitreya Buddha, who will descend into this world."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.008",
+   "zh": "南無十方三世一切諸佛",
+   "tr": {
+    "en": "Homage to all buddhas of the ten directions and the three times."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.009",
+   "zh": "南無大智文殊師利菩薩",
+   "tr": {
+    "en": "Homage to Mañjuśrī Bodhisattva of great wisdom."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.010",
+   "zh": "南無大行普賢菩薩",
+   "tr": {
+    "en": "Homage to Samantabhadra Bodhisattva of great practice."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.011",
+   "zh": "南無大悲觀世音菩薩",
+   "tr": {
+    "en": "Homage to Avalokiteśvara Bodhisattva of great compassion."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.012",
+   "zh": "南無大勢至菩薩",
+   "tr": {
+    "en": "Homage to Mahāsthāmaprāpta Bodhisattva."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.013",
+   "zh": "南無清淨大海眾菩薩",
+   "tr": {
+    "en": "Homage to the bodhisattvas of the pure, ocean-wide assembly."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.014",
+   "zh": "南無大願地藏王菩薩",
+   "tr": {
+    "en": "Homage to Kṣitigarbha Bodhisattva of great vows."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.015",
+   "zh": "南無護法諸天菩薩",
+   "tr": {
+    "en": "Homage to the heavenly bodhisattvas who protect the Dharma."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.016",
+   "zh": "南無伽藍聖眾菩薩",
+   "tr": {
+    "en": "Homage to the holy assembly of bodhisattvas who guard the monastery."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.017",
+   "zh": "南無佛光星雲菩薩",
+   "tr": {
+    "en": "Homage to Fo Guang’s Hsing Yun Bodhisattva."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "offering_homages.018",
+   "zh": "南無歷代祖師菩薩",
+   "tr": {
+    "en": "Homage to the ancestral teachers and bodhisattvas of every generation."
+   },
+   "repeat": 3
+  }
+ ]
+}

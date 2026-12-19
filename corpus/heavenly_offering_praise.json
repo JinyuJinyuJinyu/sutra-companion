@@ -1,0 +1,50 @@
+{
+ "id": "heavenly_offering_praise",
+ "title": {
+  "zh": "天廚妙供讚",
+  "en": "Praise of the Heavenly Offering"
+ },
+ "aliases": [],
+ "category": "verse",
+ "source": {
+  "text_basis": "Photographed chant book, p. 96 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "唵": "an",
+  "阿": "o",
+  "誐": "ye",
+  "禪悅藏": "chan yue zang"
+ },
+ "segments": [
+  {
+   "id": "heavenly_offering_praise.001",
+   "zh": "天廚妙供，禪悅酥酡。",
+   "tr": {
+    "en": "Marvelous offerings from the heavenly kitchen, the joy of meditation like rich clarified butter."
+   }
+  },
+  {
+   "id": "heavenly_offering_praise.002",
+   "zh": "戶唵蘇嚕薩哩嚩，怛他阿誐多，怛你也他，蘇嚕娑嚩訶。",
+   "tr": {
+    "en": "Mantra of the heavenly offering."
+   }
+  },
+  {
+   "id": "heavenly_offering_praise.003",
+   "zh": "南無禪悅藏菩薩摩訶薩，摩訶般若波羅蜜。",
+   "tr": {
+    "en": "Homage to the great bodhisattva Treasury of Meditative Joy, and to the great perfection of wisdom."
+   }
+  }
+ ]
+}

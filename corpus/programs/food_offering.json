@@ -1,0 +1,16 @@
+{
+ "id": "food_offering",
+ "title": {
+  "zh": "上供文、變食真言、天廚妙供讚",
+  "en": "Food Offering"
+ },
+ "texts": [
+  "offering_invocation",
+  "offering_homages",
+  "food_transformation_mantra",
+  "food_offering_verse",
+  "heavenly_offering_praise"
+ ],
+ "todo": [],
+ "notes": "Photographed chant book, pp. 90–96 (data/corpus_src/test1219), sections two through four. The homages use three repetitions per name for 再回念各三遍. The operator can return to the first homage after a preliminary single pass. Each mantra on p. 94 is repeated independently. The p. 95 verse is recited once and the closing mantra three times."
+}

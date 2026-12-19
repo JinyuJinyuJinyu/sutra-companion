@@ -1,0 +1,31 @@
+{
+ "id": "offering_invocation",
+ "title": {
+  "zh": "上供文（靈山會）",
+  "en": "Invocation of the Vulture Peak Assembly"
+ },
+ "aliases": [],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Photographed chant book, p. 90 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "offering_invocation.001",
+   "zh": "南無靈山會上佛菩薩",
+   "tr": {
+    "en": "Homage to the buddhas and bodhisattvas assembled on Vulture Peak."
+   },
+   "repeat": 3
+  }
+ ]
+}

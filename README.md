@@ -48,6 +48,12 @@ The server prints a viewer URL (with a QR code if `qrcode` is installed) and an 
 * **Debug** (`/debug?key=…`, same key): mic level, what the ASR hears, the tracker's estimate next to
   what viewers see, a timeline, and a note box whose notes are saved with a recorded session.
 
+For all pages in the [photographed chant book](test1219/README.md), use `--program test1219`.
+The operator dropdown only lists texts in the active program. To limit it to a single service,
+use `--program nianfo_service` (念佛課誦,
+pp. 1–27), `--program refuges_dedication` (三皈依文、回向偈, pp. 60–61) or
+`--program food_offering` (上供, pp. 90–96). The index links each photo to its transcribed pages.
+
 ### Testing on a laptop microphone
 
 ```bash

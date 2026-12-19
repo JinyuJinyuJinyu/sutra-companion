@@ -1,0 +1,55 @@
+{
+ "id": "amitabha_recitation",
+ "title": {
+  "zh": "稱誦彌陀聖號",
+  "en": "Recitation of Amitābha’s Name"
+ },
+ "aliases": [],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Photographed chant book, p. 20 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "阿彌陀": "o mi tuo"
+ },
+ "segments": [
+  {
+   "id": "amitabha_recitation.001",
+   "zh": "南無西方極樂世界大慈大悲阿彌陀佛",
+   "tr": {
+    "en": "Homage to Amitābha Buddha of the Western Land of Ultimate Bliss, of great kindness and compassion."
+   }
+  },
+  {
+   "id": "amitabha_recitation.002",
+   "zh": "南無阿彌陀佛",
+   "tr": {
+    "en": "Homage to Amitābha Buddha."
+   },
+   "note": {
+    "en": "The book calls for a hundred or a thousand recitations before the shorter form."
+   },
+   "repeat": 100
+  },
+  {
+   "id": "amitabha_recitation.003",
+   "zh": "阿彌陀佛",
+   "tr": {
+    "en": "Amitābha Buddha."
+   },
+   "note": {
+    "en": "Repeat as the leader directs."
+   },
+   "repeat": 10
+  }
+ ]
+}

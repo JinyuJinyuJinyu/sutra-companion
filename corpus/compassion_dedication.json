@@ -1,0 +1,57 @@
+{
+ "id": "compassion_dedication",
+ "title": {
+  "zh": "回向偈（慈悲喜捨遍法界）",
+  "en": "Dedication of Loving-Kindness and Compassion"
+ },
+ "aliases": [
+  "回向偈",
+  "慈悲喜捨遍法界"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Photographed chant book, p. 61 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "戒行": "jie heng"
+ },
+ "segments": [
+  {
+   "id": "compassion_dedication.001",
+   "zh": "慈悲喜捨遍法界，",
+   "tr": {
+    "en": "May loving-kindness, compassion, joy and equanimity pervade the Dharma realm."
+   }
+  },
+  {
+   "id": "compassion_dedication.002",
+   "zh": "惜福結緣利人天，",
+   "tr": {
+    "en": "May we cherish our blessings and form bonds that benefit humans and devas."
+   }
+  },
+  {
+   "id": "compassion_dedication.003",
+   "zh": "禪淨戒行平等忍，",
+   "tr": {
+    "en": "May we practice meditation, Pure Land cultivation and the precepts with impartiality and patience."
+   }
+  },
+  {
+   "id": "compassion_dedication.004",
+   "zh": "慚愧感恩大願心。",
+   "tr": {
+    "en": "With remorse and gratitude, may we resolve to fulfill great vows."
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "ten_directions_homage",
+ "title": {
+  "zh": "十方三世一切佛",
+  "en": "Homage to All Buddhas"
+ },
+ "aliases": [],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Photographed chant book, pp. 24–25 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "ten_directions_homage.001",
+   "zh": "十方三世一切佛，一切菩薩摩訶薩，摩訶般若波羅蜜。",
+   "tr": {
+    "en": "All buddhas of the ten directions and the three times, all bodhisattva-mahāsattvas, the great perfection of wisdom."
+   }
+  }
+ ]
+}

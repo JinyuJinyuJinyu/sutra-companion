@@ -3,7 +3,7 @@ from lib import CORPUS as C
 (C / 'programs').mkdir(parents=True, exist_ok=True)
 have = {p.stem for p in C.glob('*.json')}
 
-def prog(pid, title, seq, notes):
+def prog(pid, title, seq, notes, variants=None):
     """seq: list of (id, zh) in liturgical order; ids not in corpus go to todo with their position."""
     texts, todo = [], []
     for i, (tid, zh) in enumerate(seq):
@@ -12,6 +12,8 @@ def prog(pid, title, seq, notes):
         else:
             todo.append({"id": tid, "zh": zh, "position": i, "after": texts[-1] if texts else None})
     d = {"id": pid, "title": title, "texts": texts, "todo": todo, "notes": notes}
+    if variants:
+        d["variants"] = {tid: v for tid, v in variants.items() if tid in texts}
     (C / 'programs' / f'{pid}.json').write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding='utf-8')
     print(pid, len(texts), "texts;", "todo:", [t["id"] for t in todo])
 
@@ -63,3 +65,91 @@ prog("great_compassion_repentance_service", {"zh": "千手千眼大悲懺", "en"
     "between the two homages of part 4) and 主法開示 (the officiant's talk at the end, after 禮佛三拜). Three "
     "Refuges: FGS ends without 和南聖眾. The two praises (讚) are sung slowly, which the tracker does not yet "
     "follow well.")
+
+
+def spellings(tid, changes):
+    """Store just the affected passages, preserving IDs, punctuation and translation alignment."""
+    if tid not in have:
+        return {}
+    segments = json.loads((C / f"{tid}.json").read_text(encoding="utf-8"))["segments"]
+    out = {}
+    for seg in segments:
+        zh = seg["zh"]
+        for old, new in changes.items():
+            zh = zh.replace(old, new)
+        if zh != seg["zh"]:
+            out[seg["id"]] = zh
+    return out
+
+
+# The page numbers and the ten numbered sections are from IMG_6126.HEIC.
+refuges = {"omit": ["three_refuges.004"]}  # both settings end with 一切無礙
+amitabha = {"阿彌陀": "o mi tuo"}
+nianfo_order = [
+  ("incense_praise", "一、爐香讚"),
+  ("lotus_pool_invocation", "南無蓮池海會佛菩薩（三稱）"),
+  ("amitabha_sutra", "二、佛說阿彌陀經"),
+  ("rebirth_preface", "經末結題、拔一切業障根本得生淨土陀羅尼"),
+  *[("rebirth_mantra", f"三、往生咒（第{n}遍）") for n in "一二三"],
+  ("praise_amitabha", "四、讚佛偈"),
+  ("amitabha_recitation", "五、稱誦彌陀聖號"),
+  ("bowing_vows", "六、拜願"),
+  ("pure_land_prayer", "七、淨土文"),
+  ("ten_directions_homage", "十方三世一切佛"),
+  ("pure_land_vow", "八、大慈菩薩發願偈"),
+  ("vow_completion", "情與無情，同圓種智"),
+  ("ten_directions_homage", "十方三世一切佛"),
+  ("three_refuges", "九、三皈依文"),
+  ("pure_land_dedication", "十、回向偈"),
+]
+book_variants = {
+    "amitabha_sutra": {
+        "zh": spellings("amitabha_sutra", {"并諸": "並諸", "天雨曼": "雨天曼", "衣裓": "衣祴",
+                                          "恆河": "恒河", "焰肩": "燄肩"}),
+        "readings": {**amitabha, "阿": "o", "弗": "fo", "劫賓那": "jie bin nuo", "衣祴": "yi ge",
+                     "盛眾妙華": "sheng zhong miao hua", "阿鞞跋致": "o bi ba zhi", "阿閦鞞佛": "o chu bi fo"},
+    },
+    "rebirth_mantra": {
+        "zh": spellings("rebirth_mantra", {"彌利": "彌唎", "迦利": "迦隸"}),
+        "readings": {"阿": "o", "阿彌唎都婆毗": "o mi li dou po pi"},
+    },
+    "praise_amitabha": {"readings": amitabha},
+    "pure_land_vow": {
+        "zh": spellings("pure_land_vow", {"大皈依": "大歸依", "用迴向": "用回向"}),
+        "readings": amitabha,
+    },
+    "three_refuges": refuges,
+}
+prog("nianfo_service", {"zh": "念佛課誦程序", "en": "Amitābha Recitation Service"}, nianfo_order,
+    "Photographed chant book, pp. 1–27 (data/corpus_src/test1219). The two titles on p. 18 may be skipped. "
+    "Repeat the mantra three times. On p. 20 the leader sets the count for each form of the name. "
+    "The paired columns on pp. 21–22 are the east and west sides of the assembly.",
+    variants=book_variants)
+
+refuges_order = [
+  ("three_refuges", "七、三皈依文"),
+  ("compassion_dedication", "八、回向偈（慈悲喜捨遍法界）"),
+]
+prog("refuges_dedication", {"zh": "三皈依文、回向偈", "en": "Three Refuges and Dedication"}, refuges_order,
+    "Photographed chant book, pp. 60–61 (data/corpus_src/test1219). Only sections seven and eight are shown.",
+    variants={"three_refuges": refuges})
+
+offering_order = [
+  ("offering_invocation", "南無靈山會上佛菩薩（三稱）"),
+  ("offering_homages", "二、上供文"),
+  ("food_transformation_mantra", "三、變食真言"),
+  ("food_offering_verse", "此食色香味、唵誐誐曩"),
+  ("heavenly_offering_praise", "四、天廚妙供讚"),
+]
+prog("food_offering", {"zh": "上供文、變食真言、天廚妙供讚", "en": "Food Offering"}, offering_order,
+    "Photographed chant book, pp. 90–96 (data/corpus_src/test1219), sections two through four. "
+    "The homages use three repetitions per name for 再回念各三遍. The operator can return to the "
+    "first homage after a preliminary single pass. Each mantra on p. 94 is repeated independently. "
+    "The p. 95 verse is recited once and the closing mantra three times.")
+
+# Field test in page order. The printed 念佛課誦程序 itself ends on p. 27.
+prog("test1219", {"zh": "課誦本試讀（念佛、三皈依、上供）", "en": "Chant Book Rehearsal"},
+    nianfo_order + refuges_order + offering_order,
+    "All photographed sections in page order (1–27, 60–61, 90–96). "
+    "This is a rehearsal sequence. Use the individual programs for separate services.",
+    variants=book_variants)

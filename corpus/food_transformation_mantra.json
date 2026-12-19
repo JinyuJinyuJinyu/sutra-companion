@@ -1,0 +1,43 @@
+{
+ "id": "food_transformation_mantra",
+ "title": {
+  "zh": "變食真言",
+  "en": "Food Transformation Mantras"
+ },
+ "aliases": [],
+ "category": "mantra",
+ "source": {
+  "text_basis": "Photographed chant book, p. 94 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "誐": "ye",
+  "唵": "an"
+ },
+ "segments": [
+  {
+   "id": "food_transformation_mantra.001",
+   "zh": "曩謨薩嚩怛他誐多。嚩嚧枳帝。唵。三跋囉。三跋囉。吽。",
+   "tr": {
+    "en": "Mantra for transforming food."
+   },
+   "repeat": 3
+  },
+  {
+   "id": "food_transformation_mantra.002",
+   "zh": "曩謨蘇嚕婆耶。怛他誐多耶。怛姪他。唵。蘇嚕。蘇嚕。鉢囉蘇嚕。鉢囉蘇嚕。娑婆訶。",
+   "tr": {
+    "en": "Sweet Dew Mantra."
+   },
+   "repeat": 3
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "rebirth_preface",
+ "title": {
+  "zh": "佛說阿彌陀經結題、往生咒題",
+  "en": "Closing and Mantra Titles"
+ },
+ "aliases": [],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Photographed chant book, p. 18 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "阿彌陀": "o mi tuo"
+ },
+ "segments": [
+  {
+   "id": "rebirth_preface.001",
+   "zh": "佛說阿彌陀經",
+   "tr": {
+    "en": "The Amitābha Sutra, Spoken by the Buddha."
+   },
+   "optional": true
+  },
+  {
+   "id": "rebirth_preface.002",
+   "zh": "拔一切業障根本得生淨土陀羅尼",
+   "tr": {
+    "en": "Dhāraṇī for uprooting all karmic obstacles and attaining birth in the Pure Land."
+   },
+   "optional": true
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "vow_completion",
+ "title": {
+  "zh": "情與無情，同圓種智",
+  "en": "Conclusion of the Verse of Vows"
+ },
+ "aliases": [],
+ "category": "verse",
+ "source": {
+  "text_basis": "Photographed chant book, p. 25 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "種智": "zhong zhi"
+ },
+ "segments": [
+  {
+   "id": "vow_completion.001",
+   "zh": "情與無情，同圓種智。",
+   "tr": {
+    "en": "May the sentient and the insentient together perfect the wisdom of all things."
+   }
+  }
+ ]
+}

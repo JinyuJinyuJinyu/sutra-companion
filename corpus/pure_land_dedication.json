@@ -1,0 +1,40 @@
+{
+ "id": "pure_land_dedication",
+ "title": {
+  "zh": "回向偈（願生西方淨土中）",
+  "en": "Dedication for Birth in the Western Pure Land"
+ },
+ "aliases": [
+  "回向偈",
+  "願生西方淨土中"
+ ],
+ "category": "verse",
+ "source": {
+  "text_basis": "Photographed chant book, p. 27 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "segments": [
+  {
+   "id": "pure_land_dedication.001",
+   "zh": "願生西方淨土中，九品蓮花為父母。",
+   "tr": {
+    "en": "May I be born in the Western Pure Land, with a lotus of the nine grades as my parents."
+   }
+  },
+  {
+   "id": "pure_land_dedication.002",
+   "zh": "花開見佛悟無生，不退菩薩為伴侶。",
+   "tr": {
+    "en": "As the lotus opens, may I see the Buddha, realize non-arising and have bodhisattvas who never turn back as companions."
+   }
+  }
+ ]
+}

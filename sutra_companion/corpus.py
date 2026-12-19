@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -92,6 +92,24 @@ def apply_overlay(texts: dict[str, Text], path: Path | str) -> list[str]:
 
 def load_program(program_id: str, corpus_dir: Path | str = CORPUS_DIR) -> dict:
     return json.loads((Path(corpus_dir) / "programs" / f"{program_id}.json").read_text(encoding="utf-8"))
+
+
+def program_texts(texts: dict[str, Text], program: dict) -> list[Text]:
+    """Use the service book's spellings and readings without indexing two copies of a sutra."""
+    selected = texts.copy()
+    for tid, variant in program.get("variants", {}).items():
+        t = texts[tid]
+        zh = variant.get("zh", {})
+        omit = set(variant.get("omit", []))
+        unknown = (set(zh) | omit) - {s.id for s in t.segments}
+        if unknown:
+            raise ValueError(f"{tid}: unknown segment IDs {sorted(unknown)}")
+        required = [s.id for s in t.segments if s.id in omit and not s.optional]
+        if required:
+            raise ValueError(f"{tid}: cannot omit required segments {required}")
+        segments = [replace(s, zh=zh[s.id]) if s.id in zh else s for s in t.segments if s.id not in omit]
+        selected[tid] = replace(t, segments=segments, readings=t.readings | variant.get("readings", {}))
+    return [selected[tid] for tid in program["texts"] if tid in selected]
 
 
 @dataclass
@@ -261,7 +279,6 @@ def build_index(text_ids: list[str] | None = None, program: str | None = None,
     texts = load_texts(corpus_dir)
     if program:
         prog = load_program(program, corpus_dir)
-        ids = [t for t in prog["texts"] if t in texts]
-        return RefIndex([texts[t] for t in ids], sequential=True)
+        return RefIndex(program_texts(texts, prog), sequential=True)
     ids = text_ids or list(texts)
     return RefIndex([texts[t] for t in ids], sequential=False)

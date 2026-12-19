@@ -1,0 +1,90 @@
+{
+ "id": "test1219",
+ "title": {
+  "zh": "課誦本試讀（念佛、三皈依、上供）",
+  "en": "Chant Book Rehearsal"
+ },
+ "texts": [
+  "incense_praise",
+  "lotus_pool_invocation",
+  "amitabha_sutra",
+  "rebirth_preface",
+  "rebirth_mantra",
+  "rebirth_mantra",
+  "rebirth_mantra",
+  "praise_amitabha",
+  "amitabha_recitation",
+  "bowing_vows",
+  "pure_land_prayer",
+  "ten_directions_homage",
+  "pure_land_vow",
+  "vow_completion",
+  "ten_directions_homage",
+  "three_refuges",
+  "pure_land_dedication",
+  "three_refuges",
+  "compassion_dedication",
+  "offering_invocation",
+  "offering_homages",
+  "food_transformation_mantra",
+  "food_offering_verse",
+  "heavenly_offering_praise"
+ ],
+ "todo": [],
+ "notes": "All photographed sections in page order (1–27, 60–61, 90–96). This is a rehearsal sequence. Use the individual programs for separate services.",
+ "variants": {
+  "amitabha_sutra": {
+   "zh": {
+    "amitabha_sutra.004": "並諸菩薩摩訶薩：文殊師利法王子、阿逸多菩薩、乾陀訶提菩薩、常精進菩薩，與如是等諸大菩薩，",
+    "amitabha_sutra.014": "又舍利弗，彼佛國土，常作天樂，黃金為地，晝夜六時，雨天曼陀羅華。",
+    "amitabha_sutra.015": "其土眾生，常以清旦，各以衣祴，盛眾妙華，供養他方十萬億佛，即以食時，還到本國，飯食經行。",
+    "amitabha_sutra.041": "東方亦有阿閦鞞佛、須彌相佛、大須彌佛、須彌光佛、妙音佛，如是等恒河沙數諸佛，",
+    "amitabha_sutra.044": "舍利弗，南方世界有日月燈佛、名聞光佛、大燄肩佛、須彌燈佛、無量精進佛，如是等恒河沙數諸佛，",
+    "amitabha_sutra.047": "舍利弗，西方世界有無量壽佛、無量相佛、無量幢佛、大光佛、大明佛、寶相佛、淨光佛，如是等恒河沙數諸佛，",
+    "amitabha_sutra.050": "舍利弗，北方世界有燄肩佛、最勝音佛、難沮佛、日生佛、網明佛，如是等恒河沙數諸佛，",
+    "amitabha_sutra.053": "舍利弗，下方世界有師子佛、名聞佛、名光佛、達摩佛、法幢佛、持法佛，如是等恒河沙數諸佛，",
+    "amitabha_sutra.056": "舍利弗，上方世界有梵音佛、宿王佛、香上佛、香光佛、大燄肩佛、",
+    "amitabha_sutra.057": "雜色寶華嚴身佛、娑羅樹王佛、寶華德佛、見一切義佛、如須彌山佛，如是等恒河沙數諸佛，"
+   },
+   "readings": {
+    "阿彌陀": "o mi tuo",
+    "阿": "o",
+    "弗": "fo",
+    "劫賓那": "jie bin nuo",
+    "衣祴": "yi ge",
+    "盛眾妙華": "sheng zhong miao hua",
+    "阿鞞跋致": "o bi ba zhi",
+    "阿閦鞞佛": "o chu bi fo"
+   }
+  },
+  "rebirth_mantra": {
+   "zh": {
+    "rebirth_mantra.004": "阿彌唎都婆毗",
+    "rebirth_mantra.005": "阿彌唎哆．悉耽婆毗",
+    "rebirth_mantra.010": "枳多迦隸"
+   },
+   "readings": {
+    "阿": "o",
+    "阿彌唎都婆毗": "o mi li dou po pi"
+   }
+  },
+  "praise_amitabha": {
+   "readings": {
+    "阿彌陀": "o mi tuo"
+   }
+  },
+  "pure_land_vow": {
+   "zh": {
+    "pure_land_vow.002": "我今大歸依，懺悔三業罪，凡有諸福善，至心用回向。"
+   },
+   "readings": {
+    "阿彌陀": "o mi tuo"
+   }
+  },
+  "three_refuges": {
+   "omit": [
+    "three_refuges.004"
+   ]
+  }
+ }
+}

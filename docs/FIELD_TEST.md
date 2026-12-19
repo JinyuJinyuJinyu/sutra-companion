@@ -137,8 +137,23 @@ python tools/mic_test.py timeline --asr          # ... and every ASR result
 python tools/mic_test.py compare                 # re-run the audio through the other tracker, side by side
 ```
 
-**Accuracy scores** need a ground truth. Use the notes and the timeline to find the start and end times
-of a section, then align that text alone:
+**Accuracy scores** need a ground truth. For a whole service, annotate it on the ground-truth page:
+
+```bash
+python tools/gt_annotate.py prep <SESSION>       # once, ~10 min on the CPU for 2.5 h: transcript, draft
+python tools/gt_annotate.py serve <SESSION> --open
+python tools/gt_annotate.py status <SESSION>     # progress
+python tools/gt_annotate.py score <SESSION> --sections               # replay of the live ASR stream
+python tools/gt_annotate.py score <SESSION> --source live            # what viewers really saw
+python tools/gt_annotate.py score <SESSION> --program great_compassion_repentance_service
+```
+
+The page cuts the recording into sections: a corpus text (with the lines chanted, and optionally when
+each line starts), unscripted chanting (with a name and, if you like, what is chanted), speech,
+instruments or silence. `prep` drafts them from the transcript; press `?` on the page for the keys.
+Everything is saved in `data/live/<SESSION>/annot.json`.
+
+For one text in a short span, the older route still works: align that text alone.
 
 ```bash
 python tools/mic_test.py align <SESSION> great_compassion_mantra --start 1520 --end 1650

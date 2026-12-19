@@ -1,0 +1,107 @@
+{
+ "id": "pure_land_prayer",
+ "title": {
+  "zh": "淨土文",
+  "en": "Prayer for Birth in the Pure Land"
+ },
+ "aliases": [
+  "一心歸命極樂世界",
+  "一心皈命極樂世界"
+ ],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Photographed chant book, pp. 22–24 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "阿彌陀": "o mi tuo",
+  "信樂": "xin yao"
+ },
+ "segments": [
+  {
+   "id": "pure_land_prayer.001",
+   "zh": "一心歸命，極樂世界，阿彌陀佛。",
+   "tr": {
+    "en": "With one mind I take refuge in Amitābha Buddha of the Land of Ultimate Bliss."
+   }
+  },
+  {
+   "id": "pure_land_prayer.002",
+   "zh": "願以淨光照我，慈誓攝我。",
+   "tr": {
+    "en": "May your pure light shine on me and your compassionate vow embrace me."
+   }
+  },
+  {
+   "id": "pure_land_prayer.003",
+   "zh": "我今正念，稱如來名，為菩提道，求生淨土。",
+   "tr": {
+    "en": "Mindfully I now recite the Tathāgata’s name. For the sake of awakening I seek birth in the Pure Land."
+   }
+  },
+  {
+   "id": "pure_land_prayer.004",
+   "zh": "佛昔本誓，若有眾生，欲生我國，志心信樂，乃至十念，若不生者，不取正覺。",
+   "tr": {
+    "en": "Long ago the Buddha vowed, “If beings who wish to be born in my land, with sincere faith and joy, think of me even ten times and are not born there, may I never attain perfect awakening.”"
+   }
+  },
+  {
+   "id": "pure_land_prayer.005",
+   "zh": "以此念佛因緣，得入如來，大誓海中。",
+   "tr": {
+    "en": "Through this mindfulness of the Buddha, may I enter the great ocean of the Tathāgata’s vows."
+   }
+  },
+  {
+   "id": "pure_land_prayer.006",
+   "zh": "承佛慈力，眾罪消滅，善根增長。",
+   "tr": {
+    "en": "Through the power of the Buddha’s compassion, may my offenses dissolve and my roots of goodness grow."
+   }
+  },
+  {
+   "id": "pure_land_prayer.007",
+   "zh": "若臨命終，自知時至，身無病苦，心不貪戀，意不顛倒，如入禪定。",
+   "tr": {
+    "en": "At the end of life, may I know my time has come, free of pain, craving and confusion, as if entering meditation."
+   }
+  },
+  {
+   "id": "pure_land_prayer.008",
+   "zh": "佛及聖眾，手執金台，來迎接我。",
+   "tr": {
+    "en": "May the Buddha and the holy assembly come to welcome me, bearing a golden dais."
+   }
+  },
+  {
+   "id": "pure_land_prayer.009",
+   "zh": "於一念頃，生極樂國。",
+   "tr": {
+    "en": "In a single thought, may I be born in the Land of Ultimate Bliss."
+   }
+  },
+  {
+   "id": "pure_land_prayer.010",
+   "zh": "花開見佛，即聞佛乘，頓開佛慧，",
+   "tr": {
+    "en": "As the lotus opens, may I see the Buddha, hear the teaching of the Buddha Vehicle and awaken at once to the Buddha’s wisdom."
+   }
+  },
+  {
+   "id": "pure_land_prayer.011",
+   "zh": "廣度眾生，滿菩提願。",
+   "tr": {
+    "en": "May I liberate countless beings and fulfill my vow of awakening."
+   }
+  }
+ ]
+}

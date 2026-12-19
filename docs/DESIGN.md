@@ -51,6 +51,11 @@ CJK character counts as one chanted syllable. If a liturgy repeats a line (for e
 3 times, or set `"repeat": 3` on the segment. `corpus/programs/*.json` lists ordered service programs
 (`{"id":"morning_service","title":{...},"texts":["shurangama_mantra","great_compassion_mantra",...]}`).
 
+A program can supply `variants` keyed by text ID for a particular chant book. Each entry can
+override `zh` by segment ID, supply local `readings`, and `omit` optional segment IDs. For example,
+`nianfo_service` uses 雨天曼陀羅華 and ends the Three Refuges at 一切無礙. Use `program_texts`
+to resolve the texts before indexing. Other programs and the shared translations keep their original values.
+
 ### 2. ASR (`sutra_companion/asr/`): owned by st3
 Interface (in `sutra_companion/asr/base.py`):
 ```python

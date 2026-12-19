@@ -1,0 +1,63 @@
+{
+ "id": "food_offering_verse",
+ "title": {
+  "zh": "變食真言（此食色香味）",
+  "en": "Food Offering Verse and Mantra"
+ },
+ "aliases": [],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Photographed chant book, p. 95 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "誐": "ye",
+  "唵": "an"
+ },
+ "segments": [
+  {
+   "id": "food_offering_verse.001",
+   "zh": "此食色香味。上供十方佛。中奉諸聖賢。下及六道品。",
+   "tr": {
+    "en": "We offer the color, fragrance and taste of this food to the buddhas of the ten directions, to sages and to beings of the six realms."
+   }
+  },
+  {
+   "id": "food_offering_verse.002",
+   "zh": "等施無差別。隨願皆飽滿。",
+   "tr": {
+    "en": "May all receive equally and be satisfied according to their wishes."
+   }
+  },
+  {
+   "id": "food_offering_verse.003",
+   "zh": "令今施者得。無量波羅蜜。",
+   "tr": {
+    "en": "May those who give today attain immeasurable perfections."
+   }
+  },
+  {
+   "id": "food_offering_verse.004",
+   "zh": "三德六味。供佛及僧。法界有情。普同供養。",
+   "tr": {
+    "en": "We offer food of three virtues and six flavors to the Buddha and Sangha. May all beings in the Dharma realm join in this offering."
+   }
+  },
+  {
+   "id": "food_offering_verse.005",
+   "zh": "唵。誐誐曩。三婆嚩。伐日囉斛。",
+   "tr": {
+    "en": "Mantra of Universal Offering."
+   },
+   "repeat": 3
+  }
+ ]
+}

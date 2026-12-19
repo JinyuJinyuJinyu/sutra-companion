@@ -31,7 +31,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse
 
-from .corpus import CORPUS_DIR, RefIndex, apply_overlay, load_program, load_texts
+from .corpus import CORPUS_DIR, RefIndex, apply_overlay, load_program, load_texts, program_texts
 from .live import LiveTap
 from .phonetics import chant_reading
 from .tracker import Follower, Position
@@ -498,7 +498,7 @@ def main(argv: list[str] | None = None) -> None:
             print("  overlay:", w)
     if a.program:
         prog = load_program(a.program, a.corpus)
-        index = RefIndex([texts[t] for t in prog["texts"] if t in texts], sequential=True)
+        index = RefIndex(program_texts(texts, prog), sequential=True)
         title = prog.get("title", {}).get("en", a.program)
     else:
         ids = a.texts.split(",") if a.texts else list(texts)

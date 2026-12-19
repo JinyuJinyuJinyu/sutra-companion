@@ -1,0 +1,58 @@
+{
+ "id": "bowing_vows",
+ "title": {
+  "zh": "拜願",
+  "en": "Bows and Vows"
+ },
+ "aliases": [],
+ "category": "liturgy",
+ "source": {
+  "text_basis": "Photographed chant book, pp. 21–22 (data/corpus_src/test1219/pages.md)."
+ },
+ "script": "traditional",
+ "translations": {
+  "en": {
+   "translator": "AI draft (OpenAI), unreviewed",
+   "source": "Draft from the photographed Chinese. Mantras are captioned where present.",
+   "license": "draft",
+   "status": "draft"
+  }
+ },
+ "readings": {
+  "阿彌陀": "o mi tuo"
+ },
+ "segments": [
+  {
+   "id": "bowing_vows.001",
+   "zh": "南無阿彌陀佛",
+   "tr": {
+    "en": "Homage to Amitābha Buddha."
+   },
+   "repeat": 2
+  },
+  {
+   "id": "bowing_vows.002",
+   "zh": "南無觀世音菩薩",
+   "tr": {
+    "en": "Homage to Avalokiteśvara Bodhisattva."
+   },
+   "repeat": 2
+  },
+  {
+   "id": "bowing_vows.003",
+   "zh": "南無大勢至菩薩",
+   "tr": {
+    "en": "Homage to Mahāsthāmaprāpta Bodhisattva."
+   },
+   "repeat": 2
+  },
+  {
+   "id": "bowing_vows.004",
+   "zh": "南無清淨大海眾菩薩",
+   "tr": {
+    "en": "Homage to the bodhisattvas of the pure, ocean-wide assembly."
+   },
+   "repeat": 2
+  }
+ ]
+}

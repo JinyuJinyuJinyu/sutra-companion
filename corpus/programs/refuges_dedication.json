@@ -1,0 +1,20 @@
+{
+ "id": "refuges_dedication",
+ "title": {
+  "zh": "三皈依文、回向偈",
+  "en": "Three Refuges and Dedication"
+ },
+ "texts": [
+  "three_refuges",
+  "compassion_dedication"
+ ],
+ "todo": [],
+ "notes": "Photographed chant book, pp. 60–61 (data/corpus_src/test1219). Only sections seven and eight are shown.",
+ "variants": {
+  "three_refuges": {
+   "omit": [
+    "three_refuges.004"
+   ]
+  }
+ }
+}

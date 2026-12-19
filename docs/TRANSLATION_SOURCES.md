@@ -10,7 +10,7 @@
    that each passage will be credited. If BTTS declines, the next candidates are Fo Guang Shan, Dharma Drum Mountain and Chung Tai (§3), whose bilingual
    chant books follow the same tradition.
 2. **Until a licence arrives, the drafts may be shown only as drafts.** Every text except the Diamond Sutra currently has
-   `status: draft`: an AI-drafted English (Claude), translated directly from the Chinese and not yet reviewed. Either have a
+   `status: draft` with unreviewed English. Either have a
    monastic or other qualified translator in the temple's lineage review and correct these drafts, then mark them
    `license: permission`, `status: accredited`, translator = the reviewer, or keep them clearly labelled "draft translation" in the UI.
 3. **Diamond Sutra:** the English is William Gemmell's 1912 translation, public domain (published 1912), mapped segment by segment,
@@ -60,6 +60,11 @@ use**. Every `status: draft` translation is a placeholder until a qualified tran
 | pure_land_vow | 大慈菩薩發願偈 (十方三世佛…) | AI draft | draft / draft | From J32nB277 雲棲法彙 |
 | weituo_praise | 韋馱讚 | AI draft | draft / draft | |
 | qielan_praise | 伽藍讚 | AI draft | draft / draft | |
+| rebirth_preface, amitabha_recitation, bowing_vows | 經末結題、往生咒題、稱誦彌陀聖號、拜願 | AI draft (OpenAI) | draft / draft | [Chant book](../test1219/README.md), pp. 18–22 |
+| pure_land_prayer, ten_directions_homage, vow_completion | 淨土文、十方三世一切佛、情與無情同圓種智 | AI draft (OpenAI) | draft / draft | pp. 22–25 |
+| pure_land_dedication, compassion_dedication | 回向偈 | AI draft (OpenAI) | draft / draft | Distinct verses on pp. 27 and 61 |
+| offering_invocation, offering_homages | 上供文 | AI draft (OpenAI) | draft / draft | pp. 90–93 |
+| food_transformation_mantra, food_offering_verse, heavenly_offering_praise | 變食真言、天廚妙供讚 | AI draft (OpenAI) | draft / draft | pp. 94–96. Captions for the mantras |
 
 All drafts were translated directly from the Chinese in the corpus file. Each draft aims to be a faithful sentence-level rendering that a
 reviewer can correct, not a polished liturgical English. Known style choices: the bodhisattva is called "Guanshiyin" in

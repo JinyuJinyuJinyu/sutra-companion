@@ -26,7 +26,13 @@ GENERATORS = {
     "gcr.py": ["great_compassion_invocation", "willow_water_praise", "great_compassion_repentance_1",
                "great_compassion_repentance_2", "great_compassion_repentance_3", "great_compassion_repentance_4",
                "avalokitesvara_praise"],
-    "programs.py": ["programs/morning_service", "programs/evening_service"],  # must run last
+    "chant_book.py": ["rebirth_preface", "amitabha_recitation", "bowing_vows", "pure_land_prayer",
+                      "ten_directions_homage", "vow_completion", "pure_land_dedication", "compassion_dedication",
+                      "offering_invocation", "offering_homages", "food_transformation_mantra",
+                      "food_offering_verse", "heavenly_offering_praise"],
+    "programs.py": ["programs/morning_service", "programs/evening_service", "programs/great_compassion_repentance_service",
+                    "programs/nianfo_service", "programs/refuges_dedication", "programs/food_offering",
+                    "programs/test1219"],  # last
 }
 
 for script in GENERATORS:
